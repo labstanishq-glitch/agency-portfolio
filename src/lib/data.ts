@@ -40,7 +40,24 @@ export const projects: Project[] = [
       alt: "Pattam Café website homepage, showing the brand, headline, and signature dishes.",
     },
   },
+  {
+    number: "02",
+    name: "Calitribe",
+    category: "Fitness & Calisthenics Website",
+    status: "Completed",
+    description:
+      "A fitness and calisthenics website designed to present training, community, and the Calitribe brand through a clear, motivating digital experience.",
+    href: "https://calitribeandaman.com",
+    external: true,
+  },
 ];
+
+/** Homepage Selected Work — featured portfolio entries; full list on `/work`. */
+export function getHomeFeaturedProjects(): Project[] {
+  return projects.filter(
+    (project) => project.number === "01" || project.number === "02",
+  );
+}
 
 export type Service = {
   number: string;
