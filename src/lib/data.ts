@@ -49,6 +49,10 @@ export const projects: Project[] = [
       "A fitness and calisthenics website designed to present training, community, and the Calitribe brand through a clear, motivating digital experience.",
     href: "https://calitribeandaman.com",
     external: true,
+    image: {
+      src: "/work/calitribe.png",
+      alt: "Calitribe website homepage, showing the hero with strength training headline and navigation.",
+    },
   },
 ];
 
