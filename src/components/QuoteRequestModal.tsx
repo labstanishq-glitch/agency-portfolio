@@ -3,7 +3,12 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { quoteBudgetRanges, quoteServiceOptions, site } from "@/lib/data";
+import {
+  isWhatsAppConfigured,
+  quoteBudgetRanges,
+  quoteServiceOptions,
+  site,
+} from "@/lib/data";
 
 const serviceOptions = [...quoteServiceOptions];
 
@@ -113,6 +118,15 @@ export function QuoteRequestModal({
   }, [open, onClose]);
 
   const openWhatsAppDraft = (formValues: FormState) => {
+    if (!isWhatsAppConfigured() || site.whatsapp.includes("0000000000")) {
+      setSubmitState({
+        kind: "error",
+        message:
+          "We couldn't submit your request right now. Please try again later.",
+      });
+      return;
+    }
+
     window.open(buildWhatsAppUrl(formValues), "_blank", "noopener,noreferrer");
     setSubmitState({ kind: "whatsapp" });
   };
@@ -142,7 +156,16 @@ export function QuoteRequestModal({
       } | null;
 
       if (res.status === 503 && data?.reason === "not_configured") {
-        openWhatsAppDraft(values);
+        if (isWhatsAppConfigured()) {
+          openWhatsAppDraft(values);
+          return;
+        }
+
+        setSubmitState({
+          kind: "error",
+          message:
+            "We couldn't submit your request right now. Please try again later.",
+        });
         return;
       }
 
@@ -259,14 +282,19 @@ export function QuoteRequestModal({
                       className="rounded-sm border border-accent/40 bg-accent/10 px-4 py-3 text-[0.8125rem] leading-relaxed text-light-cream"
                       role="alert"
                     >
-                      {submitState.message}{" "}
-                      <button
-                        type="button"
-                        className="font-medium text-accent underline-offset-2 hover:underline"
-                        onClick={() => openWhatsAppDraft(values)}
-                      >
-                        Send via WhatsApp
-                      </button>
+                      {submitState.message}
+                      {isWhatsAppConfigured() ? (
+                        <>
+                          {" "}
+                          <button
+                            type="button"
+                            className="font-medium text-accent underline-offset-2 hover:underline"
+                            onClick={() => openWhatsAppDraft(values)}
+                          >
+                            Send via WhatsApp
+                          </button>
+                        </>
+                      ) : null}
                     </p>
                   ) : null}
 

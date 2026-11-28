@@ -1,5 +1,6 @@
 export const site = {
   name: "VALTREX STUDIOS",
+  tagline: "Your Vision. Our Code.",
   title: "Valtrex Studios | Digital Products & Growth",
   description:
     "Valtrex Studios builds websites, apps, AI automation and custom digital systems that help ambitious businesses grow. Design, development and growth with one focused team.",
@@ -7,6 +8,20 @@ export const site = {
   whatsapp: "https://wa.me/0000000000",
   year: 2026,
 };
+
+const PLACEHOLDER_WHATSAPP = "https://wa.me/0000000000";
+const PLACEHOLDER_INSTAGRAM = "https://instagram.com/youragency";
+
+export function isWhatsAppConfigured(): boolean {
+  return site.whatsapp !== PLACEHOLDER_WHATSAPP && !site.whatsapp.includes("0000000000");
+}
+
+export function isInstagramConfigured(): boolean {
+  return (
+    site.instagram !== PLACEHOLDER_INSTAGRAM &&
+    !site.instagram.includes("instagram.com/youragency")
+  );
+}
 
 export type Project = {
   number: string;
@@ -67,6 +82,7 @@ export type Service = {
   number: string;
   title: string;
   description: string;
+  href?: string;
 };
 
 export const services: Service[] = [
@@ -75,12 +91,14 @@ export const services: Service[] = [
     title: "Web Design & Development",
     description:
       "High-performance websites designed to turn visitors into customers.",
+    href: "/services/website-development",
   },
   {
     number: "02",
     title: "App Development",
     description:
       "Modern web and mobile applications built around real business workflows.",
+    href: "/services/app-development",
   },
   {
     number: "03",
@@ -197,3 +215,406 @@ export const quoteBudgetRanges = [
   "Large or ongoing engagement",
   "Not sure yet",
 ] as const;
+
+export type FaqItem = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
+export const faqItems: FaqItem[] = [
+  {
+    id: "services",
+    question: "What services does Valtrex Studios offer?",
+    answer:
+      "We focus on website development, web apps and dashboards, SEO, and monthly website maintenance. Each engagement is scoped around your business goals, content and timeline.",
+  },
+  {
+    id: "timeline",
+    question: "How long does it take to build a website?",
+    answer:
+      "Timelines depend on scope, content readiness and integrations. A focused marketing site often takes a few weeks; larger builds with custom features take longer. We outline realistic milestones before development begins.",
+  },
+  {
+    id: "mobile",
+    question: "Will my website work on mobile devices?",
+    answer:
+      "Yes. We design and build responsive layouts so pages read well on phones, tablets and desktops — with attention to performance, touch targets and accessible navigation.",
+  },
+  {
+    id: "redesign",
+    question: "Can you redesign or improve my existing website?",
+    answer:
+      "Absolutely. We can refresh visuals, improve structure, tighten performance, or rebuild sections that no longer fit how your business works — whether that means evolving the current site or a cleaner new build.",
+  },
+  {
+    id: "maintenance",
+    question:
+      "Do you provide website maintenance and support after launch?",
+    answer:
+      "Yes. Our monthly website maintenance covers updates, fixes and ongoing care so your site stays secure and current. We also handle improvements as your business evolves.",
+  },
+  {
+    id: "cost",
+    question: "How much does it cost to build a website?",
+    answer:
+      "Every project is different. We do not list fixed package prices online — share your goals through our contact form or a call and we will propose scope and investment based on what you actually need.",
+  },
+];
+
+export type CoreService = {
+  slug: string;
+  number: string;
+  title: string;
+  summary: string;
+  metaDescription: string;
+  overview: string;
+  deliverables: { title: string; description: string }[];
+  relatedSlugs: string[];
+  relatedLabels: Record<string, string>;
+  ctaTitle: string;
+  ctaDescription: string;
+};
+
+export const coreServices: CoreService[] = [
+  {
+    slug: "website-development",
+    number: "01",
+    title: "Web Design & Development",
+    summary:
+      "High-performance marketing and business websites with clear structure, refined visuals and room to grow.",
+    metaDescription:
+      "Web design and development for ambitious brands — landing pages, business sites and e-commerce, with responsive design and a focused build process from Valtrex Studios.",
+    overview:
+      "We design and develop websites that present your business clearly and convert attention into action. From structure and visual direction through launch, you work directly with the team shipping the work.",
+    deliverables: [
+      {
+        title: "Strategy & structure",
+        description:
+          "Sitemaps, page goals and content hierarchy aligned with how customers actually discover and evaluate you.",
+      },
+      {
+        title: "Design & build",
+        description:
+          "Editorial layouts, responsive components and performance-minded development on modern web foundations.",
+      },
+      {
+        title: "Launch & handover",
+        description:
+          "Deployment, quality checks and a clear handover so your team knows how to manage the site going forward.",
+      },
+      {
+        title: "Growth-ready foundation",
+        description:
+          "Clean markup and flexible patterns so you can add pages, campaigns or integrations without starting over.",
+      },
+    ],
+    relatedSlugs: ["web-apps", "seo", "maintenance"],
+    relatedLabels: {
+      "web-apps": "Web Apps & Dashboards",
+      seo: "SEO",
+      maintenance: "Website Maintenance",
+    },
+    ctaTitle: "Discuss your website",
+    ctaDescription:
+      "Tell us what you are building or improving. We will recommend a practical scope and timeline — pricing is shared after we understand your requirements.",
+  },
+  {
+    slug: "web-apps",
+    number: "02",
+    title: "Web Apps & Dashboards",
+    summary:
+      "Custom web applications and dashboards shaped around real workflows, data and daily operations.",
+    metaDescription:
+      "Web apps and dashboards tailored to your workflows — design, development and iteration from Valtrex Studios.",
+    overview:
+      "When off-the-shelf tools do not fit, we build focused web apps and dashboards: authentication, data views, admin tools and integrations that match how your team works.",
+    deliverables: [
+      {
+        title: "Workflow mapping",
+        description:
+          "We translate processes, roles and data needs into a clear product shape before writing production code.",
+      },
+      {
+        title: "Interface design",
+        description:
+          "Dense information, done cleanly — dashboards and flows that stay usable on desktop and mobile.",
+      },
+      {
+        title: "Full-stack development",
+        description:
+          "Reliable foundations, APIs and front-end experiences built for maintainability and iteration.",
+      },
+      {
+        title: "Iteration after launch",
+        description:
+          "Ship a solid v1, then refine with real usage — we plan for feedback and evolving requirements.",
+      },
+    ],
+    relatedSlugs: ["website-development", "maintenance"],
+    relatedLabels: {
+      "website-development": "Website Development",
+      maintenance: "Website Maintenance",
+    },
+    ctaTitle: "Scope your web app",
+    ctaDescription:
+      "Share the problem you are solving and the tools you use today. We will outline an approach and discuss investment once scope is clear.",
+  },
+  {
+    slug: "seo",
+    number: "03",
+    title: "SEO",
+    summary:
+      "Technical and on-page foundations that help search engines understand your site and users find what matters.",
+    metaDescription:
+      "SEO services for growing businesses — technical health, structure and content foundations from Valtrex Studios.",
+    overview:
+      "Search visibility starts with a site that is fast, well structured and easy to understand. We improve technical health, on-page clarity and the systems that support long-term content growth.",
+    deliverables: [
+      {
+        title: "Technical review",
+        description:
+          "Crawlability, performance signals and structural issues that affect how search engines read your site.",
+      },
+      {
+        title: "On-page structure",
+        description:
+          "Titles, headings, metadata patterns and internal linking that reinforce priority pages and topics.",
+      },
+      {
+        title: "Content alignment",
+        description:
+          "Practical guidance so new pages and updates support the queries and audiences you care about.",
+      },
+      {
+        title: "Ongoing refinement",
+        description:
+          "Monthly SEO engagements to track improvements, fix regressions and keep foundations solid as the site evolves.",
+      },
+    ],
+    relatedSlugs: ["website-development", "maintenance"],
+    relatedLabels: {
+      "website-development": "Website Development",
+      maintenance: "Website Maintenance",
+    },
+    ctaTitle: "Improve search visibility",
+    ctaDescription:
+      "Let us know your site, market and goals. We will suggest a focused SEO plan — costs are discussed once scope is defined.",
+  },
+  {
+    slug: "maintenance",
+    number: "04",
+    title: "Website Maintenance",
+    summary:
+      "Monthly care for your live site — updates, fixes and steady improvements without rebuilding from scratch.",
+    metaDescription:
+      "Monthly website maintenance and support — updates, fixes and dependable care from Valtrex Studios.",
+    overview:
+      "After launch, your site still needs attention. Our maintenance offering keeps dependencies current, resolves issues quickly and makes room for thoughtful improvements over time.",
+    deliverables: [
+      {
+        title: "Updates & monitoring",
+        description:
+          "Routine updates and checks so your site stays secure, stable and aligned with the platforms it runs on.",
+      },
+      {
+        title: "Bug fixes & tweaks",
+        description:
+          "Responsive support for layout issues, broken flows and small content or design adjustments.",
+      },
+      {
+        title: "Performance care",
+        description:
+          "Ongoing attention to speed and quality so visitors get a consistent experience as content changes.",
+      },
+      {
+        title: "Planned improvements",
+        description:
+          "A steady rhythm for refinements that do not warrant a full rebuild — new sections, integrations or UX polish.",
+      },
+    ],
+    relatedSlugs: ["website-development", "seo"],
+    relatedLabels: {
+      "website-development": "Website Development",
+      seo: "SEO",
+    },
+    ctaTitle: "Keep your site maintained",
+    ctaDescription:
+      "Tell us about your current site and how you would like support. We will recommend a maintenance rhythm and discuss pricing directly.",
+  },
+];
+
+export function getCoreServiceBySlug(slug: string): CoreService | undefined {
+  return coreServices.find((service) => service.slug === slug);
+}
+
+export type ServiceCategoryOption = {
+  id: string;
+  label: string;
+  description: string;
+  capabilities: string[];
+};
+
+export type WebsiteDevelopmentType = ServiceCategoryOption;
+
+export const websiteDevelopmentTypes: WebsiteDevelopmentType[] = [
+  {
+    id: "landing-page",
+    label: "Landing Page",
+    description:
+      "A focused, high-converting page designed to promote a product, service, campaign or specific offer.",
+    capabilities: [
+      "Conversion-focused hero section",
+      "Clear call-to-action buttons",
+      "Features and benefits",
+      "Testimonials section (optional — we do not add fabricated quotes)",
+      "Lead enquiry form",
+      "Mobile-responsive design",
+    ],
+  },
+  {
+    id: "standard-website",
+    label: "Standard Website",
+    description:
+      "A clean and professional website for individuals, creators or small projects that need an online presence.",
+    capabilities: [
+      "Homepage",
+      "About section or page",
+      "Services or offerings",
+      "Contact section",
+      "Responsive design",
+      "Basic SEO setup",
+    ],
+  },
+  {
+    id: "business-website",
+    label: "Business Website",
+    description:
+      "A complete professional website that helps businesses showcase their services, build credibility and generate enquiries.",
+    capabilities: [
+      "Professional homepage",
+      "About the business",
+      "Dedicated service pages",
+      "Portfolio or gallery",
+      "Contact and enquiry form",
+      "WhatsApp integration when your contact details are configured",
+      "SEO-friendly structure",
+      "Responsive design",
+    ],
+  },
+  {
+    id: "ecommerce-website",
+    label: "E-commerce Website",
+    description:
+      "An online store where businesses can showcase products and sell directly to customers.",
+    capabilities: [
+      "Product catalogue",
+      "Product detail pages",
+      "Shopping cart",
+      "Checkout flow",
+      "Order management",
+      "Payment gateway integration",
+      "Mobile-responsive shopping experience",
+    ],
+  },
+];
+
+export const appDevelopmentService: CoreService = {
+  slug: "app-development",
+  number: "02",
+  title: "App Development",
+  summary:
+    "Native, cross-platform and business applications built around real workflows and the people who use them every day.",
+  metaDescription:
+    "App development for Android, iOS, business and customer apps — native and cross-platform builds from Valtrex Studios.",
+  overview:
+    "We design and build applications that fit how your team or customers actually work — from native mobile apps to internal business tools and cross-platform products. You work directly with the people shipping the build.",
+  deliverables: [],
+  relatedSlugs: ["web-apps", "website-development", "maintenance"],
+  relatedLabels: {
+    "web-apps": "Web Apps & Dashboards",
+    "website-development": "Web Design & Development",
+    maintenance: "Website Maintenance",
+  },
+  ctaTitle: "Discuss your app",
+  ctaDescription:
+    "Share the problem you are solving, your users and any platforms you need to support. We will outline a practical scope and discuss investment once requirements are clear.",
+};
+
+export const appDevelopmentCategories: ServiceCategoryOption[] = [
+  {
+    id: "android",
+    label: "Android Apps",
+    description:
+      "Native Android applications designed to deliver reliable experiences across Android devices.",
+    capabilities: [
+      "Custom Android application development",
+      "User-friendly interfaces",
+      "API and backend integration",
+      "Push notifications",
+      "Authentication and user accounts",
+      "Performance optimization",
+      "Play Store deployment support",
+    ],
+  },
+  {
+    id: "ios",
+    label: "iOS Apps",
+    description:
+      "Modern iOS applications designed for Apple's mobile ecosystem.",
+    capabilities: [
+      "Custom iPhone application development",
+      "Native iOS user experience",
+      "API and backend integration",
+      "User authentication",
+      "Push notifications",
+      "Performance optimization",
+      "App Store submission support",
+    ],
+  },
+  {
+    id: "business",
+    label: "Business Apps",
+    description:
+      "Custom applications that help companies manage internal operations and business workflows.",
+    capabilities: [
+      "Employee and team management",
+      "Business dashboards",
+      "Workflow automation",
+      "Data and reporting",
+      "Role-based access",
+      "Internal operational tools",
+      "Third-party integrations",
+    ],
+  },
+  {
+    id: "customer",
+    label: "Customer Apps",
+    description:
+      "Mobile applications that help businesses connect with customers and deliver better digital experiences.",
+    capabilities: [
+      "Customer registration and login",
+      "User profiles",
+      "Service or product browsing",
+      "Booking or ordering workflows where required",
+      "Notifications",
+      "Customer support features",
+      "Secure data management",
+    ],
+  },
+  {
+    id: "cross-platform",
+    label: "Cross-Platform Apps",
+    description:
+      "Applications built for Android and iOS using a shared development approach.",
+    capabilities: [
+      "Shared codebase",
+      "Android and iOS support",
+      "Consistent user experience",
+      "API and backend integration",
+      "Responsive interfaces",
+      "Easier ongoing maintenance",
+      "Performance optimization",
+    ],
+  },
+];

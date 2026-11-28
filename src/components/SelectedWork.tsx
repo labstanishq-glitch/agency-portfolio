@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { getHomeFeaturedProjects } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
 import { SelectedWorkCard } from "@/components/SelectedWorkCard";
+import { TextLink } from "@/components/ui/TextLink";
 
 export function SelectedWork() {
   const featured = getHomeFeaturedProjects();
@@ -9,7 +9,7 @@ export function SelectedWork() {
   return (
     <section
       id="work"
-      className="relative scroll-mt-24 overflow-hidden border-t border-border section-pad"
+      className="section-feature relative scroll-mt-24 overflow-hidden border-t border-border"
     >
       <div
         className="pointer-events-none absolute inset-0 -z-0"
@@ -25,9 +25,7 @@ export function SelectedWork() {
             <p className="eyebrow mb-4">Our Work</p>
           </Reveal>
           <Reveal delay={0.06}>
-            <h2 className="font-display text-[clamp(1.875rem,3.8vw,2.75rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-light-cream text-pretty">
-              Selected Work.
-            </h2>
+            <h2 className="section-title text-pretty">Selected Work.</h2>
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[0.9375rem] leading-[1.68] text-muted text-pretty sm:mt-6 sm:text-base">
@@ -39,11 +37,9 @@ export function SelectedWork() {
 
         {featured.length > 0 ? (
           <ul className="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6">
-            {featured.map((project, i) => (
+            {featured.map((project) => (
               <li key={project.number} className="h-full">
-                <Reveal delay={0.14 + i * 0.06} className="h-full">
-                  <SelectedWorkCard project={project} layout="split" />
-                </Reveal>
+                <SelectedWorkCard project={project} layout="split" />
               </li>
             ))}
           </ul>
@@ -57,12 +53,7 @@ export function SelectedWork() {
 
         <Reveal delay={0.2}>
           <p className="mt-10 text-center sm:mt-12">
-            <Link
-              href="/work"
-              className="text-[0.8125rem] font-medium text-light-cream/90 transition-colors duration-200 hover:text-accent"
-            >
-              View all work →
-            </Link>
+            <TextLink href="/work">View all work →</TextLink>
           </p>
         </Reveal>
       </div>

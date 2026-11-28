@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
 import { contactMethods, needOptions } from "@/lib/data";
 
 type FormState = {
@@ -48,48 +47,19 @@ const labelClass = "mb-2 block text-[0.8125rem] font-medium text-light-cream/95"
 export function BookingForm() {
   const [values, setValues] = useState<FormState>(initial);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const nextErrors = validate(values);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      setUnavailable(false);
+      return;
+    }
 
-    // Hook for future API / calendar integration
-    setSubmitted(true);
+    setUnavailable(true);
   };
-
-  if (submitted) {
-    return (
-      <motion.div
-        className="border border-border bg-surface/30 p-8 text-center sm:p-12"
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35 }}
-        role="status"
-      >
-        <p className="font-display text-xl font-semibold text-light-cream sm:text-2xl">
-          Thank you — we&apos;ve received your message.
-        </p>
-        <p className="mx-auto mt-4 max-w-md text-[0.875rem] leading-relaxed text-muted sm:text-[0.9375rem]">
-          We&apos;ll review your details and get back to you shortly using your
-          preferred contact method.
-        </p>
-        <button
-          type="button"
-          className="mt-8 text-[0.8125rem] font-medium text-accent transition-colors hover:text-[#ff7d35]"
-          onClick={() => {
-            setSubmitted(false);
-            setValues(initial);
-            setErrors({});
-          }}
-        >
-          Send another message
-        </button>
-      </motion.div>
-    );
-  }
 
   return (
     <form
@@ -242,6 +212,15 @@ export function BookingForm() {
           ))}
         </div>
       </fieldset>
+
+      {unavailable ? (
+        <p
+          role="alert"
+          className="text-sm leading-relaxed text-accent sm:col-span-2"
+        >
+          This form can&apos;t be submitted right now. Your message was not sent.
+        </p>
+      ) : null}
 
       <div className="flex sm:col-span-2 sm:justify-start">
         <button

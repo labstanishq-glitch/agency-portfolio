@@ -1,24 +1,29 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { site } from "@/lib/data";
-
-const links = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Discuss", href: "#discuss" },
-  { label: "About", href: "#about" },
-];
+import { Logo } from "@/components/ui/Logo";
+import { bookCallHref, mainNavLinks, type SolutionsCategoryId } from "@/lib/navigation";
+import { SolutionsMegaMenu } from "@/components/SolutionsMegaMenu";
+import { SolutionsMobileNav } from "@/components/SolutionsMobileNav";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [solutionsCategory, setSolutionsCategory] =
+    useState<SolutionsCategoryId>("web");
   const reduced = useReducedMotion();
+  const pathname = usePathname();
+  const solutionsMenuId = "solutions-mega-menu";
+  const headerRef = useRef<HTMLElement>(null);
+  const isCurrent = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  const solutionsCurrent = pathname.startsWith("/services");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -29,7 +34,7 @@ export function Navbar() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     document.body.style.overflow = "hidden";
@@ -40,90 +45,176 @@ export function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!solutionsOpen) return;
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setSolutionsOpen(false);
+      }
+    };
+
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSolutionsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [solutionsOpen]);
+
   const shellClass = scrolled
-    ? "border-border bg-background/92 shadow-[0_1px_0_rgba(250,243,225,0.06)]"
-    : "border-transparent bg-background/70";
+    ? "nav-editorial-shell nav-editorial-shell--scrolled"
+    : "nav-editorial-shell";
+
+  const onSolutionsKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setSolutionsOpen((value) => !value);
+    }
+    if (event.key === "Escape") {
+      setSolutionsOpen(false);
+    }
+  };
+
+  const desktopLinks = mainNavLinks.filter((link) => link.label !== "Work");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6">
-      <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between border-b px-1 py-2.5 backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-300 sm:px-2 ${shellClass}`}
-        aria-label="Main"
-      >
-        <Link
-          href="/"
-          className="group inline-flex min-w-0 items-center gap-2 text-light-cream transition-colors hover:text-cream sm:gap-2.5"
-          aria-label="Valtrex Studios home"
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6"
+    >
+      <div className="relative mx-auto max-w-6xl">
+        <nav
+          className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-full border px-3 py-2 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 sm:px-4 sm:py-2.5 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:px-5 ${shellClass}`}
+          aria-label="Main"
         >
-          <Image
-            src="/branding/valtrex-logo.png"
-            alt=""
-            width={1024}
-            height={1024}
-            priority
-            className="h-[1.3rem] w-[1.3rem] shrink-0 sm:h-6 sm:w-6"
-          />
-          <span className="whitespace-nowrap font-[family-name:var(--font-space-grotesk)] text-[0.68rem] font-bold tracking-[0.1em] text-inherit transition-colors group-hover:text-cream min-[360px]:text-[0.7rem] min-[360px]:tracking-[0.12em] sm:text-xs">
-            {site.name}
-          </span>
-        </Link>
+          <Logo size="sm" priority className="min-w-0" />
 
-        <ul className="hidden items-center gap-7 md:flex">
-          {links.map((link) => (
-            <li key={link.href}>
+          <ul className="hidden items-center justify-center gap-5 md:flex lg:gap-8">
+            <li>
               <Link
-                href={link.href}
-                className="relative text-[0.8125rem] font-medium text-muted transition-colors duration-200 hover:text-light-cream"
+                href="/work"
+                className={`nav-editorial-link ${isCurrent("/work") ? "nav-editorial-link--active" : ""}`}
+                aria-current={isCurrent("/work") ? "page" : undefined}
               >
-                {link.label}
+                Work
               </Link>
             </li>
-          ))}
-        </ul>
 
-        <div className="hidden md:block">
-          <Link
-            href="#book"
-            className="inline-flex items-center rounded-sm border border-accent/80 bg-accent px-4 py-2 text-[0.8125rem] font-medium text-[#0B0D0F] transition-[background-color,border-color] duration-200 hover:border-accent hover:bg-[#ff7d35]"
+            <li className="relative">
+              <button
+                type="button"
+                className={`nav-editorial-link inline-flex items-center gap-1.5 ${
+                  solutionsOpen || solutionsCurrent ? "nav-editorial-link--active" : ""
+                } ${solutionsOpen ? "nav-editorial-link--accent" : ""}`}
+                aria-current={solutionsCurrent ? "page" : undefined}
+                aria-expanded={solutionsOpen}
+                aria-haspopup="true"
+                aria-controls={solutionsMenuId}
+                onClick={() => setSolutionsOpen((value) => !value)}
+                onKeyDown={onSolutionsKeyDown}
+              >
+                Solutions
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-300 ease-out ${
+                    solutionsOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden
+                />
+              </button>
+            </li>
+
+            {desktopLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`nav-editorial-link ${isCurrent(link.href) ? "nav-editorial-link--active" : ""}`}
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center justify-end md:col-start-3">
+          <motion.div
+            className="hidden md:block"
+            whileHover={reduced ? undefined : { x: 2 }}
+            transition={{ duration: 0.22 }}
           >
-            Book a Call
-          </Link>
-        </div>
+            <Link href={bookCallHref} className="nav-cta-editorial">
+              Book a Call
+            </Link>
+          </motion.div>
 
-        <button
-          type="button"
-          className="flex h-9 w-9 items-center justify-center border border-border text-light-cream transition-colors hover:border-light-cream/25 md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
-      </nav>
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center text-light-cream transition-colors hover:text-accent md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+          </div>
+        </nav>
+
+        <SolutionsMegaMenu
+          open={solutionsOpen}
+          activeCategory={solutionsCategory}
+          onCategoryChange={setSolutionsCategory}
+          menuId={solutionsMenuId}
+        />
+      </div>
 
       <AnimatePresence>
         {open ? (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 bg-background/96 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-40 bg-background/97 backdrop-blur-sm md:hidden"
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.22 }}
           >
-            <div className="flex h-full flex-col px-6 pt-20 pb-10">
-              <ul className="flex flex-col gap-5">
-                {links.map((link, i) => (
+            <div className="flex h-full flex-col overflow-y-auto px-6 pt-24 pb-12">
+              <ul className="flex flex-col gap-6">
+                <motion.li
+                  initial={reduced ? false : { opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0, duration: 0.25 }}
+                >
+                  <Link
+                    href="/work"
+                    className="font-display text-[1.65rem] font-semibold tracking-tight text-light-cream"
+                    aria-current={isCurrent("/work") ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    Work
+                  </Link>
+                </motion.li>
+
+                <SolutionsMobileNav onNavigate={() => setOpen(false)} />
+
+                {desktopLinks.map((link, i) => (
                   <motion.li
                     key={link.href}
                     initial={reduced ? false : { opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.04, duration: 0.25 }}
+                    transition={{ delay: (i + 1) * 0.04, duration: 0.25 }}
                   >
                     <Link
                       href={link.href}
-                      className="font-display text-2xl font-semibold tracking-tight text-light-cream"
+                      className="font-display text-[1.65rem] font-semibold tracking-tight text-light-cream"
+                      aria-current={isCurrent(link.href) ? "page" : undefined}
                       onClick={() => setOpen(false)}
                     >
                       {link.label}
@@ -132,8 +223,8 @@ export function Navbar() {
                 ))}
               </ul>
               <Link
-                href="#book"
-                className="mt-8 inline-flex items-center justify-center rounded-sm bg-accent px-6 py-3.5 text-sm font-medium text-[#0B0D0F]"
+                href={bookCallHref}
+                className="nav-cta-editorial mt-10 inline-flex text-base"
                 onClick={() => setOpen(false)}
               >
                 Book a Call

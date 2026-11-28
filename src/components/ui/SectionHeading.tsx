@@ -1,4 +1,5 @@
 type SectionHeadingProps = {
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   align?: "left" | "center";
@@ -6,6 +7,7 @@ type SectionHeadingProps = {
 };
 
 export function SectionHeading({
+  eyebrow,
   title,
   subtitle,
   align = "left",
@@ -15,11 +17,8 @@ export function SectionHeading({
 
   return (
     <header className={`max-w-2xl ${alignClass} ${className}`}>
-      <h2
-        className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-light-cream"
-      >
-        {title}
-      </h2>
+      {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
+      <h2 className="section-title text-pretty">{title}</h2>
       {subtitle ? (
         <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-muted sm:text-base">
           {subtitle}

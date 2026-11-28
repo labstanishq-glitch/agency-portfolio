@@ -1,20 +1,15 @@
-import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextLink } from "@/components/ui/TextLink";
 
 export function AboutSection() {
   return (
-    <section
-      id="about"
-      className="section-pad scroll-mt-24 border-t border-border"
-    >
+    <section id="about" className="section-quiet scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.55fr)] lg:gap-16 lg:items-end">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.55fr)] lg:items-end lg:gap-16">
             <div>
               <p className="eyebrow mb-4">About</p>
-              <h2
-                className="font-display text-[clamp(1.875rem,3.8vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-light-cream"
-              >
+              <h2 className="section-title">
                 Small team.
                 <br />
                 Big execution.
@@ -26,12 +21,9 @@ export function AboutSection() {
                 digital products, websites and automation systems — with direct
                 access to the people doing the work.
               </p>
-              <Link
-                href="#book"
-                className="mt-6 inline-flex text-[0.8125rem] font-medium text-light-cream transition-colors duration-200 hover:text-accent"
-              >
+              <TextLink href="#book" className="mt-6">
                 Start a conversation →
-              </Link>
+              </TextLink>
             </div>
           </div>
         </Reveal>

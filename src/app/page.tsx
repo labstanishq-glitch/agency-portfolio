@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <PageEntrance>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <TrustStrip />
         <SelectedWork />

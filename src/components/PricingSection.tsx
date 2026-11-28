@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { websitePackages, websiteQuoteServiceLabel } from "@/lib/data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SurfacePanel } from "@/components/ui/SurfacePanel";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { QuoteRequestModal } from "@/components/QuoteRequestModal";
@@ -21,13 +22,10 @@ export function PricingSection() {
   };
 
   return (
-    <section
-      id="discuss"
-      className="section-pad scroll-mt-24 border-t border-border bg-surface/10"
-    >
+    <section id="discuss" className="section-feature scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <div className="border border-border/80 bg-surface/20 p-8 sm:p-10 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:p-12">
+          <SurfacePanel className="p-8 sm:p-10 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:p-12">
             <SectionHeading
               title="Let's Discuss Your Project"
               subtitle="Every project is different. Let's discuss your requirements and create a solution tailored to your goals."
@@ -46,7 +44,7 @@ export function PricingSection() {
                 Get a Quote
               </Button>
             </div>
-          </div>
+          </SurfacePanel>
         </Reveal>
       </div>
 

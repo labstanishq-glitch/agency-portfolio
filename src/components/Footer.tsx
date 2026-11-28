@@ -1,13 +1,7 @@
 import Link from "next/link";
-import { site } from "@/lib/data";
-
-const footerLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Discuss", href: "#discuss" },
-  { label: "About", href: "#about" },
-  { label: "Book a Call", href: "#book" },
-];
+import { isInstagramConfigured, isWhatsAppConfigured, site } from "@/lib/data";
+import { Logo } from "@/components/ui/Logo";
+import { bookCallHref, footerNavLinks } from "@/lib/navigation";
 
 export function Footer() {
   return (
@@ -15,8 +9,10 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <p className="font-display text-xs font-semibold tracking-[0.22em] text-light-cream">
-              {site.name}
+            <Logo size="sm" />
+            <p className="brand-tagline mt-3 sm:mt-3.5">
+              {site.tagline.replace(" Our Code.", "")}{" "}
+              <span className="text-accent">Our Code.</span>
             </p>
             <p className="mt-4 max-w-sm text-[0.875rem] leading-relaxed text-muted">
               Digital products, websites and automation for businesses that
@@ -26,7 +22,7 @@ export function Footer() {
           <div className="lg:col-span-3">
             <p className="eyebrow text-[0.625rem]">Navigate</p>
             <ul className="mt-4 space-y-2.5">
-              {footerLinks.map((link) => (
+              {footerNavLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -37,30 +33,42 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6">
+              <Link
+                href={bookCallHref}
+                className="text-[0.875rem] font-medium text-accent transition-colors hover:text-accent-hover"
+              >
+                Book a call
+              </Link>
+            </p>
           </div>
           <div className="lg:col-span-4">
             <p className="eyebrow text-[0.625rem]">Connect</p>
             <ul className="mt-4 space-y-2.5 text-[0.875rem]">
-              <li>
-                <a
-                  href={site.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-light-cream/85 transition-colors duration-200 hover:text-accent"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-light-cream/85 transition-colors duration-200 hover:text-accent"
-                >
-                  WhatsApp
-                </a>
-              </li>
+              {isInstagramConfigured() ? (
+                <li>
+                  <a
+                    href={site.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-light-cream/85 transition-colors duration-200 hover:text-accent"
+                  >
+                    Instagram
+                  </a>
+                </li>
+              ) : null}
+              {isWhatsAppConfigured() ? (
+                <li>
+                  <a
+                    href={site.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-light-cream/85 transition-colors duration-200 hover:text-accent"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>
