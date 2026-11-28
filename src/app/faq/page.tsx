@@ -4,7 +4,9 @@ import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/PageHero";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/motion/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { faqItems } from "@/lib/data";
+import { faqPageGraph } from "@/lib/jsonLd";
 import { pageMetadata } from "@/lib/metadata";
 import { bookCallHref } from "@/lib/navigation";
 
@@ -18,6 +20,7 @@ export default function FaqPage() {
   return (
     <PageShell>
       <main id="main" tabIndex={-1} className="outline-none">
+        <JsonLd data={faqPageGraph(faqItems)} />
         <PageHero
           eyebrow="FAQ"
           title="Common questions"

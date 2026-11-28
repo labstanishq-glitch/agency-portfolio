@@ -24,13 +24,15 @@ export function Logo({
   showWordmark = true,
   className = "",
   wordmarkClassName = "",
-  imageAlt = "",
+  imageAlt,
 }: LogoProps) {
+  const resolvedAlt =
+    imageAlt ?? (showWordmark ? "" : "Valtrex Studios logo");
   const content = (
     <>
       <Image
         src="/branding/valtrex-logo.jpg"
-        alt={imageAlt}
+        alt={resolvedAlt}
         width={64}
         height={64}
         priority={priority}

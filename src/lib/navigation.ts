@@ -40,6 +40,7 @@ export const solutionsCategories: SolutionsCategory[] = [
 
 export const mainNavLinks = [
   { label: "Work", href: "/work" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
@@ -49,8 +50,10 @@ export const footerNavLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Our Work", href: "/work" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
+  { label: "Privacy", href: "/privacy" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

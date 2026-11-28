@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Syne, DM_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteIntro } from "@/components/SiteIntro";
 import { site } from "@/lib/data";
+import { globalSiteGraph } from "@/lib/jsonLd";
+import { siteOrigin } from "@/lib/siteUrl";
 
 const syne = Syne({
   variable: "--font-syne",
@@ -25,7 +28,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
-  metadataBase: new URL("https://valtrexstudios.com"),
+  metadataBase: new URL(siteOrigin),
   alternates: { canonical: "/" },
   icons: {
     icon: [{ url: "/branding/valtrex-logo.jpg", type: "image/jpeg" }],
@@ -61,6 +64,7 @@ export default function RootLayout({
       className={`${syne.variable} ${dmSans.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-light-cream">
+        <JsonLd data={globalSiteGraph()} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

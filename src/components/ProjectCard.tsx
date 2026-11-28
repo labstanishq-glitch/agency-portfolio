@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/lib/data";
+import { getCaseStudyPath, type Project } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
 import { ProjectPreviewPlaceholder } from "@/components/ProjectPreviewPlaceholder";
 
@@ -19,6 +19,9 @@ export function ProjectCard({
   layout = "page",
 }: ProjectCardProps) {
   const liveHref = project.external && project.href ? project.href : undefined;
+  const caseStudyHref = project.caseStudy
+    ? getCaseStudyPath(project.slug)
+    : undefined;
   const hasImage = Boolean(project.image);
   const isSpotlight = layout === "spotlight";
   const isSplit = layout === "split";
@@ -93,12 +96,23 @@ export function ProjectCard({
         <p className="mt-4 text-[0.875rem] leading-[1.65] text-muted sm:text-[0.9375rem]">
           {project.description}
         </p>
-        {liveHref ? (
-          <div className={isSpotlight ? "mt-8 lg:mt-10" : "mt-8"}>
-            <Button href={liveHref} external>
-              View Live Website
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </Button>
+        {caseStudyHref || liveHref ? (
+          <div
+            className={`flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center ${
+              isSpotlight ? "mt-8 lg:mt-10" : "mt-8"
+            }`}
+          >
+            {caseStudyHref ? (
+              <Button href={caseStudyHref} variant={liveHref ? "secondary" : "primary"}>
+                Read case study
+              </Button>
+            ) : null}
+            {liveHref ? (
+              <Button href={liveHref} external variant={caseStudyHref ? "primary" : "primary"}>
+                View Live Website
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Button>
+            ) : null}
           </div>
         ) : null}
       </div>

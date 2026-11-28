@@ -64,10 +64,15 @@ export function Hero() {
               variants={item}
               className="mb-4 flex items-center gap-2.5 sm:mb-5 sm:gap-3"
             >
-              <Logo size="md" linked={false} showWordmark={false} />
-              <h1 className="wordmark text-[clamp(0.78rem,2vw,0.875rem)] tracking-[0.14em] text-light-cream min-[360px]:tracking-[0.16em] sm:tracking-[0.18em]">
+              <Logo
+                size="md"
+                linked={false}
+                showWordmark={false}
+                imageAlt="Valtrex Studios logo"
+              />
+              <p className="wordmark text-[clamp(0.78rem,2vw,0.875rem)] tracking-[0.14em] text-light-cream min-[360px]:tracking-[0.16em] sm:tracking-[0.18em]">
                 {site.name}
-              </h1>
+              </p>
             </motion.div>
 
             <motion.p
@@ -78,19 +83,19 @@ export function Hero() {
               <span className="text-accent">Our Code.</span>
             </motion.p>
 
-            <motion.h2
+            <motion.h1
               variants={headlineItem}
               className="font-display text-[clamp(2.25rem,5.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-light-cream text-pretty"
             >
               We build digital systems that move businesses{" "}
               <span className="text-accent">forward.</span>
-            </motion.h2>
+            </motion.h1>
 
             <motion.p
               variants={item}
               className="reading-width mt-7 max-w-xl text-[0.9375rem] leading-[1.68] text-muted sm:mt-8 sm:text-base"
             >
-              Websites, apps, AI automation and digital solutions built around
+              Websites, mobile apps, web apps, SEO and maintenance — built around
               how your business actually works.
             </motion.p>
 

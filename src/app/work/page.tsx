@@ -10,7 +10,7 @@ import { bookCallHref } from "@/lib/navigation";
 
 export const metadata: Metadata = pageMetadata(
   "Our Work",
-  "Selected website and digital work by Valtrex Studios, including Pattam Café and Calitribe.",
+  "Case studies and selected website work by Valtrex Studios — Pattam Café, Calitribe and more.",
   "/work",
 );
 
@@ -41,8 +41,8 @@ export default function WorkPage() {
             </Reveal>
             <Reveal delay={0.12}>
               <p className="reading-width mt-6 text-[0.9375rem] leading-[1.65] text-muted sm:mt-7 sm:text-base">
-                A snapshot of websites and digital experiences we have built
-                for brands that care about craft and clarity.
+                Case studies and snapshots of websites we have built for brands
+                that care about craft and clarity.
               </p>
             </Reveal>
           </div>

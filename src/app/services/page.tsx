@@ -4,15 +4,21 @@ import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/PageHero";
 import { CoreServiceCard } from "@/components/CoreServiceCard";
 import { Reveal } from "@/components/motion/Reveal";
-import { coreServices } from "@/lib/data";
+import { appDevelopmentService, coreServices } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 import { bookCallHref } from "@/lib/navigation";
 
 export const metadata: Metadata = pageMetadata(
   "Services",
-  "Website development, web apps and dashboards, SEO, and monthly website maintenance from Valtrex Studios.",
+  "Website development, app development, web apps, SEO, and website maintenance from Valtrex Studios.",
   "/services",
 );
+
+const servicesOnPage = [
+  coreServices[0],
+  appDevelopmentService,
+  ...coreServices.slice(1),
+];
 
 export default function ServicesPage() {
   return (
@@ -21,12 +27,12 @@ export default function ServicesPage() {
         <PageHero
           eyebrow="Services"
           title="Digital work, built with focus."
-          description="Four core ways we help businesses ship and grow online. Explore each service or contact us to discuss scope — we share pricing after understanding your goals."
+          description="Five ways we help businesses ship and grow online — from websites and apps to SEO and maintenance. Explore each service or contact us to discuss scope."
         />
         <section className="section-pad border-b border-border pt-0">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ul className="grid gap-5 sm:grid-cols-2">
-              {coreServices.map((service) => (
+              {servicesOnPage.map((service) => (
                 <li key={service.slug} className="h-full">
                   <CoreServiceCard service={service} />
                 </li>

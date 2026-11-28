@@ -3,7 +3,7 @@ export const site = {
   tagline: "Your Vision. Our Code.",
   title: "Valtrex Studios | Digital Products & Growth",
   description:
-    "Valtrex Studios builds websites, apps, AI automation and custom digital systems that help ambitious businesses grow. Design, development and growth with one focused team.",
+    "Valtrex Studios builds websites, apps, and growth-ready digital systems for ambitious businesses. Design, development, and SEO with one focused team.",
   email: "hello@valtrexstudios.com",
   phone: "+91 94342 62225",
   phoneTel: "tel:+919434262225",
@@ -26,7 +26,15 @@ export function isInstagramConfigured(): boolean {
   );
 }
 
+export type ProjectCaseStudy = {
+  challenge: string;
+  approach: string[];
+  outcomes: string[];
+  services: string[];
+};
+
 export type Project = {
+  slug: string;
   number: string;
   name: string;
   category: string;
@@ -40,10 +48,20 @@ export type Project = {
     src: string;
     alt: string;
   };
+  caseStudy?: ProjectCaseStudy;
 };
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function getCaseStudyPath(slug: string): string {
+  return `/work/${slug}`;
+}
 
 export const projects: Project[] = [
   {
+    slug: "pattam-cafe",
     number: "01",
     name: "Pattam Café",
     category: "Website Development",
@@ -57,8 +75,24 @@ export const projects: Project[] = [
       src: "/work/pattam-cafe.png",
       alt: "Pattam Café website homepage, showing the brand, headline, and signature dishes.",
     },
+    caseStudy: {
+      challenge:
+        "Pattam needed a digital presence that matched the warmth of the café — clear menu discovery, brand storytelling and a layout that works on mobile for guests browsing on the go.",
+      approach: [
+        "Structured the site around signature dishes, ambience and location discovery.",
+        "Designed a clean visual hierarchy with photography-forward sections.",
+        "Built a fast, responsive marketing site with straightforward navigation.",
+      ],
+      outcomes: [
+        "Live site at pattam.co aligned with the in-store brand experience.",
+        "Mobile-friendly layout for menu and brand discovery.",
+        "Foundation the team can extend with campaigns or seasonal content.",
+      ],
+      services: ["Web Design & Development", "Responsive UI"],
+    },
   },
   {
+    slug: "calitribe",
     number: "02",
     name: "Calitribe",
     category: "Fitness & Calisthenics Website",
@@ -70,6 +104,21 @@ export const projects: Project[] = [
     image: {
       src: "/work/calitribe.png",
       alt: "Calitribe website homepage, showing the hero with strength training headline and navigation.",
+    },
+    caseStudy: {
+      challenge:
+        "Calitribe needed to present calisthenics training, community and brand energy online — motivating for newcomers without overwhelming detail on a single scroll.",
+      approach: [
+        "Led with a strong hero and training narrative tied to the Andaman community.",
+        "Organised programs, ethos and contact paths with clear calls to action.",
+        "Delivered a responsive build tuned for performance on mobile networks.",
+      ],
+      outcomes: [
+        "Live site at calitribeandaman.com supporting brand credibility.",
+        "Clear pathways for enquiries and program discovery.",
+        "Consistent visual language across desktop and mobile.",
+      ],
+      services: ["Web Design & Development", "Brand-led UX"],
     },
   },
 ];
@@ -230,7 +279,7 @@ export const faqItems: FaqItem[] = [
     id: "services",
     question: "What services does Valtrex Studios offer?",
     answer:
-      "We focus on website development, web apps and dashboards, SEO, and monthly website maintenance. Each engagement is scoped around your business goals, content and timeline.",
+      "We focus on website development, app development, web apps and dashboards, SEO, and monthly website maintenance. Custom software and automation are scoped per project. Each engagement is aligned with your goals, content and timeline.",
   },
   {
     id: "timeline",
@@ -287,7 +336,7 @@ export const coreServices: CoreService[] = [
     summary:
       "High-performance marketing and business websites with clear structure, refined visuals and room to grow.",
     metaDescription:
-      "Web design and development for ambitious brands — landing pages, business sites and e-commerce, with responsive design and a focused build process from Valtrex Studios.",
+      "Web design and development for ambitious brands — landing pages, business sites and e-commerce with responsive design from Valtrex Studios.",
     overview:
       "We design and develop websites that present your business clearly and convert attention into action. From structure and visual direction through launch, you work directly with the team shipping the work.",
     deliverables: [
@@ -324,7 +373,7 @@ export const coreServices: CoreService[] = [
   },
   {
     slug: "web-apps",
-    number: "02",
+    number: "03",
     title: "Web Apps & Dashboards",
     summary:
       "Custom web applications and dashboards shaped around real workflows, data and daily operations.",
@@ -365,7 +414,7 @@ export const coreServices: CoreService[] = [
   },
   {
     slug: "seo",
-    number: "03",
+    number: "04",
     title: "SEO",
     summary:
       "Technical and on-page foundations that help search engines understand your site and users find what matters.",
@@ -406,7 +455,7 @@ export const coreServices: CoreService[] = [
   },
   {
     slug: "maintenance",
-    number: "04",
+    number: "05",
     title: "Website Maintenance",
     summary:
       "Monthly care for your live site — updates, fixes and steady improvements without rebuilding from scratch.",

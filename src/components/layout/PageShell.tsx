@@ -1,3 +1,4 @@
+import { FinalCta } from "@/components/FinalCta";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageEntrance } from "@/components/PageEntrance";
@@ -11,6 +12,7 @@ export function PageShell({ children }: PageShellProps) {
     <PageEntrance>
       <Navbar />
       {children}
+      <FinalCta />
       <Footer />
     </PageEntrance>
   );

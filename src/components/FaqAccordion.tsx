@@ -51,7 +51,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               isOpen ? "border-accent" : "border-transparent"
             }`}
           >
-            <h3>
+            <h2 className="m-0 text-[length:inherit] font-[inherit]">
               <button
                 type="button"
                 id={buttonId}
@@ -75,17 +75,20 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                   aria-hidden
                 />
               </button>
-            </h3>
+            </h2>
             <div
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              hidden={!isOpen}
-              className="pb-6 sm:pb-7"
+              className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                isOpen ? "grid-rows-[1fr] pb-6 sm:pb-7" : "grid-rows-[0fr]"
+              }`}
             >
-              <p className="max-w-3xl text-[0.9375rem] leading-relaxed text-muted">
-                {item.answer}
-              </p>
+              <div className="overflow-hidden">
+                <p className="max-w-3xl text-[0.9375rem] leading-relaxed text-muted">
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );
