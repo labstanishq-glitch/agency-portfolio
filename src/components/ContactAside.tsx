@@ -15,6 +15,22 @@ export function ContactAside() {
         listed online; scope is discussed with you directly.
       </p>
       <ul className="mt-6 space-y-3 text-[0.875rem]">
+        <li>
+          <a
+            href={`mailto:${site.email}`}
+            className="inline-flex text-light-cream/90 transition-colors hover:text-accent"
+          >
+            {site.email}
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.phoneTel}
+            className="inline-flex text-light-cream/90 transition-colors hover:text-accent"
+          >
+            {site.phone}
+          </a>
+        </li>
         {isWhatsAppConfigured() ? (
           <li>
             <Button href={site.whatsapp} external variant="primary" className="w-full sm:w-auto">

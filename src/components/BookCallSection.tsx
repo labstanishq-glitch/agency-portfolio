@@ -1,6 +1,10 @@
 import { BookingForm } from "@/components/BookingForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { SurfacePanel } from "@/components/ui/SurfacePanel";
+import { site } from "@/lib/data";
+
+const contactOptionClass =
+  "inline-flex text-[0.875rem] text-light-cream/90 transition-colors hover:text-accent";
 
 export function BookCallSection() {
   return (
@@ -17,6 +21,28 @@ export function BookCallSection() {
                 Tell us what you&apos;re building, what you&apos;re trying to
                 improve, or where your business is getting stuck.
               </p>
+              <ul className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
+                <li>
+                  <a href={`mailto:${site.email}`} className={contactOptionClass}>
+                    Email — {site.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={site.phoneTel} className={contactOptionClass}>
+                    Phone — {site.phone}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={site.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={contactOptionClass}
+                  >
+                    WhatsApp Business →
+                  </a>
+                </li>
+              </ul>
             </div>
           </Reveal>
           <Reveal delay={0.06}>

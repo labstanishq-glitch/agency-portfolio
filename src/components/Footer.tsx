@@ -45,6 +45,14 @@ export function Footer() {
           <div className="lg:col-span-4">
             <p className="eyebrow text-[0.625rem]">Connect</p>
             <ul className="mt-4 space-y-2.5 text-[0.875rem]">
+              <li>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="text-light-cream/85 transition-colors duration-200 hover:text-accent"
+                >
+                  {site.email}
+                </a>
+              </li>
               {isInstagramConfigured() ? (
                 <li>
                   <a

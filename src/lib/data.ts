@@ -4,8 +4,11 @@ export const site = {
   title: "Valtrex Studios | Digital Products & Growth",
   description:
     "Valtrex Studios builds websites, apps, AI automation and custom digital systems that help ambitious businesses grow. Design, development and growth with one focused team.",
+  email: "hello@valtrexstudios.com",
+  phone: "+91 94342 62225",
+  phoneTel: "tel:+919434262225",
   instagram: "https://instagram.com/youragency",
-  whatsapp: "https://wa.me/0000000000",
+  whatsapp: "https://wa.me/919434262225",
   year: 2026,
 };
 
