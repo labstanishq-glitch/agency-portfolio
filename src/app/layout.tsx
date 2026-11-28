@@ -11,18 +11,21 @@ const syne = Syne({
   variable: "--font-syne",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: "700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -30,10 +33,6 @@ export const metadata: Metadata = {
   description: site.description,
   metadataBase: new URL(siteOrigin),
   alternates: { canonical: "/" },
-  icons: {
-    icon: [{ url: "/branding/valtrex-logo.jpg", type: "image/jpeg" }],
-    apple: [{ url: "/branding/valtrex-logo.jpg", type: "image/jpeg" }],
-  },
   openGraph: {
     title: site.title,
     description: site.description,

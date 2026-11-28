@@ -28,9 +28,7 @@ export default function FaqPage() {
         />
         <section className="section-pad border-b border-border pt-0">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <Reveal>
-              <FaqAccordion items={faqItems} />
-            </Reveal>
+            <FaqAccordion items={faqItems} />
             <Reveal delay={0.08}>
               <p className="mt-10 text-[0.9375rem] text-muted">
                 Still unsure?{" "}

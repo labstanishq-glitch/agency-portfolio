@@ -1,7 +1,7 @@
 export const SITE_INTRO_KEY = "valtrex-intro";
 export const SITE_INTRO_EVENT = "valtrex-intro-done";
-export const SITE_INTRO_HOLD_MS = 1400;
-export const SITE_INTRO_EXIT_MS = 1750;
+export const SITE_INTRO_HOLD_MS = 550;
+export const SITE_INTRO_EXIT_MS = 750;
 
 let playing = false;
 
@@ -10,7 +10,11 @@ export function shouldPlaySiteIntro(): boolean {
 
   try {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    if (window.matchMedia("(max-width: 767px)").matches) return false;
     if (window.sessionStorage.getItem(SITE_INTRO_KEY) === "1") return false;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    if (connection?.saveData) return false;
     return window.location.pathname === "/";
   } catch {
     return false;

@@ -4,15 +4,12 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useSiteIntroHold } from "@/hooks/useSiteIntroHold";
 import { site } from "@/lib/data";
 
 const easeEditorial = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const reduced = useReducedMotion();
-  const introHold = useSiteIntroHold();
-  const revealed = !introHold;
 
   const container = {
     hidden: {},
@@ -56,8 +53,8 @@ export function Hero() {
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.45fr)] lg:items-center lg:gap-14">
           <motion.div
             variants={container}
-            initial="hidden"
-            animate={revealed ? "visible" : "hidden"}
+            initial={reduced ? "visible" : "hidden"}
+            animate="visible"
             className="max-w-2xl"
           >
             <motion.div
@@ -119,11 +116,7 @@ export function Hero() {
             className="relative mt-14 hidden min-h-[220px] lg:block"
             aria-hidden
             initial={reduced ? false : { opacity: 0, x: 12 }}
-            animate={
-              revealed
-                ? { opacity: 1, x: 0 }
-                : { opacity: 0, x: reduced ? 0 : 12 }
-            }
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.65, delay: 0.35, ease: easeEditorial }}
           >
             <div className="absolute inset-y-10 right-6 w-full max-w-[240px] border border-border/40" />

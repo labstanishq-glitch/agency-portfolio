@@ -8,6 +8,7 @@ export type BlogPost = {
   title: string;
   description: string;
   publishedAt: string;
+  updatedAt?: string;
   author: string;
   tags: string[];
   blocks: BlogBlock[];
@@ -20,6 +21,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A practical checklist for teams planning a website redesign — goals, content, SEO basics and launch readiness.",
     publishedAt: "2026-03-15",
+    updatedAt: "2026-11-28",
     author: "Valtrex Studios",
     tags: ["Website", "SEO", "Strategy"],
     blocks: [
@@ -59,6 +61,31 @@ export const blogPosts: BlogPost[] = [
         type: "p",
         text: "If you are weighing a refresh versus a full rebuild, share your current site and goals with us — we will recommend a scope that matches timeline and budget.",
       },
+      {
+        type: "h2",
+        text: "Define content ownership before design starts",
+      },
+      {
+        type: "p",
+        text: "Redesigns stall when copy is an afterthought. Assign one owner for page structure, messaging and approvals. A simple spreadsheet of pages, primary keywords, and draft headings is often enough to keep designers and developers aligned through build.",
+      },
+      {
+        type: "h2",
+        text: "Prepare redirects and launch checks",
+      },
+      {
+        type: "ul",
+        items: [
+          "Build a redirect map before changing URL patterns.",
+          "Set up staging with noindex until you are ready to switch DNS.",
+          "Test forms, analytics, booking links and key conversions on real devices.",
+          "Run a structured data and performance check on priority templates.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A disciplined launch list prevents the classic post-go-live dip in leads when tracking breaks or high-value URLs 404. Treat QA as part of the project, not a final afternoon task.",
+      },
     ],
   },
   {
@@ -67,6 +94,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Typical timelines for marketing and business websites — what speeds projects up and what adds weeks.",
     publishedAt: "2026-03-01",
+    updatedAt: "2026-11-28",
     author: "Valtrex Studios",
     tags: ["Website", "Process"],
     blocks: [
@@ -103,6 +131,31 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         text: "We share milestone dates after discovery so you know when design, build and launch happen. If you have a fixed deadline, mention it upfront — we will say plainly whether the scope fits.",
+      },
+      {
+        type: "h2",
+        text: "Rough timeline bands for common scopes",
+      },
+      {
+        type: "p",
+        text: "A compact four-to-six page marketing site with supplied copy often lands in the three-to-five week range once discovery is complete. Broader builds — custom authentication, dashboards, multi-template content models, or deep CRM integrations — typically need six to twelve weeks or more, depending on review cycles.",
+      },
+      {
+        type: "h2",
+        text: "How teams shorten delivery without cutting quality",
+      },
+      {
+        type: "ul",
+        items: [
+          "Book a working session to finalise sitemap and primary CTAs in week one.",
+          "Deliver final copy in batches aligned to template types, not page by page ad hoc.",
+          "Nominate one approver for design and one for copy to avoid parallel feedback loops.",
+          "Share brand, legal and accessibility constraints before high-fidelity design.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Timelines are a partnership. The fastest projects we ship are not the smallest — they are the ones where stakeholders communicate early, decide clearly, and treat content as part of the build rather than a handoff at the end.",
       },
     ],
   },

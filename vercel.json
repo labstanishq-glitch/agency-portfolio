@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "valtrexstudios.com" }],
+      "destination": "https://www.valtrexstudios.com/:path*",
+      "permanent": true
+    }
+  ]
+}

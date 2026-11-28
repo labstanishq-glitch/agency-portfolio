@@ -31,12 +31,9 @@ export function SiteIntro() {
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     setPhase("play");
 
     const release = () => {
-      document.body.style.overflow = previousOverflow;
       window.dispatchEvent(new Event(SITE_INTRO_EVENT));
     };
     const exitTimer = window.setTimeout(() => {
@@ -46,7 +43,6 @@ export function SiteIntro() {
     const doneTimer = window.setTimeout(() => setPhase("off"), SITE_INTRO_EXIT_MS);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
     };
@@ -55,7 +51,6 @@ export function SiteIntro() {
   useLayoutEffect(() => {
     if (pathname === "/" || phase === "off") return;
     setPhase("off");
-    document.body.style.overflow = "";
     window.dispatchEvent(new Event(SITE_INTRO_EVENT));
   }, [pathname, phase]);
 
@@ -67,7 +62,7 @@ export function SiteIntro() {
       initial={{ opacity: 1 }}
       animate={{ opacity: phase === "exit" ? 0 : 1 }}
       transition={{ duration: 0.35, ease }}
-      style={{ pointerEvents: phase === "exit" ? "none" : "auto" }}
+      style={{ pointerEvents: "none" }}
       aria-hidden="true"
     >
       <div className="flex max-w-full flex-col items-center text-center">
@@ -81,7 +76,6 @@ export function SiteIntro() {
             alt=""
             width={80}
             height={80}
-            priority
             className="h-16 w-16 sm:h-20 sm:w-20"
           />
         </motion.div>

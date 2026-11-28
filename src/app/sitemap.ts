@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
 import { coreServices, getCaseStudyPath, projects } from "@/lib/data";
+import { lastModifiedForPath } from "@/lib/sitemapLastMod";
 import { absoluteUrl } from "@/lib/siteUrl";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,11 +22,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...coreServices.map((service) => `/services/${service.slug}`),
   ];
   const uniquePaths = [...new Set(paths)];
-  const lastModified = new Date();
 
   return uniquePaths.map((path) => ({
     url: absoluteUrl(path),
-    lastModified,
+    lastModified: lastModifiedForPath(path),
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority: path === "/" ? 1 : path.startsWith("/services/") ? 0.6 : 0.8,
   }));
