@@ -3,7 +3,9 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { getBlogPostsSorted } from "@/lib/blog";
+import { blogIndexGraph } from "@/lib/jsonLd";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata(
@@ -18,6 +20,7 @@ export default function BlogIndexPage() {
   return (
     <PageShell>
       <main id="main" tabIndex={-1} className="outline-none">
+        <JsonLd data={blogIndexGraph(posts)} />
         <PageHero
           eyebrow="Blog"
           title="Notes from the studio"

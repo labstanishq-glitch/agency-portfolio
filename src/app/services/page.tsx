@@ -4,7 +4,9 @@ import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/PageHero";
 import { CoreServiceCard } from "@/components/CoreServiceCard";
 import { Reveal } from "@/components/motion/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { appDevelopmentService, coreServices } from "@/lib/data";
+import { servicesIndexGraph } from "@/lib/jsonLd";
 import { pageMetadata } from "@/lib/metadata";
 import { bookCallHref } from "@/lib/navigation";
 
@@ -24,6 +26,7 @@ export default function ServicesPage() {
   return (
     <PageShell>
       <main id="main" tabIndex={-1} className="outline-none">
+        <JsonLd data={servicesIndexGraph(servicesOnPage)} />
         <PageHero
           eyebrow="Services"
           title="Digital work, built with focus."

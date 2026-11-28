@@ -5,7 +5,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ProcessList } from "@/components/ProcessList";
 import { PrinciplesList } from "@/components/PrinciplesList";
 import { TextLink } from "@/components/ui/TextLink";
+import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/data";
+import { aboutPageGraph } from "@/lib/jsonLd";
 import { pageMetadata } from "@/lib/metadata";
 import { bookCallHref } from "@/lib/navigation";
 
@@ -19,6 +21,7 @@ export default function AboutPage() {
   return (
     <PageShell>
       <main id="main" tabIndex={-1} className="outline-none">
+        <JsonLd data={aboutPageGraph()} />
         <PageHero
           eyebrow="About"
           title="Small team. Big execution."

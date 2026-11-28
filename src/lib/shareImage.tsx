@@ -7,7 +7,12 @@ export const shareImageSize = { width: 1200, height: 630 };
 export const shareImageContentType = "image/png";
 export const shareImageAlt = `${site.name} — ${site.tagline}`;
 
-export async function renderShareImage() {
+type ShareImageOptions = {
+  eyebrow?: string;
+  headline?: string;
+};
+
+export async function renderShareImage(options: ShareImageOptions = {}) {
   const logo = await readFile(
     join(process.cwd(), "public/branding/valtrex-logo.jpg"),
   );
@@ -41,20 +46,49 @@ export async function renderShareImage() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 64, lineHeight: 1.05 }}>
-            {site.tagline.replace(" Our Code.", "")}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              marginTop: 12,
-              fontSize: 64,
-              lineHeight: 1.05,
-              color: "#FF6D1F",
-            }}
-          >
-            Our Code.
-          </div>
+          {options.headline ? (
+            <>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 24,
+                  letterSpacing: 3,
+                  textTransform: "uppercase",
+                  color: "#9CA3AF",
+                  marginBottom: 16,
+                }}
+              >
+                {options.eyebrow ?? "Blog"}
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 52,
+                  lineHeight: 1.08,
+                  maxWidth: "980px",
+                }}
+              >
+                {options.headline}
+              </div>
+            </>
+          ) : (
+            <>
+              <div style={{ display: "flex", fontSize: 64, lineHeight: 1.05 }}>
+                {site.tagline.replace(" Our Code.", "")}
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  marginTop: 12,
+                  fontSize: 64,
+                  lineHeight: 1.05,
+                  color: "#FF6D1F",
+                }}
+              >
+                Our Code.
+              </div>
+            </>
+          )}
         </div>
       </div>
     ),

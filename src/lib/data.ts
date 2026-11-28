@@ -49,6 +49,8 @@ export type Project = {
     alt: string;
   };
   caseStudy?: ProjectCaseStudy;
+  caseStudyPublishedAt?: string;
+  caseStudyUpdatedAt?: string;
 };
 
 export function getProjectBySlug(slug: string): Project | undefined {
@@ -90,6 +92,8 @@ export const projects: Project[] = [
       ],
       services: ["Web Design & Development", "Responsive UI"],
     },
+    caseStudyPublishedAt: "2026-08-15",
+    caseStudyUpdatedAt: "2026-09-10",
   },
   {
     slug: "calitribe",
@@ -120,6 +124,8 @@ export const projects: Project[] = [
       ],
       services: ["Web Design & Development", "Brand-led UX"],
     },
+    caseStudyPublishedAt: "2026-10-01",
+    caseStudyUpdatedAt: "2026-11-20",
   },
 ];
 

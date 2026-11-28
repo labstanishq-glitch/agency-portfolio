@@ -4,6 +4,8 @@ import { PageHero } from "@/components/PageHero";
 import { BookingForm } from "@/components/BookingForm";
 import { ContactAside } from "@/components/ContactAside";
 import { Reveal } from "@/components/motion/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { contactPageGraph } from "@/lib/jsonLd";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata(
@@ -16,6 +18,7 @@ export default function ContactPage() {
   return (
     <PageShell>
       <main id="main" tabIndex={-1} className="outline-none">
+        <JsonLd data={contactPageGraph()} />
         <PageHero
           eyebrow="Contact"
           title="Let's build something worth talking about."

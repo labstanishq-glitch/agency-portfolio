@@ -4,7 +4,9 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { SurfacePanel } from "@/components/ui/SurfacePanel";
-import { projects } from "@/lib/data";
+import { JsonLd } from "@/components/JsonLd";
+import { getCaseStudyPath, projects } from "@/lib/data";
+import { workIndexGraph } from "@/lib/jsonLd";
 import { pageMetadata } from "@/lib/metadata";
 import { bookCallHref } from "@/lib/navigation";
 
@@ -17,10 +19,17 @@ export const metadata: Metadata = pageMetadata(
 export default function WorkPage() {
   const featured = projects.slice(0, 2);
   const more = projects.slice(2);
+  const caseStudyEntries = projects
+    .filter((project) => project.caseStudy)
+    .map((project) => ({
+      name: project.name,
+      path: getCaseStudyPath(project.slug),
+    }));
 
   return (
     <PageShell>
       <main id="main" tabIndex={-1} className="outline-none">
+        <JsonLd data={workIndexGraph(caseStudyEntries)} />
         <section className="section-feature relative overflow-hidden border-b border-border !pt-28 sm:!pt-36">
           <div
             className="pointer-events-none absolute inset-0 -z-0"
