@@ -84,16 +84,16 @@ export function Hero() {
               variants={headlineItem}
               className="font-display text-[clamp(2.25rem,5.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-light-cream text-pretty"
             >
-              We build digital systems that move businesses{" "}
-              <span className="text-accent">forward.</span>
+              Websites and apps built for how your business{" "}
+              <span className="text-accent">runs.</span>
             </motion.h1>
 
             <motion.p
               variants={item}
               className="reading-width mt-7 max-w-xl text-[0.9375rem] leading-[1.68] text-muted sm:mt-8 sm:text-base"
             >
-              Websites, mobile apps, web apps, SEO and maintenance — built around
-              how your business actually works.
+              Marketing sites, stores, Android and iOS apps, SEO and maintenance.
+              You work with the same small team from discovery through launch.
             </motion.p>
 
             <motion.div
@@ -104,10 +104,10 @@ export function Hero() {
                 href="#book"
                 className="w-full px-6 shadow-[0_0_0_1px_rgba(255,109,31,0.25)] hover:shadow-[0_8px_28px_rgba(255,109,31,0.22)] sm:w-auto"
               >
-                Book a Call
+                Book a discovery call
               </Button>
               <Button href="/work" variant="secondary" className="w-full sm:w-auto">
-                View Our Work
+                See live client work
               </Button>
             </motion.div>
           </motion.div>

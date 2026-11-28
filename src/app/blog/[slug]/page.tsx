@@ -76,7 +76,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </Link>
                 {" · "}
                 <Link href={bookCallHref} className="text-light-cream hover:text-accent">
-                  Book a call
+                  Book a discovery call
                 </Link>
               </p>
             </Reveal>

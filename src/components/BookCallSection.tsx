@@ -15,11 +15,11 @@ export function BookCallSection() {
             <div className="mb-10 max-w-2xl sm:mb-12">
               <p className="eyebrow mb-4">Book a call</p>
               <h2 className="section-title">
-                Let&apos;s build something worth talking about.
+                Share what you&apos;re building
               </h2>
               <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted sm:text-base">
-                Tell us what you&apos;re building, what you&apos;re trying to
-                improve, or where your business is getting stuck.
+                New build, redesign, app, or SEO and maintenance. The first call
+                is a fit check: goals, timeline and who signs off decisions.
               </p>
               <ul className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
                 <li>

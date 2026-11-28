@@ -92,14 +92,14 @@ export default function WorkPage() {
             <Reveal>
               <SurfacePanel className="mx-auto max-w-2xl px-6 py-12 text-center sm:px-10 sm:py-14">
                 <h2 className="section-title">
-                  Your next digital project starts here.
+                  Need something similar for your brand?
                 </h2>
                 <p className="mx-auto mt-4 max-w-md text-[0.9375rem] leading-relaxed text-muted">
-                  One conversation to understand the scope. No pressure, no
-                  generic pitch deck.
+                  One call to understand the scope. We come back with deliverables
+                  and timeline before any build starts.
                 </p>
                 <div className="mt-9">
-                  <Button href={bookCallHref}>Book a Call</Button>
+                  <Button href={bookCallHref}>Book a discovery call</Button>
                 </div>
               </SurfacePanel>
             </Reveal>

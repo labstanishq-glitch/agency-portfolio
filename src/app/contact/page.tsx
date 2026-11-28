@@ -21,8 +21,8 @@ export default function ContactPage() {
         <JsonLd data={contactPageGraph()} />
         <PageHero
           eyebrow="Contact"
-          title="Let's build something worth talking about."
-          description="Tell us what you are building, improving or maintaining. We will respond with clear next steps and discuss investment once we understand your scope."
+          title="Send the project details"
+          description="Website, app, SEO or maintenance — tell us what you need shipped and by when. We reply with scope, timeline and pricing once we understand the work."
         />
         <section
           id="enquire"

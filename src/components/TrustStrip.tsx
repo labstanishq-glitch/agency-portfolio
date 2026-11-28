@@ -7,11 +7,11 @@ export function TrustStrip() {
         <Reveal>
           <div className="max-w-2xl border-l-2 border-accent pl-5 sm:pl-6">
             <p className="section-title text-pretty">
-              We don&apos;t just build websites.
+              Live sites for Pattam Café and Calitribe.
             </p>
             <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-muted sm:text-base">
-              We design and build digital experiences, software and automation
-              systems that help businesses operate and grow.
+              We design and build websites, apps and the day-to-day systems behind
+              enquiries, bookings and brand discovery.
             </p>
           </div>
         </Reveal>

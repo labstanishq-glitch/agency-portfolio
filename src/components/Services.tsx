@@ -91,8 +91,8 @@ export function Services() {
           </Reveal>
           <Reveal delay={0.09}>
             <p className="mx-auto mt-5 max-w-xl text-[0.9375rem] leading-[1.68] text-muted text-pretty sm:mt-6 sm:text-base">
-              From high-converting websites to powerful mobile applications, we
-              build digital experiences that help businesses move forward.
+              Choose web or app work below. Each card links to how we scope that
+              type of build with you.
             </p>
           </Reveal>
         </header>

@@ -217,7 +217,7 @@ export function QuoteRequestModal({
                   id={titleId}
                   className="mt-1 font-display text-xl font-semibold tracking-[-0.02em] text-light-cream sm:text-2xl"
                 >
-                  Get a tailored quote
+                  Request a scope and quote
                 </h2>
               </div>
               <button

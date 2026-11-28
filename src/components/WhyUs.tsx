@@ -8,7 +8,7 @@ export function WhyUs() {
         <Reveal>
           <h2 className="section-title max-w-2xl text-pretty">
             One team. One point of contact.{" "}
-            <span className="text-cream">No unnecessary handoffs.</span>
+            <span className="text-cream">You talk to the people shipping the work.</span>
           </h2>
         </Reveal>
         <div className="mt-12 sm:mt-14">

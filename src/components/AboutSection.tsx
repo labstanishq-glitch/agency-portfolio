@@ -22,7 +22,7 @@ export function AboutSection() {
                 access to the people doing the work.
               </p>
               <TextLink href="#book" className="mt-6">
-                Start a conversation →
+                Book a discovery call →
               </TextLink>
             </div>
           </div>

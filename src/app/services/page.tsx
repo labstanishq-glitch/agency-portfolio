@@ -30,7 +30,7 @@ export default function ServicesPage() {
         <PageHero
           eyebrow="Services"
           title="Digital work, built with focus."
-          description="Five ways we help businesses ship and grow online — from websites and apps to SEO and maintenance. Explore each service or contact us to discuss scope."
+          description="Websites, apps, web apps, SEO and maintenance for businesses ready to ship. Open a service page, then contact us when you want a scoped quote."
         />
         <section className="section-pad border-b border-border pt-0">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">

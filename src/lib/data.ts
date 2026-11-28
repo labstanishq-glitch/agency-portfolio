@@ -3,7 +3,7 @@ export const site = {
   tagline: "Your Vision. Our Code.",
   title: "Valtrex Studios | Digital Products & Growth",
   description:
-    "Valtrex Studios builds websites, apps, and growth-ready digital systems for ambitious businesses. Design, development, and SEO with one focused team.",
+    "Valtrex Studios builds websites, mobile apps, web apps, SEO and maintenance for ambitious businesses. Talk directly to the team shipping your project.",
   email: "hello@valtrexstudios.com",
   phone: "+91 94342 62225",
   phoneTel: "tel:+919434262225",
@@ -216,7 +216,7 @@ export const principles = [
   {
     title: "Built Around Your Business",
     description:
-      "We don't force your workflow into a generic template.",
+      "Your workflow shapes the build — structure, content and integrations match how you operate.",
   },
   {
     title: "Fast & Focused",
@@ -384,7 +384,7 @@ export const coreServices: CoreService[] = [
     summary:
       "Custom web applications and dashboards shaped around real workflows, data and daily operations.",
     metaDescription:
-      "Web apps and dashboards tailored to your workflows — design, development and iteration from Valtrex Studios.",
+      "Web apps and dashboards matched to your workflows — design, development and iteration from Valtrex Studios.",
     overview:
       "When off-the-shelf tools do not fit, we build focused web apps and dashboards: authentication, data views, admin tools and integrations that match how your team works.",
     deliverables: [
@@ -520,7 +520,7 @@ export const websiteDevelopmentTypes: WebsiteDevelopmentType[] = [
     id: "landing-page",
     label: "Landing Page",
     description:
-      "A focused, high-converting page designed to promote a product, service, campaign or specific offer.",
+      "A focused page for a product, service, campaign or offer, built to turn visitors into enquiries.",
     capabilities: [
       "Conversion-focused hero section",
       "Clear call-to-action buttons",

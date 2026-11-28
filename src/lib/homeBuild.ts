@@ -24,7 +24,7 @@ export const homeWebBuildItems: HomeBuildItem[] = [
     number: "01",
     title: "Landing Pages",
     description:
-      "Focused, conversion-driven pages for products, services, campaigns and offers.",
+      "Focused pages for a product, service, campaign or offer, built to turn visitors into enquiries.",
     href: "/services/website-development",
     icon: LayoutTemplate,
   },

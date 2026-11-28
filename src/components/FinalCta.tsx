@@ -10,17 +10,17 @@ export function FinalCta() {
         <Reveal>
           <div className="overflow-hidden rounded-2xl bg-accent px-6 py-14 text-center shadow-[0_24px_64px_rgba(255,109,31,0.22)] sm:px-12 sm:py-16 lg:py-20">
             <h2 className="font-[family-name:var(--font-syne)] text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-background">
-              Have a project in mind?
+              Planning a site or app?
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-[0.9375rem] leading-relaxed text-background/85 sm:text-base">
-              Let&apos;s build something extraordinary.
+              Share the project. We reply with scope, timeline and clear next steps.
             </p>
             <Reveal delay={0.1} className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
               <Button
                 href={bookCallHref}
                 className="w-full min-h-11 bg-background text-light-cream hover:bg-background/90 hover:translate-y-px sm:w-auto"
               >
-                Start a Project
+                Book a discovery call
               </Button>
               <Button
                 href={site.whatsapp}

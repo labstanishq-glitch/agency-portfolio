@@ -25,7 +25,7 @@ export default function AboutPage() {
         <PageHero
           eyebrow="About"
           title="Small team. Big execution."
-          description="We work with ambitious businesses to turn ideas into polished digital products — with direct access to the people doing the work."
+          description="We work with ambitious businesses to turn ideas into polished digital products. You get direct access to the people doing the work."
           showTagline
           showLogo
         />

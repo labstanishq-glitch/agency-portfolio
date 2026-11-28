@@ -38,7 +38,7 @@ export function Footer() {
                 href={bookCallHref}
                 className="text-[0.875rem] font-medium text-accent transition-colors hover:text-accent-hover"
               >
-                Book a call
+                Book a discovery call
               </Link>
             </p>
           </div>

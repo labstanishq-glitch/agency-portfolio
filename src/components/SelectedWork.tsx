@@ -29,8 +29,8 @@ export function SelectedWork() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[0.9375rem] leading-[1.68] text-muted text-pretty sm:mt-6 sm:text-base">
-              A closer look at the digital experiences we&apos;ve built for
-              businesses and brands.
+              Pattam Café and Calitribe: responsive sites built for hospitality
+              and fitness, with case studies on how we approached each launch.
             </p>
           </Reveal>
         </header>

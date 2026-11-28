@@ -227,7 +227,7 @@ export function BookingForm() {
           type="submit"
           className="inline-flex w-full items-center justify-center rounded-sm bg-accent px-8 py-3 text-sm font-medium text-[#0B0D0F] transition-colors duration-200 hover:bg-[#ff7d35] sm:w-auto"
         >
-          Book a Call
+          Send enquiry
         </button>
       </div>
     </form>
