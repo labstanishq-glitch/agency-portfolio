@@ -5,6 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ProcessList } from "@/components/ProcessList";
 import { PrinciplesList } from "@/components/PrinciplesList";
 import { TextLink } from "@/components/ui/TextLink";
+import { EntityFacts } from "@/components/EntityFacts";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/data";
 import { aboutPageGraph } from "@/lib/jsonLd";
@@ -29,6 +30,7 @@ export default function AboutPage() {
           showTagline
           showLogo
         />
+        <EntityFacts />
         <section className="section-pad border-b border-border pt-0">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <Reveal>

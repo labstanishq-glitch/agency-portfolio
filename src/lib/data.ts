@@ -4,16 +4,20 @@ export const site = {
   title: "Valtrex Studios | Digital Products & Growth",
   description:
     "Valtrex Studios builds websites, mobile apps, web apps, SEO and maintenance for ambitious businesses. Talk directly to the team shipping your project.",
+  entityDefinition:
+    "Valtrex Studios is a digital product studio based in India that designs and ships websites, mobile apps, web apps, SEO and maintenance for businesses in India and worldwide.",
   email: "hello@valtrexstudios.com",
   phone: "+91 94342 62225",
   phoneTel: "tel:+919434262225",
   instagram: "https://instagram.com/youragency",
+  linkedin: "",
   whatsapp: "https://wa.me/919434262225",
   year: 2026,
 };
 
 const PLACEHOLDER_WHATSAPP = "https://wa.me/0000000000";
 const PLACEHOLDER_INSTAGRAM = "https://instagram.com/youragency";
+const PLACEHOLDER_LINKEDIN = "";
 
 export function isWhatsAppConfigured(): boolean {
   return site.whatsapp !== PLACEHOLDER_WHATSAPP && !site.whatsapp.includes("0000000000");
@@ -24,6 +28,12 @@ export function isInstagramConfigured(): boolean {
     site.instagram !== PLACEHOLDER_INSTAGRAM &&
     !site.instagram.includes("instagram.com/youragency")
   );
+}
+
+export function isLinkedInConfigured(): boolean {
+  const value = site.linkedin.trim();
+  if (!value || value === PLACEHOLDER_LINKEDIN) return false;
+  return value.includes("linkedin.com/");
 }
 
 export type ProjectCaseStudy = {
@@ -325,6 +335,8 @@ export type CoreService = {
   number: string;
   title: string;
   summary: string;
+  /** BLUF-style definition for readers and AI extractors (one direct sentence). */
+  definition: string;
   metaDescription: string;
   overview: string;
   deliverables: { title: string; description: string }[];
@@ -341,6 +353,8 @@ export const coreServices: CoreService[] = [
     title: "Web Design & Development",
     summary:
       "High-performance marketing and business websites with clear structure, refined visuals and room to grow.",
+    definition:
+      "Web design and development is the process of planning, designing and building websites that present a business clearly and turn visitors into enquiries or customers.",
     metaDescription:
       "Web design and development for ambitious brands — landing pages, business sites and e-commerce with responsive design from Valtrex Studios.",
     overview:
@@ -383,6 +397,8 @@ export const coreServices: CoreService[] = [
     title: "Web Apps & Dashboards",
     summary:
       "Custom web applications and dashboards shaped around real workflows, data and daily operations.",
+    definition:
+      "A web application is browser-based software that handles authenticated workflows, data views and daily operations beyond a static marketing website.",
     metaDescription:
       "Web apps and dashboards matched to your workflows — design, development and iteration from Valtrex Studios.",
     overview:
@@ -424,6 +440,8 @@ export const coreServices: CoreService[] = [
     title: "SEO",
     summary:
       "Technical and on-page foundations that help search engines understand your site and users find what matters.",
+    definition:
+      "Search engine optimization (SEO) is the work of improving a site's technical health, structure and on-page content so search engines can crawl it and users can find relevant pages.",
     metaDescription:
       "SEO services for growing businesses — technical health, structure and content foundations from Valtrex Studios.",
     overview:
@@ -465,6 +483,8 @@ export const coreServices: CoreService[] = [
     title: "Website Maintenance",
     summary:
       "Monthly care for your live site — updates, fixes and steady improvements without rebuilding from scratch.",
+    definition:
+      "Website maintenance is ongoing care after launch—security updates, bug fixes, performance checks and steady improvements without a full rebuild.",
     metaDescription:
       "Monthly website maintenance and support — updates, fixes and dependable care from Valtrex Studios.",
     overview:
@@ -583,6 +603,8 @@ export const appDevelopmentService: CoreService = {
   title: "App Development",
   summary:
     "Native, cross-platform and business applications built around real workflows and the people who use them every day.",
+  definition:
+    "App development is the design and engineering of mobile and cross-platform applications—from native iOS and Android builds to internal business and customer-facing apps.",
   metaDescription:
     "App development for Android, iOS, business and customer apps — native and cross-platform builds from Valtrex Studios.",
   overview:

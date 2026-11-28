@@ -35,7 +35,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "List the jobs the site must do: generate enquiries, explain services, support hiring, or sell online. Prioritise two or three outcomes so structure and messaging stay focused.",
+        text: "A website redesign goal is the measurable outcome the new site must achieve—for example more qualified enquiries, clearer service positioning, or faster content updates. List the jobs the site must do: generate enquiries, explain services, support hiring, or sell online. Prioritise two or three outcomes so structure and messaging stay focused.",
       },
       {
         type: "h2",
@@ -55,7 +55,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Carry forward titles and URLs where they work. Map old URLs to new ones, keep one clear H1 per page, and avoid launching with empty service or location pages. Technical SEO is easier when it is part of the build, not a patch afterward.",
+        text: "SEO during a redesign means preserving ranking URLs where they still work, mapping redirects before launch, and shipping templates with one clear H1 and complete metadata. Carry forward titles and URLs where they work. Map old URLs to new ones, keep one clear H1 per page, and avoid launching with empty service or location pages. Technical SEO is easier when it is part of the build, not a patch afterward.",
       },
       {
         type: "p",
@@ -107,6 +107,10 @@ export const blogPosts: BlogPost[] = [
         text: "What usually fits a shorter timeline",
       },
       {
+        type: "p",
+        text: "A shorter website build timeline usually applies when scope, content and approvals are fixed before design starts—typically a focused marketing site rather than a large catalogue or custom product.",
+      },
+      {
         type: "ul",
         items: [
           "Clear sitemap and wireframes signed off early.",
@@ -138,7 +142,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "A compact four-to-six page marketing site with supplied copy often lands in the three-to-five week range once discovery is complete. Broader builds — custom authentication, dashboards, multi-template content models, or deep CRM integrations — typically need six to twelve weeks or more, depending on review cycles.",
+        text: "Business website timeline bands group projects by page count, integrations and review cycles—not by design taste alone. A compact four-to-six page marketing site with supplied copy often lands in the three-to-five week range once discovery is complete. Broader builds — custom authentication, dashboards, multi-template content models, or deep CRM integrations — typically need six to twelve weeks or more, depending on review cycles.",
       },
       {
         type: "h2",

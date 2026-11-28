@@ -19,7 +19,10 @@ export function ServiceDetailTemplate({
       <section className="section-pad border-b border-border pt-0">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Reveal>
-            <p className="reading-width text-[0.9375rem] leading-[1.65] text-muted sm:text-base">
+            <p className="reading-width text-[0.9375rem] font-medium leading-[1.65] text-light-cream sm:text-base">
+              {service.definition}
+            </p>
+            <p className="reading-width mt-4 text-[0.9375rem] leading-[1.65] text-muted sm:text-base">
               {service.overview}
             </p>
           </Reveal>

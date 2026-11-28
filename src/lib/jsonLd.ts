@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/blog";
 import {
   isInstagramConfigured,
+  isLinkedInConfigured,
   isWhatsAppConfigured,
   type CoreService,
   type FaqItem,
@@ -11,6 +12,7 @@ import { shareImageSize } from "@/lib/shareImage";
 import { absoluteUrl, siteOrigin } from "@/lib/siteUrl";
 
 export const organizationId = `${siteOrigin}/#organization`;
+export const editorialAuthorId = `${siteOrigin}/#editorial-team`;
 const websiteId = `${siteOrigin}/#website`;
 
 const ORG_LOGO_PATH = "/branding/valtrex-logo.jpg";
@@ -46,10 +48,28 @@ function imageFromUrl(url: string, width: number, height: number) {
 }
 
 function organizationSameAs(): string[] {
-  const links: string[] = [];
+  const links: string[] = [absoluteUrl("/about")];
+  if (isLinkedInConfigured()) links.push(site.linkedin.trim());
   if (isInstagramConfigured()) links.push(site.instagram);
   if (isWhatsAppConfigured()) links.push(site.whatsapp);
   return links;
+}
+
+export function editorialAuthorNode(): Record<string, unknown> {
+  return {
+    "@type": "Person",
+    "@id": editorialAuthorId,
+    name: "Valtrex Studios editorial team",
+    jobTitle: "Digital product studio",
+    worksFor: { "@id": organizationId },
+    knowsAbout: [
+      "Web design",
+      "Website development",
+      "Search engine optimization",
+      "Mobile application development",
+      "Web applications",
+    ],
+  };
 }
 
 export function organizationNode(): Record<string, unknown> {
@@ -64,7 +84,18 @@ export function organizationNode(): Record<string, unknown> {
     image: logoImageObject(),
     logo: logoImageObject(),
     areaServed,
-    description: site.description,
+    description: site.entityDefinition,
+    knowsAbout: [
+      "Web design and development",
+      "Mobile app development",
+      "Web applications",
+      "Search engine optimization",
+      "Website maintenance",
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "IN",
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -171,6 +202,8 @@ export function aboutPageGraph() {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
+      editorialAuthorNode(),
       breadcrumbGraph([
         { label: "Home", href: "/" },
         { label: "About", href: path },
@@ -298,7 +331,8 @@ export function servicePageGraph(
         "@type": "Service",
         "@id": `${url}#service`,
         name: service.title,
-        description: service.metaDescription,
+        description: service.definition,
+        serviceType: service.title,
         provider: { "@id": organizationId },
         url,
         areaServed,
@@ -313,6 +347,7 @@ export function blogPostGraph(post: BlogPost, path: string) {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      editorialAuthorNode(),
       breadcrumbGraph([
         { label: "Home", href: "/" },
         { label: "Blog", href: "/blog" },
@@ -326,7 +361,7 @@ export function blogPostGraph(post: BlogPost, path: string) {
         description: post.description,
         datePublished: isoDateTime(post.publishedAt),
         dateModified: isoDateTime(post.updatedAt ?? post.publishedAt),
-        author: publisherNode(),
+        author: editorialAuthorNode(),
         image: imageFromUrl(
           imageUrl,
           shareImageSize.width,
@@ -369,7 +404,7 @@ export function caseStudyGraph(project: Project, path: string) {
         articleSection: "Case study",
         datePublished: isoDateTime(published),
         dateModified: isoDateTime(modified),
-        author: publisherNode(),
+        author: editorialAuthorNode(),
         publisher: publisherNode(),
         mainEntityOfPage: { "@id": url },
         ...(imageUrl

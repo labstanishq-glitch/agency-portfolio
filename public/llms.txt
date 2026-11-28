@@ -1,8 +1,11 @@
 # Valtrex Studios
 
-> Websites, mobile apps, web apps, SEO, and maintenance for growing businesses.
+> Valtrex Studios is a digital product studio based in India that designs and ships websites, mobile apps, web apps, SEO and maintenance for businesses in India and worldwide.
 
 Canonical site: https://www.valtrexstudios.com/
+Last-Updated: 2026-11-28
+
+Machine-readable catalog: https://www.valtrexstudios.com/ai-catalog.json
 
 ## Primary pages
 
@@ -13,8 +16,28 @@ Canonical site: https://www.valtrexstudios.com/
 - [Blog](https://www.valtrexstudios.com/blog)
 - [FAQ](https://www.valtrexstudios.com/faq)
 - [Contact](https://www.valtrexstudios.com/contact)
+- [Privacy](https://www.valtrexstudios.com/privacy)
+
+## Services
+
+- [Web Design & Development](https://www.valtrexstudios.com/services/website-development) — marketing and business websites
+- [App Development](https://www.valtrexstudios.com/services/app-development) — iOS, Android and business apps
+- [Web Apps & Dashboards](https://www.valtrexstudios.com/services/web-apps) — custom workflows and admin tools
+- [SEO](https://www.valtrexstudios.com/services/seo) — technical and on-page search foundations
+- [Website Maintenance](https://www.valtrexstudios.com/services/maintenance) — monthly updates and care
+
+## Case studies
+
+- [Pattam Café](https://www.valtrexstudios.com/work/pattam-cafe) — café website at pattam.co
+- [Calitribe](https://www.valtrexstudios.com/work/calitribe) — fitness and calisthenics site at calitribeandaman.com
+
+## Blog
+
+- [Business website redesign checklist](https://www.valtrexstudios.com/blog/business-website-redesign-checklist)
+- [How long to build a business website](https://www.valtrexstudios.com/blog/how-long-to-build-a-business-website)
 
 ## Contact
 
 - Email: hello@valtrexstudios.com
 - Phone: +91 94342 62225
+- WhatsApp: https://wa.me/919434262225
