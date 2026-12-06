@@ -12,6 +12,7 @@ Machine-readable catalog: https://www.valtrexstudios.com/ai-catalog.json
 - [Home](https://www.valtrexstudios.com/)
 - [Services](https://www.valtrexstudios.com/services)
 - [Work](https://www.valtrexstudios.com/work)
+- [Products](https://www.valtrexstudios.com/products)
 - [About](https://www.valtrexstudios.com/about)
 - [Blog](https://www.valtrexstudios.com/blog)
 - [FAQ](https://www.valtrexstudios.com/faq)
@@ -25,6 +26,11 @@ Machine-readable catalog: https://www.valtrexstudios.com/ai-catalog.json
 - [Web Apps & Dashboards](https://www.valtrexstudios.com/services/web-apps) — custom workflows and admin tools
 - [SEO](https://www.valtrexstudios.com/services/seo) — technical and on-page search foundations
 - [Website Maintenance](https://www.valtrexstudios.com/services/maintenance) — monthly updates and care
+
+## Software product (in development)
+
+- [Products](https://www.valtrexstudios.com/products) — Valtrex Gym catalogue entry
+- [Valtrex Gym](https://www.valtrexstudios.com/products/gym) — gym management software; intended app URL https://gym.valtrexstudios.com
 
 ## Case studies
 

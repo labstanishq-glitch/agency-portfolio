@@ -39,6 +39,7 @@ export const solutionsCategories: SolutionsCategory[] = [
 ];
 
 export const mainNavLinks = [
+  { label: "Products", href: "/products" },
   { label: "Work", href: "/work" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
@@ -48,6 +49,7 @@ export const mainNavLinks = [
 
 export const footerNavLinks = [
   { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
   { label: "Our Work", href: "/work" },
   { label: "Blog", href: "/blog" },

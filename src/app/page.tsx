@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { TrustStrip } from "@/components/TrustStrip";
 import { SelectedWork } from "@/components/SelectedWork";
+import { ProductsSection } from "@/components/ProductsSection";
 import { Services } from "@/components/Services";
 import { PricingSection } from "@/components/PricingSection";
 import { ProcessSection } from "@/components/ProcessSection";
@@ -20,6 +21,7 @@ export default function Home() {
         <Hero />
         <TrustStrip />
         <SelectedWork />
+        <ProductsSection />
         <Services />
         <PricingSection />
         <ProcessSection />
