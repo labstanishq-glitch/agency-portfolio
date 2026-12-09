@@ -1,9 +1,9 @@
 # Valtrex Studios
 
-> Valtrex Studios is a digital product studio based in India that designs and ships websites, mobile apps, web apps, SEO and maintenance for businesses in India and worldwide.
+> Valtrex Studios is an AI-native web, e-commerce, and software engineering studio based in India. We build high-converting Next.js websites, smart online stores, custom web apps, AI sales agents, workflow automation, and managed cloud hosting for businesses in India and worldwide.
 
 Canonical site: https://www.valtrexstudios.com/
-Last-Updated: 2026-11-28
+Last-Updated: 2026-12-09
 
 Machine-readable catalog: https://www.valtrexstudios.com/ai-catalog.json
 
@@ -19,13 +19,20 @@ Machine-readable catalog: https://www.valtrexstudios.com/ai-catalog.json
 - [Contact](https://www.valtrexstudios.com/contact)
 - [Privacy](https://www.valtrexstudios.com/privacy)
 
-## Services
+## AI-native offerings (homepage)
 
-- [Web Design & Development](https://www.valtrexstudios.com/services/website-development) — marketing and business websites
-- [App Development](https://www.valtrexstudios.com/services/app-development) — iOS, Android and business apps
-- [Web Apps & Dashboards](https://www.valtrexstudios.com/services/web-apps) — custom workflows and admin tools
-- [SEO](https://www.valtrexstudios.com/services/seo) — technical and on-page search foundations
-- [Website Maintenance](https://www.valtrexstudios.com/services/maintenance) — monthly updates and care
+- AI-Powered Business Websites — Next.js sites with 24/7 AI lead capture and SEO automation
+- Smart E-Commerce Stores — AI product recommendations, smart search, automated cart recovery
+- Custom Web Apps & Software — dashboards, SaaS MVPs, internal tools with AI workflows
+- Managed Cloud Hosting & AIOps — managed hosting, uptime monitoring, security, continuous optimization
+
+## Services (detail pages)
+
+- [AI-Powered Websites & E-Commerce](https://www.valtrexstudios.com/services/website-development) — business sites, landing pages, and smart online stores
+- [Custom Web Apps & Software](https://www.valtrexstudios.com/services/web-apps) — full-stack apps, dashboards, and SaaS MVPs
+- [Managed Cloud Hosting & AIOps](https://www.valtrexstudios.com/services/maintenance) — hosting, monitoring, security, and ongoing performance care
+- [SEO & Growth Automation](https://www.valtrexstudios.com/services/seo) — technical SEO and automated growth foundations
+- [Mobile App Development](https://www.valtrexstudios.com/services/app-development) — iOS, Android, and cross-platform apps with modern backends
 
 ## Software product (in development)
 

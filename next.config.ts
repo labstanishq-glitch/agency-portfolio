@@ -34,6 +34,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.14"],
   async headers() {
+    // Dev needs `unsafe-eval` for React/Next diagnostics; production keeps strict CSP.
+    if (process.env.NODE_ENV === "development") {
+      return [];
+    }
+
     return [
       {
         source: "/:path*",

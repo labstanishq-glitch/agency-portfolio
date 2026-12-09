@@ -12,7 +12,7 @@ import { bookCallHref } from "@/lib/navigation";
 
 export const metadata: Metadata = pageMetadata(
   "Services",
-  "Website development, app development, web apps, SEO, and website maintenance from Valtrex Studios.",
+  "AI-native websites, smart e-commerce, custom web apps, SEO automation, managed hosting, and mobile apps from Valtrex Studios.",
   "/services",
 );
 
@@ -29,8 +29,8 @@ export default function ServicesPage() {
         <JsonLd data={servicesIndexGraph(servicesOnPage)} />
         <PageHero
           eyebrow="Services"
-          title="Digital work, built with focus."
-          description="Websites, apps, web apps, SEO and maintenance for businesses ready to ship. Open a service page, then contact us when you want a scoped quote."
+          title="AI-native builds, shipped faster."
+          description="High-converting websites, smart stores, custom software, SEO automation, managed hosting, and mobile apps — each scoped with your goals and timeline. Open a service page, then start your AI project when you are ready."
         />
         <section className="section-pad border-b border-border pt-0">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -43,7 +43,7 @@ export default function ServicesPage() {
             </ul>
             <Reveal delay={0.15}>
               <p className="mt-12 text-[0.9375rem] text-muted">
-                Need something adjacent — automation, custom software or a larger
+                Need AI agents, workflow automation, or a larger multi-surface
                 build?{" "}
                 <Link href={bookCallHref} className="text-light-cream hover:text-accent">
                   Start a conversation

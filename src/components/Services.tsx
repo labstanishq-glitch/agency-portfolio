@@ -1,15 +1,9 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Reveal } from "@/components/motion/Reveal";
 import { WhatWeBuildCard } from "@/components/WhatWeBuildCard";
-import {
-  homeAppBuildItems,
-  homeBuildModes,
-  homeWebBuildItems,
-  type HomeBuildMode,
-} from "@/lib/homeBuild";
+import { homeAiServiceItems } from "@/lib/homeBuild";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const easeEditorial = [0.22, 1, 0.36, 1] as const;
@@ -22,9 +16,6 @@ const listVariants: Variants = {
       delayChildren: 0.03,
     },
   },
-  exit: {
-    transition: { staggerChildren: 0.03, staggerDirection: -1 },
-  },
 };
 
 const cardVariants: Variants = {
@@ -34,41 +25,12 @@ const cardVariants: Variants = {
     y: 0,
     transition: { duration: 0.4, ease: easeEditorial },
   },
-  exit: {
-    opacity: 0,
-    y: -8,
-    transition: { duration: 0.24, ease: easeEditorial },
-  },
 };
 
-const gridByMode: Record<HomeBuildMode, string> = {
-  web: "grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-4",
-  app: "grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3",
-};
-
-const panelMinHeight = "min-h-[22rem] sm:min-h-[26rem] lg:min-h-[24rem]";
+const panelMinHeight = "min-h-[20rem] sm:min-h-[22rem]";
 
 export function Services() {
-  const baseId = useId();
   const reduced = useReducedMotion();
-  const [mode, setMode] = useState<HomeBuildMode>("web");
-
-  const items = mode === "web" ? homeWebBuildItems : homeAppBuildItems;
-
-  const onModeKeyDown = (
-    e: KeyboardEvent<HTMLButtonElement>,
-    current: HomeBuildMode,
-  ) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      const next = current === "web" ? "app" : "web";
-      setMode(next);
-      const nextId = `${baseId}-mode-${next}`;
-      requestAnimationFrame(() => {
-        document.getElementById(nextId)?.focus();
-      });
-    }
-  };
 
   return (
     <section
@@ -87,90 +49,35 @@ export function Services() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <header className="mx-auto max-w-2xl text-center">
           <Reveal delay={0}>
-            <h2 className="section-title text-pretty">What We Build</h2>
+            <p className="eyebrow mb-4">AI-native services</p>
+            <h2 className="section-title text-pretty">Solutions That Ship Faster</h2>
           </Reveal>
           <Reveal delay={0.09}>
             <p className="mx-auto mt-5 max-w-xl text-[0.9375rem] leading-[1.68] text-muted text-pretty sm:mt-6 sm:text-base">
-              Choose web or app work below. Each card links to how we scope that
-              type of build with you.
+              Four high-value bundles — each combines modern engineering with
+              built-in AI agents, automation, and managed infrastructure.
             </p>
           </Reveal>
         </header>
 
-        <Reveal delay={0.14}>
-          <div
-            role="tablist"
-            aria-label="Development focus"
-            className="relative mx-auto mt-10 flex w-full max-w-lg flex-col gap-1.5 rounded-sm border border-border/90 bg-background/55 p-1.5 shadow-[inset_0_1px_0_rgba(250,243,225,0.04)] sm:mt-14 sm:max-w-md sm:flex-row sm:gap-0"
+        <div className={`mt-10 sm:mt-14 ${panelMinHeight}`}>
+          <motion.ul
+            className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 xl:grid-cols-4"
+            variants={reduced ? undefined : listVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
           >
-            {homeBuildModes.map((option) => {
-              const isActive = mode === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  role="tab"
-                  id={`${baseId}-mode-${option.id}`}
-                  aria-selected={isActive}
-                  aria-controls={`${baseId}-build-panel`}
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => setMode(option.id)}
-                  onKeyDown={(e) => onModeKeyDown(e, option.id)}
-                  className={`relative z-10 min-h-11 flex-1 rounded-sm px-5 py-3.5 text-[0.875rem] font-medium tracking-wide transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:py-4 sm:text-[0.9375rem] ${
-                    isActive ? "text-[#0B0D0F]" : "text-muted hover:text-light-cream"
-                  }`}
-                >
-                  {isActive && reduced ? (
-                    <span
-                      className="absolute inset-0 rounded-sm bg-accent shadow-[0_0_0_1px_rgba(255,109,31,0.35)]"
-                      aria-hidden
-                    />
-                  ) : null}
-                  {isActive && !reduced ? (
-                    <motion.span
-                      layoutId={`${baseId}-build-mode-indicator`}
-                      className="absolute inset-0 rounded-sm bg-accent shadow-[0_0_0_1px_rgba(255,109,31,0.4),0_8px_24px_rgba(255,109,31,0.16)]"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      aria-hidden
-                    />
-                  ) : null}
-                  <span className="relative">{option.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
-
-        <div
-          id={`${baseId}-build-panel`}
-          role="tabpanel"
-          aria-labelledby={`${baseId}-mode-${mode}`}
-          className={`mt-10 sm:mt-12 ${panelMinHeight}`}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.ul
-              key={mode}
-              className={`grid gap-4 sm:gap-5 ${gridByMode[mode]}`}
-              variants={reduced ? undefined : listVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-            >
-              {items.map((item) => (
-                <motion.li
-                  key={`${mode}-${item.number}`}
-                  variants={reduced ? undefined : cardVariants}
-                  className="h-full"
-                >
-                  <WhatWeBuildCard item={item} />
-                </motion.li>
-              ))}
-            </motion.ul>
-          </AnimatePresence>
+            {homeAiServiceItems.map((item) => (
+              <motion.li
+                key={item.number}
+                variants={reduced ? undefined : cardVariants}
+                className="h-full"
+              >
+                <WhatWeBuildCard item={item} />
+              </motion.li>
+            ))}
+          </motion.ul>
         </div>
       </div>
     </section>

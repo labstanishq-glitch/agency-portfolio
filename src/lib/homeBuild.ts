@@ -1,14 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Building2,
-  Globe,
-  LayoutTemplate,
-  Layers,
+  Bot,
+  Cloud,
+  LayoutDashboard,
   ShoppingBag,
-  Smartphone,
-  TabletSmartphone,
-  Users,
-  Briefcase,
 } from "lucide-react";
 
 export type HomeBuildItem = {
@@ -19,87 +14,37 @@ export type HomeBuildItem = {
   icon: LucideIcon;
 };
 
-export const homeWebBuildItems: HomeBuildItem[] = [
+export const homeAiServiceItems: HomeBuildItem[] = [
   {
     number: "01",
-    title: "Landing Pages",
+    title: "AI-Powered Business Websites",
     description:
-      "Focused pages for a product, service, campaign or offer, built to turn visitors into enquiries.",
+      "High-converting Next.js websites with built-in 24/7 AI lead capture and SEO automation.",
     href: "/services/website-development",
-    icon: LayoutTemplate,
+    icon: Bot,
   },
   {
     number: "02",
-    title: "Standard Websites",
+    title: "Smart E-Commerce Stores",
     description:
-      "Professional websites for individuals, creators and small projects.",
-    href: "/services/website-development",
-    icon: Globe,
-  },
-  {
-    number: "03",
-    title: "Business Websites",
-    description:
-      "Complete business websites to showcase services, build credibility and generate enquiries.",
-    href: "/services/website-development",
-    icon: Building2,
-  },
-  {
-    number: "04",
-    title: "E-commerce Websites",
-    description:
-      "Online stores where customers can browse products, add to cart and purchase online.",
+      "Custom online stores with AI product recommendations, smart search, and automated cart recovery.",
     href: "/services/website-development",
     icon: ShoppingBag,
   },
-];
-
-export const homeAppBuildItems: HomeBuildItem[] = [
-  {
-    number: "01",
-    title: "Android Apps",
-    description:
-      "Custom applications designed for Android phones and tablets.",
-    href: "/services/app-development",
-    icon: Smartphone,
-  },
-  {
-    number: "02",
-    title: "iOS Apps",
-    description:
-      "Modern mobile applications designed for Apple's ecosystem.",
-    href: "/services/app-development",
-    icon: TabletSmartphone,
-  },
   {
     number: "03",
-    title: "Business Apps",
+    title: "Custom Web Apps & Software",
     description:
-      "Applications for business operations, teams, workflows and dashboards.",
-    href: "/services/app-development",
-    icon: Briefcase,
+      "Full-stack dashboards, SaaS MVPs, and internal tools powered by AI workflows and data insights.",
+    href: "/services/web-apps",
+    icon: LayoutDashboard,
   },
   {
     number: "04",
-    title: "Customer Apps",
+    title: "Managed Cloud Hosting & AIOps",
     description:
-      "Customer-facing applications for accounts, bookings, orders and services.",
-    href: "/services/app-development",
-    icon: Users,
+      "High-speed managed hosting with automated uptime monitoring, security, and continuous optimization.",
+    href: "/services/maintenance",
+    icon: Cloud,
   },
-  {
-    number: "05",
-    title: "Cross-Platform Apps",
-    description:
-      "Applications built to work across Android and iOS using a shared development approach.",
-    href: "/services/app-development",
-    icon: Layers,
-  },
-];
-
-export type HomeBuildMode = "web" | "app";
-
-export const homeBuildModes: { id: HomeBuildMode; label: string }[] = [
-  { id: "web", label: "Web Development" },
-  { id: "app", label: "App Development" },
 ];

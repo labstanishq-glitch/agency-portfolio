@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import {
+  BOOKING_PREFILL_EVENT,
+  clearBookingPrefill,
+  readBookingPrefill,
+} from "@/lib/bookingPrefill";
 import { contactMethods, needOptions } from "@/lib/data";
 
 type FormState = {
@@ -48,6 +53,30 @@ export function BookingForm() {
   const [values, setValues] = useState<FormState>(initial);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    const applyPrefill = () => {
+      const prefill = readBookingPrefill();
+      if (!prefill) return;
+      clearBookingPrefill();
+      setValues((current) => ({
+        ...current,
+        name: prefill.name ?? current.name,
+        email: prefill.email ?? current.email,
+        phone: prefill.phone ?? current.phone,
+        need: prefill.need ?? current.need,
+        details: prefill.details ?? current.details,
+        contactMethod: prefill.contactMethod ?? current.contactMethod,
+      }));
+    };
+
+    const initialTimer = window.setTimeout(applyPrefill, 0);
+    window.addEventListener(BOOKING_PREFILL_EVENT, applyPrefill);
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.removeEventListener(BOOKING_PREFILL_EVENT, applyPrefill);
+    };
+  }, []);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

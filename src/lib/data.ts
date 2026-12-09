@@ -1,11 +1,12 @@
 export const site = {
   name: "VALTREX STUDIOS",
   tagline: "Your Vision. Our Code.",
-  title: "Valtrex Studios | Digital Products & Growth",
+  title:
+    "Valtrex Studios | AI-Native Web, E-Commerce & Software Engineering Studio",
   description:
-    "Valtrex Studios builds websites, mobile apps, web apps, SEO and maintenance for ambitious businesses. Talk directly to the team shipping your project.",
+    "AI-native engineering studio building high-converting websites, smart e-commerce stores, and custom software with built-in AI agents, workflow automation, and managed cloud hosting. Ship 3x faster with Valtrex Studios.",
   entityDefinition:
-    "Valtrex Studios is a digital product studio based in India that designs and ships websites, mobile apps, web apps, SEO and maintenance for businesses in India and worldwide.",
+    "Valtrex Studios is an AI-native web, e-commerce, and software engineering studio based in India. We design and ship Next.js websites, smart online stores, custom web apps, AI sales agents, workflow automation, and managed cloud hosting for businesses in India and worldwide.",
   email: "hello@valtrexstudios.com",
   phone: "+91 94342 62225",
   phoneTel: "tel:+919434262225",
@@ -350,64 +351,64 @@ export const coreServices: CoreService[] = [
   {
     slug: "website-development",
     number: "01",
-    title: "Web Design & Development",
+    title: "AI-Powered Websites & E-Commerce",
     summary:
-      "High-performance marketing and business websites with clear structure, refined visuals and room to grow.",
+      "High-converting Next.js business websites and smart online stores with built-in AI lead capture, SEO automation, and conversion-focused UX.",
     definition:
-      "Web design and development is the process of planning, designing and building websites that present a business clearly and turn visitors into enquiries or customers.",
+      "AI-powered website and e-commerce development is the planning, design, and engineering of Next.js sites and stores that capture leads around the clock, rank with stronger technical SEO, and convert visitors into customers.",
     metaDescription:
-      "Web design and development for ambitious brands — landing pages, business sites and e-commerce with responsive design from Valtrex Studios.",
+      "AI-powered business websites and smart e-commerce stores — Next.js, AI lead capture, SEO automation, and modern storefronts from Valtrex Studios.",
     overview:
-      "We design and develop websites that present your business clearly and convert attention into action. From structure and visual direction through launch, you work directly with the team shipping the work.",
+      "We ship marketing sites and online stores on modern foundations: fast Next.js architecture, refined visuals, embedded AI sales agents for 24/7 enquiries, and automation hooks for SEO and follow-up. You work directly with the engineers building your project.",
     deliverables: [
       {
-        title: "Strategy & structure",
+        title: "AI-ready strategy & structure",
         description:
-          "Sitemaps, page goals and content hierarchy aligned with how customers actually discover and evaluate you.",
+          "Sitemaps, conversion paths, and content hierarchy aligned with how buyers discover you — with capture points for AI agents and forms.",
       },
       {
-        title: "Design & build",
+        title: "Design & Next.js build",
         description:
-          "Editorial layouts, responsive components and performance-minded development on modern web foundations.",
+          "Editorial layouts, responsive components, and performance-minded development with patterns ready for automation and integrations.",
       },
       {
-        title: "Launch & handover",
+        title: "Smart e-commerce (when needed)",
         description:
-          "Deployment, quality checks and a clear handover so your team knows how to manage the site going forward.",
+          "Product catalogs, checkout, and storefront UX with room for AI recommendations, smart search, and cart-recovery workflows.",
       },
       {
-        title: "Growth-ready foundation",
+        title: "Launch & growth automation",
         description:
-          "Clean markup and flexible patterns so you can add pages, campaigns or integrations without starting over.",
+          "Deployment, QA, SEO automation foundations, and handover so your team can run campaigns without rebuilding from scratch.",
       },
     ],
     relatedSlugs: ["web-apps", "seo", "maintenance"],
     relatedLabels: {
-      "web-apps": "Web Apps & Dashboards",
-      seo: "SEO",
-      maintenance: "Website Maintenance",
+      "web-apps": "Custom Web Apps & Software",
+      seo: "SEO & Growth Automation",
+      maintenance: "Managed Cloud Hosting & AIOps",
     },
-    ctaTitle: "Discuss your website",
+    ctaTitle: "Start your AI website project",
     ctaDescription:
-      "Tell us what you are building or improving. We will recommend a practical scope and timeline — pricing is shared after we understand your requirements.",
+      "Tell us what you are building or improving — business site, landing page, or store. We will recommend scope, AI features, and timeline; pricing is shared once requirements are clear.",
   },
   {
     slug: "web-apps",
     number: "03",
-    title: "Web Apps & Dashboards",
+    title: "Custom Web Apps & Software",
     summary:
-      "Custom web applications and dashboards shaped around real workflows, data and daily operations.",
+      "Full-stack dashboards, SaaS MVPs, and internal tools powered by AI workflows, APIs, and actionable data insights.",
     definition:
-      "A web application is browser-based software that handles authenticated workflows, data views and daily operations beyond a static marketing website.",
+      "Custom web application development is browser-based software — dashboards, SaaS products, and internal tools — built around real workflows with AI-assisted automation and data views beyond a marketing website.",
     metaDescription:
-      "Web apps and dashboards matched to your workflows — design, development and iteration from Valtrex Studios.",
+      "Custom web apps, SaaS MVPs, and dashboards with AI workflows — full-stack design and development from Valtrex Studios.",
     overview:
-      "When off-the-shelf tools do not fit, we build focused web apps and dashboards: authentication, data views, admin tools and integrations that match how your team works.",
+      "When off-the-shelf tools do not fit, we build focused products: authentication, role-based dashboards, admin tools, integrations, and AI workflow layers that match how your team operates. Ship a solid v1 fast, then iterate with real usage.",
     deliverables: [
       {
-        title: "Workflow mapping",
+        title: "Workflow & data mapping",
         description:
-          "We translate processes, roles and data needs into a clear product shape before writing production code.",
+          "We translate processes, roles, and data needs into a clear product shape — including where AI assists or automates steps.",
       },
       {
         title: "Interface design",
@@ -415,110 +416,110 @@ export const coreServices: CoreService[] = [
           "Dense information, done cleanly — dashboards and flows that stay usable on desktop and mobile.",
       },
       {
-        title: "Full-stack development",
+        title: "Full-stack & AI integration",
         description:
-          "Reliable foundations, APIs and front-end experiences built for maintainability and iteration.",
+          "APIs, databases, front-end experiences, and optional AI agents or automation pipelines built for maintainability.",
       },
       {
         title: "Iteration after launch",
         description:
-          "Ship a solid v1, then refine with real usage — we plan for feedback and evolving requirements.",
+          "Ship a solid v1, then refine with real usage — we plan for feedback, analytics, and evolving requirements.",
       },
     ],
     relatedSlugs: ["website-development", "maintenance"],
     relatedLabels: {
-      "website-development": "Website Development",
-      maintenance: "Website Maintenance",
+      "website-development": "AI-Powered Websites & E-Commerce",
+      maintenance: "Managed Cloud Hosting & AIOps",
     },
-    ctaTitle: "Scope your web app",
+    ctaTitle: "Scope your custom software",
     ctaDescription:
-      "Share the problem you are solving and the tools you use today. We will outline an approach and discuss investment once scope is clear.",
+      "Share the problem you are solving and the tools you use today. We will outline an AI-native approach and discuss investment once scope is clear.",
   },
   {
     slug: "seo",
     number: "04",
-    title: "SEO",
+    title: "SEO & Growth Automation",
     summary:
-      "Technical and on-page foundations that help search engines understand your site and users find what matters.",
+      "Technical SEO, on-page structure, and automated foundations that help search engines and AI systems understand your site.",
     definition:
-      "Search engine optimization (SEO) is the work of improving a site's technical health, structure and on-page content so search engines can crawl it and users can find relevant pages.",
+      "SEO and growth automation improves a site's technical health, structure, and on-page content so search engines and discovery tools can crawl it reliably — with repeatable systems for metadata, internal linking, and content updates.",
     metaDescription:
-      "SEO services for growing businesses — technical health, structure and content foundations from Valtrex Studios.",
+      "SEO and growth automation for AI-native sites — technical health, structure, and on-page systems from Valtrex Studios.",
     overview:
-      "Search visibility starts with a site that is fast, well structured and easy to understand. We improve technical health, on-page clarity and the systems that support long-term content growth.",
+      "Search visibility starts with a fast, well-structured site. We improve crawlability, on-page clarity, and the automated patterns that keep metadata and internal linking consistent as you publish new pages and campaigns.",
     deliverables: [
       {
         title: "Technical review",
         description:
-          "Crawlability, performance signals and structural issues that affect how search engines read your site.",
+          "Crawlability, performance signals, and structural issues that affect how search engines and AI crawlers read your site.",
       },
       {
-        title: "On-page structure",
+        title: "On-page & schema patterns",
         description:
-          "Titles, headings, metadata patterns and internal linking that reinforce priority pages and topics.",
+          "Titles, headings, metadata templates, and structured data that reinforce priority pages and topics.",
       },
       {
-        title: "Content alignment",
+        title: "Content & automation alignment",
         description:
-          "Practical guidance so new pages and updates support the queries and audiences you care about.",
+          "Practical guidance and repeatable workflows so new pages support the queries and audiences you care about.",
       },
       {
         title: "Ongoing refinement",
         description:
-          "Monthly SEO engagements to track improvements, fix regressions and keep foundations solid as the site evolves.",
+          "Monthly engagements to track improvements, fix regressions, and keep foundations solid as the site evolves.",
       },
     ],
     relatedSlugs: ["website-development", "maintenance"],
     relatedLabels: {
-      "website-development": "Website Development",
-      maintenance: "Website Maintenance",
+      "website-development": "AI-Powered Websites & E-Commerce",
+      maintenance: "Managed Cloud Hosting & AIOps",
     },
-    ctaTitle: "Improve search visibility",
+    ctaTitle: "Improve search & discovery",
     ctaDescription:
-      "Let us know your site, market and goals. We will suggest a focused SEO plan — costs are discussed once scope is defined.",
+      "Let us know your site, market, and goals. We will suggest a focused SEO and automation plan — costs are discussed once scope is defined.",
   },
   {
     slug: "maintenance",
     number: "05",
-    title: "Website Maintenance",
+    title: "Managed Cloud Hosting & AIOps",
     summary:
-      "Monthly care for your live site — updates, fixes and steady improvements without rebuilding from scratch.",
+      "High-speed managed hosting with automated uptime monitoring, security hardening, and continuous performance optimization.",
     definition:
-      "Website maintenance is ongoing care after launch—security updates, bug fixes, performance checks and steady improvements without a full rebuild.",
+      "Managed cloud hosting and AIOps is ongoing infrastructure care after launch — secure hosting, monitoring, updates, performance tuning, and steady improvements without rebuilding your product from scratch.",
     metaDescription:
-      "Monthly website maintenance and support — updates, fixes and dependable care from Valtrex Studios.",
+      "Managed cloud hosting and AIOps — uptime monitoring, security, updates, and performance care from Valtrex Studios.",
     overview:
-      "After launch, your site still needs attention. Our maintenance offering keeps dependencies current, resolves issues quickly and makes room for thoughtful improvements over time.",
+      "After launch, your site or app still needs reliable infrastructure. We provide managed hosting, automated monitoring, security updates, and a steady rhythm for fixes and performance improvements so your team can focus on growth.",
     deliverables: [
       {
-        title: "Updates & monitoring",
+        title: "Managed hosting & deploys",
         description:
-          "Routine updates and checks so your site stays secure, stable and aligned with the platforms it runs on.",
+          "Production environments on modern cloud foundations with sensible deploy and rollback practices.",
       },
       {
-        title: "Bug fixes & tweaks",
+        title: "Monitoring & AIOps checks",
         description:
-          "Responsive support for layout issues, broken flows and small content or design adjustments.",
+          "Uptime monitoring, error signals, and routine health checks so issues surface before customers do.",
       },
       {
-        title: "Performance care",
+        title: "Security & updates",
         description:
-          "Ongoing attention to speed and quality so visitors get a consistent experience as content changes.",
+          "Dependency updates, patches, and responsive support for broken flows or integration regressions.",
       },
       {
-        title: "Planned improvements",
+        title: "Performance optimization",
         description:
-          "A steady rhythm for refinements that do not warrant a full rebuild — new sections, integrations or UX polish.",
+          "Ongoing attention to speed, Core Web Vitals, and quality as content and traffic change over time.",
       },
     ],
     relatedSlugs: ["website-development", "seo"],
     relatedLabels: {
-      "website-development": "Website Development",
-      seo: "SEO",
+      "website-development": "AI-Powered Websites & E-Commerce",
+      seo: "SEO & Growth Automation",
     },
-    ctaTitle: "Keep your site maintained",
+    ctaTitle: "Discuss managed hosting",
     ctaDescription:
-      "Tell us about your current site and how you would like support. We will recommend a maintenance rhythm and discuss pricing directly.",
+      "Tell us about your current site or app and how you would like support. We will recommend a hosting and care plan and discuss pricing directly.",
   },
 ];
 
@@ -540,13 +541,13 @@ export const websiteDevelopmentTypes: WebsiteDevelopmentType[] = [
     id: "landing-page",
     label: "Landing Page",
     description:
-      "A focused page for a product, service, campaign or offer, built to turn visitors into enquiries.",
+      "A focused Next.js page for a product, campaign, or offer — built to convert with optional AI lead capture.",
     capabilities: [
       "Conversion-focused hero section",
       "Clear call-to-action buttons",
       "Features and benefits",
       "Testimonials section (optional — we do not add fabricated quotes)",
-      "Lead enquiry form",
+      "Lead enquiry form or AI capture widget",
       "Mobile-responsive design",
     ],
   },
@@ -554,37 +555,38 @@ export const websiteDevelopmentTypes: WebsiteDevelopmentType[] = [
     id: "standard-website",
     label: "Standard Website",
     description:
-      "A clean and professional website for individuals, creators or small projects that need an online presence.",
+      "A clean professional site for creators or small projects with SEO automation foundations.",
     capabilities: [
       "Homepage",
       "About section or page",
       "Services or offerings",
       "Contact section",
       "Responsive design",
-      "Basic SEO setup",
+      "SEO metadata patterns and basic automation setup",
     ],
   },
   {
     id: "business-website",
-    label: "Business Website",
+    label: "AI-Powered Business Website",
     description:
-      "A complete professional website that helps businesses showcase their services, build credibility and generate enquiries.",
+      "A complete business website with credibility, enquiry flows, and optional 24/7 AI sales agent.",
     capabilities: [
       "Professional homepage",
       "About the business",
       "Dedicated service pages",
       "Portfolio or gallery",
       "Contact and enquiry form",
+      "AI lead capture / assistant (when scoped)",
       "WhatsApp integration when your contact details are configured",
-      "SEO-friendly structure",
+      "SEO-friendly structure and automation hooks",
       "Responsive design",
     ],
   },
   {
     id: "ecommerce-website",
-    label: "E-commerce Website",
+    label: "Smart E-Commerce Store",
     description:
-      "An online store where businesses can showcase products and sell directly to customers.",
+      "A custom online store with modern checkout and headroom for AI merchandising and recovery flows.",
     capabilities: [
       "Product catalogue",
       "Product detail pages",
@@ -592,6 +594,8 @@ export const websiteDevelopmentTypes: WebsiteDevelopmentType[] = [
       "Checkout flow",
       "Order management",
       "Payment gateway integration",
+      "AI product recommendations & smart search (when scoped)",
+      "Automated cart recovery workflows (when scoped)",
       "Mobile-responsive shopping experience",
     ],
   },
@@ -600,25 +604,25 @@ export const websiteDevelopmentTypes: WebsiteDevelopmentType[] = [
 export const appDevelopmentService: CoreService = {
   slug: "app-development",
   number: "02",
-  title: "App Development",
+  title: "Mobile App Development",
   summary:
-    "Native, cross-platform and business applications built around real workflows and the people who use them every day.",
+    "Native and cross-platform iOS and Android apps with modern APIs, notifications, and optional AI-assisted user flows.",
   definition:
-    "App development is the design and engineering of mobile and cross-platform applications—from native iOS and Android builds to internal business and customer-facing apps.",
+    "Mobile app development is the design and engineering of iOS, Android, and cross-platform applications — from customer-facing products to internal tools connected to your web stack and automation layer.",
   metaDescription:
-    "App development for Android, iOS, business and customer apps — native and cross-platform builds from Valtrex Studios.",
+    "Mobile app development for Android, iOS, and cross-platform — native builds with modern backends from Valtrex Studios.",
   overview:
-    "We design and build applications that fit how your team or customers actually work — from native mobile apps to internal business tools and cross-platform products. You work directly with the people shipping the build.",
+    "We design and ship applications that fit how your team or customers actually work — native mobile experiences, shared cross-platform codebases, and backends that can connect to dashboards, AI agents, and workflows you run on the web.",
   deliverables: [],
   relatedSlugs: ["web-apps", "website-development", "maintenance"],
   relatedLabels: {
-    "web-apps": "Web Apps & Dashboards",
-    "website-development": "Web Design & Development",
-    maintenance: "Website Maintenance",
+    "web-apps": "Custom Web Apps & Software",
+    "website-development": "AI-Powered Websites & E-Commerce",
+    maintenance: "Managed Cloud Hosting & AIOps",
   },
-  ctaTitle: "Discuss your app",
+  ctaTitle: "Discuss your mobile app",
   ctaDescription:
-    "Share the problem you are solving, your users and any platforms you need to support. We will outline a practical scope and discuss investment once requirements are clear.",
+    "Share the problem you are solving, your users, and platforms you need. We will outline a practical, AI-ready scope and discuss investment once requirements are clear.",
 };
 
 export const appDevelopmentCategories: ServiceCategoryOption[] = [
@@ -656,11 +660,11 @@ export const appDevelopmentCategories: ServiceCategoryOption[] = [
     id: "business",
     label: "Business Apps",
     description:
-      "Custom applications that help companies manage internal operations and business workflows.",
+      "Custom applications for internal operations with dashboards and workflow automation hooks.",
     capabilities: [
       "Employee and team management",
       "Business dashboards",
-      "Workflow automation",
+      "Workflow automation and AI-assisted task flows (when scoped)",
       "Data and reporting",
       "Role-based access",
       "Internal operational tools",

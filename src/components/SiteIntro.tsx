@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -21,7 +21,7 @@ export function SiteIntro() {
   const pathname = usePathname();
   const [phase, setPhase] = useState<Phase>("off");
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!claimSiteIntro()) {
       try {
         window.sessionStorage.setItem(SITE_INTRO_KEY, "1");
@@ -31,27 +31,42 @@ export function SiteIntro() {
       return;
     }
 
-    setPhase("play");
+    let cancelled = false;
+
+    const playTimer = window.setTimeout(() => {
+      if (!cancelled) setPhase("play");
+    }, 0);
 
     const release = () => {
       window.dispatchEvent(new Event(SITE_INTRO_EVENT));
     };
     const exitTimer = window.setTimeout(() => {
-      setPhase("exit");
-      release();
+      if (!cancelled) {
+        setPhase("exit");
+        release();
+      }
     }, SITE_INTRO_HOLD_MS);
-    const doneTimer = window.setTimeout(() => setPhase("off"), SITE_INTRO_EXIT_MS);
+    const doneTimer = window.setTimeout(() => {
+      if (!cancelled) setPhase("off");
+    }, SITE_INTRO_EXIT_MS);
 
     return () => {
+      cancelled = true;
+      window.clearTimeout(playTimer);
       window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
     };
   }, []);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (pathname === "/" || phase === "off") return;
-    setPhase("off");
-    window.dispatchEvent(new Event(SITE_INTRO_EVENT));
+
+    const timer = window.setTimeout(() => {
+      setPhase("off");
+      window.dispatchEvent(new Event(SITE_INTRO_EVENT));
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, [pathname, phase]);
 
   if (phase === "off") return null;
@@ -76,6 +91,7 @@ export function SiteIntro() {
             alt=""
             width={80}
             height={80}
+            priority
             className="h-16 w-16 sm:h-20 sm:w-20"
           />
         </motion.div>

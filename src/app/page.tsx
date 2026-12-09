@@ -12,6 +12,7 @@ import { BookCallSection } from "@/components/BookCallSection";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { PageEntrance } from "@/components/PageEntrance";
+import { ValtrexAIChat } from "@/components/ValtrexAIChat";
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
         <BookCallSection />
         <FinalCta />
       </main>
+      <ValtrexAIChat />
       <Footer />
     </PageEntrance>
   );

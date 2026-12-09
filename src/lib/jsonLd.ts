@@ -63,11 +63,12 @@ export function editorialAuthorNode(): Record<string, unknown> {
     jobTitle: "Digital product studio",
     worksFor: { "@id": organizationId },
     knowsAbout: [
-      "Web design",
-      "Website development",
-      "Search engine optimization",
-      "Mobile application development",
-      "Web applications",
+      "AI-native web development",
+      "AI sales agents and chatbots",
+      "Workflow automation",
+      "E-commerce development",
+      "Custom software and SaaS",
+      "Managed cloud hosting",
     ],
   };
 }
@@ -86,11 +87,12 @@ export function organizationNode(): Record<string, unknown> {
     areaServed,
     description: site.entityDefinition,
     knowsAbout: [
-      "Web design and development",
-      "Mobile app development",
-      "Web applications",
-      "Search engine optimization",
-      "Website maintenance",
+      "AI-powered business websites",
+      "Smart e-commerce stores",
+      "Custom web applications and SaaS",
+      "AI agents and workflow automation",
+      "SEO automation",
+      "Managed cloud hosting and AIOps",
     ],
     address: {
       "@type": "PostalAddress",
@@ -214,7 +216,7 @@ export function aboutPageGraph() {
         url,
         name: "About Valtrex Studios",
         description:
-          "Valtrex Studios is a focused digital team building websites, apps and growth systems with direct communication and craft.",
+          "Valtrex Studios is an AI-native engineering team building websites, e-commerce, custom software, and growth systems with built-in automation and direct client communication.",
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
         mainEntity: { "@id": organizationId },

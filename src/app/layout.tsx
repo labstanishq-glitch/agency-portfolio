@@ -40,11 +40,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: site.name,
     url: "/",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — AI-native web, e-commerce & software engineering`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
+    images: ["/twitter-image"],
   },
   robots: {
     index: true,
