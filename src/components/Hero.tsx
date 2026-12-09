@@ -8,6 +8,12 @@ import { site } from "@/lib/data";
 
 const easeEditorial = [0.22, 1, 0.36, 1] as const;
 
+const trustPoints = [
+  { icon: "⚡", label: "3x Faster Delivery" },
+  { icon: "🤖", label: "Built-in AI Agents & Automation" },
+  { icon: "☁️", label: "Managed Cloud Hosting" },
+] as const;
+
 export function Hero() {
   const reduced = useReducedMotion();
 
@@ -45,8 +51,10 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
       >
-        <div className="absolute left-1/2 top-[10%] h-[min(72vw,480px)] w-[min(92vw,680px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,109,31,0.075)_0%,rgba(255,109,31,0.02)_46%,transparent_72%)]" />
+        <div className="absolute left-1/2 top-[8%] h-[min(78vw,520px)] w-[min(96vw,720px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,109,31,0.09)_0%,rgba(255,109,31,0.025)_42%,transparent_70%)]" />
+        <div className="absolute left-[18%] top-[18%] h-[min(42vw,320px)] w-[min(42vw,320px)] rounded-full bg-[radial-gradient(circle,rgba(140,160,255,0.06)_0%,transparent_68%)] blur-2xl" />
         <div className="absolute right-[-4%] top-[24%] hidden h-[min(32vw,280px)] w-[min(32vw,280px)] rounded-full border border-border/45 lg:block" />
+        <div className="absolute bottom-[12%] right-[8%] hidden h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(255,109,31,0.05)_0%,transparent_72%)] lg:block" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
@@ -72,28 +80,30 @@ export function Hero() {
               </p>
             </motion.div>
 
-            <motion.p
-              variants={item}
-              className="brand-tagline mb-7 text-pretty sm:mb-8"
-            >
-              {site.tagline.replace(" Our Code.", "")}{" "}
-              <span className="text-accent">Our Code.</span>
+            <motion.p variants={item} className="mb-7 sm:mb-8">
+              <span className="inline-flex items-center rounded-full border border-accent/25 bg-surface/50 px-3.5 py-1.5 text-[0.6875rem] font-medium tracking-[0.14em] text-light-cream uppercase shadow-[0_0_24px_rgba(255,109,31,0.08)] backdrop-blur-sm sm:text-xs sm:tracking-[0.16em]">
+                AI-Native Web &amp; Software Engineering
+              </span>
             </motion.p>
 
             <motion.h1
               variants={headlineItem}
-              className="font-display text-[clamp(2.25rem,5.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-light-cream text-pretty"
+              className="font-display text-[clamp(2.125rem,5.2vw,3.65rem)] font-semibold leading-[1.07] tracking-[-0.035em] text-light-cream text-pretty"
             >
-              Websites and apps built for how your business{" "}
-              <span className="text-accent">runs.</span>
+              We build AI-powered websites, custom software &amp; growth systems
+              that work{" "}
+              <span className="bg-gradient-to-r from-accent via-[#ffb347] to-accent bg-clip-text text-transparent">
+                24/7.
+              </span>
             </motion.h1>
 
             <motion.p
               variants={item}
               className="reading-width mt-7 max-w-xl text-[0.9375rem] leading-[1.68] text-muted sm:mt-8 sm:text-base"
             >
-              Marketing sites, stores, Android and iOS apps, SEO and maintenance.
-              You work with the same small team from discovery through launch.
+              Ship 3x faster with AI-native engineering. We build high-converting
+              websites, smart e-commerce stores, and custom web apps with built-in
+              AI sales agents &amp; workflow automation.
             </motion.p>
 
             <motion.div
@@ -104,12 +114,34 @@ export function Hero() {
                 href="#book"
                 className="w-full px-6 shadow-[0_0_0_1px_rgba(255,109,31,0.25)] hover:shadow-[0_8px_28px_rgba(255,109,31,0.22)] sm:w-auto"
               >
-                Book a discovery call
+                Start Your AI Project
               </Button>
-              <Button href="/work" variant="secondary" className="w-full sm:w-auto">
-                See live client work
+              <Button
+                href="#services"
+                variant="secondary"
+                className="w-full sm:w-auto"
+              >
+                Explore AI Solutions
               </Button>
             </motion.div>
+
+            <motion.ul
+              variants={item}
+              className="mt-10 flex flex-col gap-3 border-t border-border/60 pt-8 sm:mt-11 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3"
+              aria-label="Key capabilities"
+            >
+              {trustPoints.map((point) => (
+                <li
+                  key={point.label}
+                  className="flex items-center gap-2.5 text-[0.8125rem] font-medium tracking-wide text-light-cream/90 sm:text-sm"
+                >
+                  <span className="text-base leading-none" aria-hidden="true">
+                    {point.icon}
+                  </span>
+                  {point.label}
+                </li>
+              ))}
+            </motion.ul>
           </motion.div>
 
           <motion.div
@@ -119,7 +151,8 @@ export function Hero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.65, delay: 0.35, ease: easeEditorial }}
           >
-            <div className="absolute inset-y-10 right-6 w-full max-w-[240px] border border-border/40" />
+            <div className="absolute inset-y-10 right-6 w-full max-w-[240px] border border-border/40 shadow-[inset_0_0_48px_rgba(255,109,31,0.04)]" />
+            <div className="absolute inset-y-16 right-12 w-full max-w-[200px] border border-accent/15" />
           </motion.div>
         </div>
       </div>
