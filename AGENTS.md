@@ -30,3 +30,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - `ClientAIChat` uses local rules when no proxy is configured.
 - Optional: set `NEXT_PUBLIC_AI_PROXY_URL` to a serverless endpoint (Groq/Gemini) — never commit API keys into the static `out/` bundle.
+
+## Hostinger MCP (connected)
+
+| Item | Value |
+|------|--------|
+| MCP namespace | `user-hostinger` (also `plugin-hostinger-cursor-plugin-*` for docs/skills) |
+| Plan | Unlimited Web Hosting (active) |
+| Hosting username | `u434407098` |
+| Order ID | `1010436270` |
+
+**Agent behavior:** When deployment or domain work is requested for client projects, use Hostinger MCP first—static sites (`agency-kit` export / `out/`), Node.js builds on shared hosting, parked domains, subdomains, and DNS. Load `deploy-to-hosting`, `connect-domain`, or `troubleshoot-website` skills from the Hostinger plugin when the task is multi-step.
+
+- Primary site on this account today: **calitribeandaman.com** (`website_type: nodejs`). Portfolio domains include **valtrexstudios.com** (registrar) and **calitribeandaman.com**.
+- Do not use Hostinger MCP to replace root **Vercel** deploys for valtrexstudios.com unless the user explicitly moves that property.
+- Prefer `user-hostinger` execute tools if plugin hosting endpoints time out; keep destructive actions behind user confirmation per plugin rules.

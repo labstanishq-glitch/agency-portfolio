@@ -32,6 +32,14 @@
 - AI widgets: **rule-based fallback** always; optional proxy URL via env (never ship provider secrets in static builds).
 - Copy `agency-kit/client-starter/` to a new folder per client; customize `src/lib/brand.ts` and `src/lib/site.ts`.
 
+## Hostinger MCP (`user-hostinger`)
+
+- The **`user-hostinger`** MCP namespace is **connected and active** for this workspace (Unlimited Web Hosting, account `u434407098`, order `1010436270`; live site example: `calitribeandaman.com` Node.js).
+- When the user asks to deploy client sites, manage domains/subdomains, DNS, or hosting operations, **prefer Hostinger MCP tools** (`search` → `execute-read` / `execute-write` / `execute-destructive`) over shell hacks, raw API curls, or manual FTP unless MCP lacks the capability.
+- **Root** marketing app stays on **Vercel**; Hostinger MCP is for **client** static exports and Node.js apps on shared hosting, plus domain/DNS work tied to the portfolio domains.
+- Follow Hostinger plugin rules: confirm **destructive** deploys and DNS overwrites with the user; use `hosting_deploy` / deploy skills for uploads; never commit secrets.
+- If `plugin-hostinger-cursor-plugin-*` hosting calls time out, retry via **`user-hostinger`** for the same read/write operations.
+
 ## ESLint & git
 
 - Root ESLint ignores `agency-kit/**` — lint client starters inside their own directory after `npm install`.
