@@ -16,6 +16,10 @@
 # next.js
 /.next/
 /out/
+agency-kit/**/node_modules/
+agency-kit/**/.next/
+agency-kit/**/out/
+agency-kit/**/*.zip
 
 # production
 /build

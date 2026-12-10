@@ -1,0 +1,42 @@
+# Valtrex Studios — Agency OS (repository rules)
+
+## Primary deploy target (root `/`)
+
+- The **root app** is the live marketing site for valtrexstudios.com. It deploys on **Vercel** with full Next.js features (API routes, ISR, headers).
+- **Never** import from `agency-kit/` into root `src/`. **Never** change root `output` to `export`.
+- Before merging root changes: `npm run build` must pass at repository root.
+
+## Stack (root + client starters)
+
+- **Next.js App Router**, **TypeScript** (strict), **Tailwind CSS v4**, **Lucide** icons.
+- Read `node_modules/next/dist/docs/` for this repo’s Next version before assuming APIs from training data.
+- Prefer **Server Components** by default; add `"use client"` only for interactivity, browser APIs, or hooks.
+
+## TypeScript & architecture
+
+- No `any` without justification. Typed props for components; colocate types with features when small.
+- One component per file; `src/components/ui/` for primitives, feature folders for sections.
+- Shared data in `src/lib/`; no secret keys in client bundles (`NEXT_PUBLIC_*` only for non-sensitive or documented tradeoffs).
+- Minimize diff scope; match existing naming, imports, and Tailwind tokens.
+
+## UI & conversion (mobile-first)
+
+- Design **mobile-first** (`sm:` / `md:` / `lg:` upward). Touch targets ≥ 44px; readable type (≥16px body on small screens).
+- Clear hierarchy: eyebrow → headline → subcopy → primary CTA → secondary CTA.
+- Primary CTA above the fold; WhatsApp/contact always reachable on small screens.
+- Respect `prefers-reduced-motion`; avoid layout shift; use `priority` on true LCP images only.
+
+## Hostinger client starters (`agency-kit/client-starter/`)
+
+- **Static export only**: `output: 'export'`, `images: { unoptimized: true }`, no Node server APIs in production.
+- AI widgets: **rule-based fallback** always; optional proxy URL via env (never ship provider secrets in static builds).
+- Copy `agency-kit/client-starter/` to a new folder per client; customize `src/lib/brand.ts` and `src/lib/site.ts`.
+
+## ESLint & git
+
+- Root ESLint ignores `agency-kit/**` — lint client starters inside their own directory after `npm install`.
+- Do not commit `.env`, client `node_modules`, or `out/` artifacts.
+
+## Agent workflow
+
+- See `AGENTS.md` for Next.js agent notes and monorepo boundaries.
