@@ -1,3 +1,6 @@
+import { site } from "@/lib/site";
+import { services } from "@/lib/services";
+
 export type ConsultantAnswers = {
   projectType: string;
   goal: string;
@@ -7,6 +10,22 @@ export type ConsultantAnswers = {
 export type ConsultantRecommendation = {
   title: string;
   summary: string;
+};
+
+export type ClientChatMessage = {
+  role: "user" | "assistant" | "system";
+  content: string;
+};
+
+export type ClientChatConfig = {
+  businessName: string;
+  services: string[];
+  contactInfo?: {
+    email?: string;
+    phone?: string;
+    whatsapp?: string;
+  };
+  tone?: string;
 };
 
 export const projectTypeChoices = [
@@ -29,6 +48,34 @@ export const timelineChoices = [
   "3+ months",
   "Exploring",
 ] as const;
+
+/** Default Valtrex-hosted proxy for all Hostinger static client sites. */
+export const DEFAULT_AI_PROXY_URL =
+  "https://valtrexstudios.com/api/client-chat";
+
+export function buildClientConfig(): ClientChatConfig {
+  return {
+    businessName: site.name,
+    services: services.map((s) => s.title),
+    contactInfo: {
+      email: site.email,
+      phone: site.phone,
+      whatsapp: site.whatsapp,
+    },
+    tone: "professional, helpful, on-brand",
+  };
+}
+
+export function answersToMessages(
+  answers: ConsultantAnswers,
+): ClientChatMessage[] {
+  return [
+    {
+      role: "user",
+      content: `Project: ${answers.projectType}\nGoal: ${answers.goal}\nTimeline: ${answers.timeline}`,
+    },
+  ];
+}
 
 export function fallbackRecommendation(
   answers: ConsultantAnswers,
@@ -67,19 +114,29 @@ export function fallbackRecommendation(
 export async function fetchRecommendation(
   answers: ConsultantAnswers,
 ): Promise<ConsultantRecommendation> {
-  const proxy = process.env.NEXT_PUBLIC_AI_PROXY_URL?.trim();
-  if (!proxy) return fallbackRecommendation(answers);
+  const proxy =
+    process.env.NEXT_PUBLIC_AI_PROXY_URL?.trim() || DEFAULT_AI_PROXY_URL;
 
   try {
     const response = await fetch(proxy, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify({
+        messages: answersToMessages(answers),
+        clientConfig: buildClientConfig(),
+        answers,
+      }),
     });
     if (!response.ok) return fallbackRecommendation(answers);
-    const data = (await response.json()) as ConsultantRecommendation;
-    if (!data.title || !data.summary) return fallbackRecommendation(answers);
-    return data;
+    const data = (await response.json()) as {
+      recommendation?: ConsultantRecommendation;
+      title?: string;
+      summary?: string;
+    };
+    const title = data.recommendation?.title ?? data.title;
+    const summary = data.recommendation?.summary ?? data.summary;
+    if (!title || !summary) return fallbackRecommendation(answers);
+    return { title, summary };
   } catch {
     return fallbackRecommendation(answers);
   }

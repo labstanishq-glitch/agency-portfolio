@@ -2,15 +2,36 @@
 
 Lightweight Next.js (App Router) template for **Hostinger Shared Hosting** — no Node server required. Upload the `out/` folder to `public_html`.
 
-## 5-minute customization
+## Clone for a new client
 
-1. **Copy this folder** to a new directory (e.g. `clients/acme-co/`).
-2. Edit **`src/lib/brand.ts`** — business name, tagline, colors (`accent`, `background`, etc.).
-3. Edit **`src/lib/site.ts`** — email, phone, WhatsApp link, SEO title/description.
-4. Edit **`src/lib/services.ts`** — service cards on the homepage.
-5. Optional: copy `.env.example` → `.env.local` and set:
-   - `NEXT_PUBLIC_CONTACT_WEBHOOK_URL` — Formspree or your webhook
-   - `NEXT_PUBLIC_AI_PROXY_URL` — serverless proxy for Groq/Gemini (keys stay server-side)
+From the Valtrex monorepo root:
+
+```bash
+cp -R agency-kit/client-starter clients/acme-co
+cd clients/acme-co
+npm install
+```
+
+Keep each client in its own folder so branding, env, and deploy settings stay isolated.
+
+## Customize (≈5 minutes)
+
+| File | What to change |
+|------|----------------|
+| **`src/lib/brand.ts`** | `name`, `tagline`, colors (`accent`, `background`, etc.) |
+| **`src/lib/site.ts`** | SEO `title` / `description`, `email`, `phone`, `whatsapp`, `aiAssistantName` |
+| **`src/lib/services.ts`** | Homepage service cards (`title`, `description`, icons) |
+
+Optional env — copy **`.env.example`** → **`.env.local`**:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_CONTACT_WEBHOOK_URL` | Formspree or your lead webhook |
+| `NEXT_PUBLIC_AI_PROXY_URL` | Override AI proxy (default: Valtrex universal endpoint below) |
 
 ## Develop
 
@@ -33,6 +54,47 @@ Configured in `next.config.ts`:
 - `images: { unoptimized: true }`
 - `trailingSlash: true` (friendly for static hosts)
 
+## Deploy to Hostinger
+
+### Option A — Zip upload (no extra tools)
+
+From monorepo root:
+
+```bash
+./agency-kit/deploy-hostinger.sh clients/acme-co
+```
+
+Then in **hPanel → File Manager → `public_html`**:
+
+1. Upload **`clients/acme-co/.deploy/hostinger-deploy.zip`**
+2. **Extract** so `index.html` lives directly in `public_html` (not inside a subfolder)
+
+### Option B — Automated SFTP/FTP (`lftp`)
+
+```bash
+brew install lftp   # once on your Mac
+cp .env.deploy.example .env.deploy
+# Edit .env.deploy with Hostinger FTP credentials from hPanel → FTP Accounts
+```
+
+Example **`.env.deploy`**:
+
+```env
+MODE=sftp
+SFTP_HOST=ftp.clientdomain.com
+SFTP_USER=u123456789
+SFTP_PASS=your-password
+SFTP_REMOTE_DIR=public_html
+```
+
+Deploy:
+
+```bash
+./agency-kit/deploy-hostinger.sh clients/acme-co
+```
+
+The script auto-loads **`clients/acme-co/.env.deploy`** when present.
+
 ## Included components
 
 | Component | Purpose |
@@ -42,18 +104,37 @@ Configured in `next.config.ts`:
 | `ServicesGrid` | Offer cards |
 | `ContactForm` | Webhook or `mailto:` fallback |
 | `WhatsAppFloatButton` | Fixed WhatsApp action |
-| `ClientAIChat` | 3-step qualifier + AI proxy or rule-based fallback |
+| `ClientAIChat` | 3-step qualifier + Valtrex AI proxy or rule-based fallback |
 
 ## AI assistant (static-safe)
 
-Static export **cannot** run Next.js API routes on Hostinger. `ClientAIChat` always works offline with **rule-based recommendations**. For Groq or Gemini, deploy a small proxy (Vercel/Cloudflare Worker) and set `NEXT_PUBLIC_AI_PROXY_URL` to that HTTPS endpoint.
+Static export **cannot** run API routes on Hostinger. `ClientAIChat` posts to the **Valtrex universal client proxy**:
 
-## Deploy from monorepo
+`https://valtrexstudios.com/api/client-chat`
 
-From repository root:
+The proxy uses **Gemini** (`GEMINI_API_KEY`) or **Groq** on Vercel when configured; otherwise it returns the same rule-based recommendations as the client fallback — so the widget **never hard-fails**.
 
-```bash
-./agency-kit/deploy-hostinger.sh agency-kit/client-starter
+Override only if needed:
+
+```env
+NEXT_PUBLIC_AI_PROXY_URL=https://valtrexstudios.com/api/client-chat
 ```
 
-See script help for FTP/SFTP options.
+On Vercel (main site), optional hardening:
+
+- `CLIENT_CHAT_ALLOWED_ORIGINS` — comma-separated client site origins (e.g. `https://client.com,https://www.client.com`). Omit to allow any origin.
+
+Payload shape sent by `ClientAIChat`:
+
+```json
+{
+  "messages": [{ "role": "user", "content": "Project: …\nGoal: …\nTimeline: …" }],
+  "clientConfig": {
+    "businessName": "…",
+    "services": ["…"],
+    "contactInfo": { "email", "phone", "whatsapp" },
+    "tone": "professional, helpful, on-brand"
+  },
+  "answers": { "projectType", "goal", "timeline" }
+}
+```

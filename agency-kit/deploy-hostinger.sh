@@ -6,28 +6,51 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CLIENT_DIR="${1:-$ROOT/agency-kit/client-starter}"
 MODE="${MODE:-zip}"
 ZIP_NAME="${ZIP_NAME:-hostinger-deploy.zip}"
+ENV_DEPLOY="${ENV_DEPLOY:-$CLIENT_DIR/.env.deploy}"
 
 usage() {
   cat <<EOF
 Usage: $(basename "$0") [client-project-dir]
 
-Environment:
-  MODE=zip|sftp|ftp     Delivery mode (default: zip)
-  ZIP_NAME=name.zip     Output zip filename (default: hostinger-deploy.zip)
-  SFTP_HOST=...         Required for sftp/ftp
-  SFTP_USER=...
-  SFTP_PASS=...         Or use SSH key auth with lftp
-  SFTP_REMOTE_DIR=public_html
+Environment (shell or .env.deploy in the client folder):
+  MODE=zip|sftp|ftp       Delivery mode (default: zip)
+  ZIP_NAME=name.zip       Output zip filename (default: hostinger-deploy.zip)
+  SFTP_HOST=...           Required for sftp/ftp (e.g. ftp.yourdomain.com)
+  SFTP_USER=...           Hostinger FTP/SFTP username (often u123456789)
+  SFTP_PASS=...           FTP password (omit if using SSH key with lftp)
+  SFTP_REMOTE_DIR=...     Remote folder (default: public_html)
+
+New client workflow:
+  1. cp -R agency-kit/client-starter clients/your-client
+  2. Edit clients/your-client/src/lib/{brand,site,services}.ts
+  3. Optional: clients/your-client/.env.local with NEXT_PUBLIC_CONTACT_WEBHOOK_URL
+  4. $(basename "$0") clients/your-client
+
+Zip upload (hPanel):
+  Build creates .deploy/hostinger-deploy.zip — upload to public_html and Extract.
+
+Automated SFTP/FTP (lftp):
+  cp agency-kit/client-starter/.env.deploy.example clients/your-client/.env.deploy
+  # fill SFTP_* values, then:
+  $(basename "$0") clients/your-client
 
 Examples:
   $(basename "$0") agency-kit/client-starter
-  MODE=sftp SFTP_HOST=ftp.example.com SFTP_USER=u123 $(basename "$0") ./clients/acme
+  MODE=sftp $(basename "$0") ./clients/acme-co
 EOF
 }
 
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   usage
   exit 0
+fi
+
+if [[ -f "$ENV_DEPLOY" ]]; then
+  echo "→ Loading deploy env from $ENV_DEPLOY"
+  set -a
+  # shellcheck disable=SC1090
+  source "$ENV_DEPLOY"
+  set +a
 fi
 
 if [[ ! -f "$CLIENT_DIR/package.json" ]]; then
@@ -63,11 +86,18 @@ echo "✓ Zip package: $ZIP_PATH"
 
 case "$MODE" in
   zip)
-    echo "Upload $ZIP_PATH via hPanel → File Manager → public_html → Extract"
+    cat <<INSTRUCTIONS
+
+Hostinger zip deploy:
+  1. hPanel → Websites → Manage → File Manager → public_html
+  2. Upload: $ZIP_PATH
+  3. Right-click the zip → Extract (contents must sit directly in public_html)
+
+INSTRUCTIONS
     ;;
   sftp | ftp)
-    : "${SFTP_HOST:?Set SFTP_HOST}"
-    : "${SFTP_USER:?Set SFTP_USER}"
+    : "${SFTP_HOST:?Set SFTP_HOST in shell or $ENV_DEPLOY}"
+    : "${SFTP_USER:?Set SFTP_USER in shell or $ENV_DEPLOY}"
     REMOTE="${SFTP_REMOTE_DIR:-public_html}"
     if ! command -v lftp >/dev/null 2>&1; then
       echo "Error: install lftp for sftp/ftp mode (brew install lftp)" >&2
@@ -75,7 +105,7 @@ case "$MODE" in
     fi
     echo "→ Uploading out/ to $SFTP_USER@$SFTP_HOST:$REMOTE"
     LFTP_OPTS=(-u "$SFTP_USER${SFTP_PASS:+,$SFTP_PASS}")
-  if [[ "$MODE" == "sftp" ]]; then
+    if [[ "$MODE" == "sftp" ]]; then
       lftp "${LFTP_OPTS[@]}" "sftp://$SFTP_HOST" -e "set sftp:auto-confirm yes; mirror -R --delete --verbose out $REMOTE; quit"
     else
       lftp "${LFTP_OPTS[@]}" "ftp://$SFTP_HOST" -e "mirror -R --delete --verbose out $REMOTE; quit"

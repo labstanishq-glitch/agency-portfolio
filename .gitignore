@@ -20,6 +20,7 @@ agency-kit/**/node_modules/
 agency-kit/**/.next/
 agency-kit/**/out/
 agency-kit/**/*.zip
+agency-kit/**/.env.deploy
 
 # production
 /build
