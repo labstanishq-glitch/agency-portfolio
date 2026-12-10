@@ -5,7 +5,7 @@ import { bookCallHref } from "@/lib/navigation";
 
 export function FinalCta() {
   return (
-    <section className="section-quiet border-t border-border">
+    <section className="section-quiet border-t border-white/[0.08]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <div className="overflow-hidden rounded-2xl bg-accent px-6 py-14 text-center shadow-[0_24px_64px_rgba(249,115,22,0.28)] sm:px-12 sm:py-16 lg:py-20">

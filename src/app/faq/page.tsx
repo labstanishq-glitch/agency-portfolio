@@ -26,11 +26,11 @@ export default function FaqPage() {
           title="Common questions"
           description="Straightforward answers about how we work, what we offer and how to get started."
         />
-        <section className="section-pad border-b border-border pt-0">
+        <section className="section-pad border-b border-white/[0.08] pt-0">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <FaqAccordion items={faqItems} />
             <Reveal delay={0.08}>
-              <p className="mt-10 text-[0.9375rem] text-muted">
+              <p className="mt-10 text-[0.9375rem] text-zinc-400">
                 Still unsure?{" "}
                 <Link href="/services" className="text-light-cream hover:text-accent">
                   View services

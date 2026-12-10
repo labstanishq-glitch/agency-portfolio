@@ -4,6 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProcessList } from "@/components/ProcessList";
 import { PrinciplesList } from "@/components/PrinciplesList";
+import { LuxuryQualifierCta } from "@/components/LuxuryQualifierCta";
 import { TextLink } from "@/components/ui/TextLink";
 import { EntityFacts } from "@/components/EntityFacts";
 import { JsonLd } from "@/components/JsonLd";
@@ -31,30 +32,18 @@ export default function AboutPage() {
           showLogo
         />
         <EntityFacts />
-        <section className="section-pad border-b border-border pt-0">
+        <section className="section-pad border-b border-white/[0.08] pt-0">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <Reveal>
-              <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-                <p className="reading-width text-[0.9375rem] leading-[1.65] text-muted sm:text-base">
-                  {site.name} partners with businesses that need clarity — in
-                  design, in technology and in how a digital presence supports
-                  real operations. We keep teams lean so decisions stay fast and
-                  communication stays direct.
-                </p>
-                <p className="reading-width text-[0.9375rem] leading-[1.65] text-muted sm:text-base">
-                  Your Vision. Our Code. is how we work: understand what you are
-                  building, then ship thoughtfully with maintainable systems and
-                  room to iterate.
-                </p>
-              </div>
+              <StudioPositioningGrid />
             </Reveal>
           </div>
         </section>
 
-        <section className="section-quiet border-b border-border">
+        <section className="section-quiet border-b border-white/[0.08]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <Reveal>
-              <h2 className="section-title">How we work</h2>
+              <h2 className="section-title tracking-tight">How we work</h2>
             </Reveal>
             <div className="mt-10 sm:mt-14">
               <ProcessList />
@@ -62,10 +51,13 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="section-quiet">
+        <section className="section-quiet border-b border-white/[0.08]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <Reveal>
-              <h2 className="section-title">Principles</h2>
+              <h2 className="section-title tracking-tight">Principles</h2>
+              <p className="mt-4 max-w-xl text-[0.9375rem] text-zinc-400">
+                The values that shape every engagement — from discovery to launch.
+              </p>
             </Reveal>
             <div className="mt-10 sm:mt-14">
               <PrinciplesList />
@@ -75,7 +67,43 @@ export default function AboutPage() {
             </TextLink>
           </div>
         </section>
+
+        <section className="section-quiet">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <LuxuryQualifierCta
+              title="Work with the team shipping your build"
+              description="Open the project qualifier — we reply with roadmap, timeline, and quote on your terms."
+            />
+          </div>
+        </section>
       </main>
     </PageShell>
+  );
+}
+
+function StudioPositioningGrid() {
+  return (
+    <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
+      <article className="glass-card rounded-2xl p-6 sm:p-8">
+        <p className="text-[0.6875rem] font-medium tracking-[0.12em] text-orange-400 uppercase">
+          Studio positioning
+        </p>
+        <p className="reading-width mt-4 text-[0.9375rem] leading-[1.65] text-zinc-400 sm:text-base">
+          {site.name} partners with businesses that need clarity — in design, in
+          technology and in how a digital presence supports real operations. We
+          keep teams lean so decisions stay fast and communication stays direct.
+        </p>
+      </article>
+      <article className="glass-card rounded-2xl p-6 sm:p-8">
+        <p className="text-[0.6875rem] font-medium tracking-[0.12em] text-orange-400 uppercase">
+          How we partner
+        </p>
+        <p className="reading-width mt-4 text-[0.9375rem] leading-[1.65] text-zinc-400 sm:text-base">
+          Your Vision. Our Code. is how we work: understand what you are building,
+          then ship thoughtfully with maintainable systems, AI-native automation,
+          and room to iterate.
+        </p>
+      </article>
+    </div>
   );
 }

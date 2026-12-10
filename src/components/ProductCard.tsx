@@ -27,9 +27,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const detailHref = product.detailPath;
 
   return (
-    <article className="offer-card flex h-full flex-col p-6 sm:p-7">
+    <article className="offer-card flex h-full flex-col rounded-xl p-6 sm:p-7">
       <div className="flex items-start justify-between gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center border border-border/90 bg-background/40 text-accent">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-zinc-950/50 text-orange-400">
           <Icon className="h-[1.125rem] w-[1.125rem]" aria-hidden />
         </span>
         <span
@@ -42,7 +42,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <h3 className="mt-5 font-display text-lg font-semibold tracking-[-0.02em] text-light-cream sm:text-xl">
         {product.name}
       </h3>
-      <p className="mt-3 flex-1 text-[0.875rem] leading-[1.6] text-pretty text-muted sm:text-[0.9375rem]">
+      <p className="mt-3 flex-1 text-[0.875rem] leading-[1.6] text-pretty text-zinc-400 sm:text-[0.9375rem]">
         {product.shortDescription}
       </p>
 

@@ -35,7 +35,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="section-feature relative scroll-mt-24 overflow-x-hidden border-t border-border"
+      className="section-feature relative scroll-mt-24 overflow-x-hidden border-t border-white/[0.08]"
     >
       <div
         className="pointer-events-none absolute inset-0 -z-0"

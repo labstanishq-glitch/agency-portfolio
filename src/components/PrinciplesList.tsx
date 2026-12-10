@@ -38,7 +38,7 @@ export function PrinciplesList() {
     >
       {principles.map((item) => (
         <motion.li key={item.title} variants={reduced ? undefined : cardVariants}>
-          <article className="glass-card grid h-full gap-3 rounded-xl p-6 sm:grid-cols-[minmax(0,10.5rem)_1fr] sm:gap-8 sm:p-7">
+          <article className="glass-card grid h-full gap-3 rounded-xl p-6 transition-all duration-300 hover:border-orange-500/40 sm:grid-cols-[minmax(0,10.5rem)_1fr] sm:gap-8 sm:p-7">
             <h3 className="font-display text-[0.9375rem] font-semibold tracking-tight text-light-cream sm:text-base">
               {item.title}
             </h3>

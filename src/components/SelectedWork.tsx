@@ -9,7 +9,7 @@ export function SelectedWork() {
   return (
     <section
       id="work"
-      className="section-feature relative scroll-mt-24 overflow-hidden border-t border-border"
+      className="section-feature relative scroll-mt-24 overflow-hidden border-t border-white/[0.08]"
     >
       <div
         className="pointer-events-none absolute inset-0 -z-0"

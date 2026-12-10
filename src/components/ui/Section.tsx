@@ -19,7 +19,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`scroll-mt-24 border-t border-border ${densityClass} ${toneClass} ${className}`}
+      className={`scroll-mt-24 border-t border-white/[0.08] ${densityClass} ${toneClass} ${className}`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">{children}</div>
     </section>

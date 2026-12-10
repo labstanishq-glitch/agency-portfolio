@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Project } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
+import { LuxuryQualifierCta } from "@/components/LuxuryQualifierCta";
 import { Reveal } from "@/components/motion/Reveal";
 
 type CaseStudyDetailProps = {
@@ -14,50 +15,31 @@ export function CaseStudyDetail({ project }: CaseStudyDetailProps) {
   return (
     <>
       {project.image ? (
-        <section className="border-b border-border">
+        <section className="border-b border-white/[0.08]">
           <CaseStudyPreview project={project} />
         </section>
       ) : null}
 
-      <section className="section-pad border-b border-border pt-0">
+      <section className="section-pad border-b border-white/[0.08] pt-0">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           {study ? (
-            <div className="space-y-12">
+            <div className="space-y-6">
               <Reveal>
-                <CaseStudySection title="The challenge" body={study.challenge} />
+                <CaseStudyBlock title="The challenge" body={study.challenge} />
               </Reveal>
               <Reveal delay={0.06}>
-                <h2 className="font-display text-lg font-semibold text-light-cream">
-                  Our approach
-                </h2>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-muted sm:text-base">
-                  {study.approach.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <CaseStudyList title="Our approach" items={study.approach} />
               </Reveal>
               <Reveal delay={0.1}>
-                <h2 className="font-display text-lg font-semibold text-light-cream">
-                  Outcomes
-                </h2>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-muted sm:text-base">
-                  {study.outcomes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <CaseStudyList title="Outcomes" items={study.outcomes} />
               </Reveal>
               <Reveal delay={0.14}>
-                <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted">
-                  Services
-                </p>
-                <p className="mt-2 text-[0.9375rem] text-light-cream/90">
-                  {study.services.join(" · ")}
-                </p>
+                <ServicesPills services={study.services} />
               </Reveal>
             </div>
           ) : (
             <Reveal>
-              <p className="reading-width text-[0.9375rem] leading-relaxed text-muted sm:text-base">
+              <p className="reading-width text-[0.9375rem] leading-relaxed text-zinc-400 sm:text-base">
                 {project.description}
               </p>
             </Reveal>
@@ -65,7 +47,7 @@ export function CaseStudyDetail({ project }: CaseStudyDetailProps) {
 
           {liveHref ? (
             <Reveal delay={0.18}>
-              <div className="mt-12">
+              <div className="mt-10">
                 <Button href={liveHref} external>
                   View live website
                 </Button>
@@ -74,19 +56,64 @@ export function CaseStudyDetail({ project }: CaseStudyDetailProps) {
           ) : null}
         </div>
       </section>
+
+      <section className="section-quiet">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <LuxuryQualifierCta
+            title={`Need something similar to ${project.name}?`}
+            description="Open the project qualifier — we reply with scope, timeline, and an AI-native build plan."
+            align="center"
+          />
+        </div>
+      </section>
     </>
   );
 }
 
-function CaseStudySection({ title, body }: { title: string; body: string }) {
+function CaseStudyBlock({ title, body }: { title: string; body: string }) {
   return (
-    <div>
-      <h2 className="font-display text-lg font-semibold text-light-cream">
+    <article className="glass-card rounded-xl p-6 sm:p-8">
+      <h2 className="font-display text-lg font-semibold tracking-tight text-light-cream">
         {title}
       </h2>
-      <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted sm:text-base">
+      <p className="mt-4 text-[0.9375rem] leading-relaxed text-zinc-400 sm:text-base">
         {body}
       </p>
+    </article>
+  );
+}
+
+function CaseStudyList({ title, items }: { title: string; items: string[] }) {
+  return (
+    <article className="glass-card rounded-xl p-6 sm:p-8">
+      <h2 className="font-display text-lg font-semibold tracking-tight text-light-cream">
+        {title}
+      </h2>
+      <ul className="mt-4 list-disc space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-zinc-400 sm:text-base">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function ServicesPills({ services }: { services: string[] }) {
+  return (
+    <div className="glass-card rounded-xl p-6 sm:p-8">
+      <p className="text-[0.6875rem] font-medium tracking-[0.12em] text-zinc-500 uppercase">
+        Services
+      </p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {services.map((service) => (
+          <li
+            key={service}
+            className="rounded-full border border-white/10 bg-zinc-950/50 px-3 py-1.5 text-[0.8125rem] font-medium text-zinc-300"
+          >
+            {service}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -103,7 +130,7 @@ function CaseStudyPreview({ project }: { project: Project }) {
         sizes="(min-width: 1024px) 1024px, 100vw"
         className="object-cover object-top"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-background/15 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/20 to-transparent" />
     </div>
   );
 }

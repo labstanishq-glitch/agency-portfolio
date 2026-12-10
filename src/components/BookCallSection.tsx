@@ -8,7 +8,7 @@ const contactOptionClass =
 
 export function BookCallSection() {
   return (
-    <section id="book" className="section-feature scroll-mt-24 border-t border-border">
+    <section id="book" className="section-feature scroll-mt-24 border-t border-white/[0.08]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SurfacePanel className="p-6 sm:p-10 lg:p-12">
           <Reveal>

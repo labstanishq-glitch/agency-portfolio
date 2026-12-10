@@ -21,10 +21,10 @@ export default function PrivacyPage() {
           title="Privacy policy"
           description="We keep this straightforward: what we collect, why we use it, and how to reach us with questions."
         />
-        <section className="section-pad border-b border-border pt-0">
+        <section className="section-pad border-b border-white/[0.08] pt-0">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <Reveal>
-              <div className="reading-width space-y-8 text-[0.9375rem] leading-relaxed text-muted sm:text-base">
+              <div className="editorial-prose glass-card reading-width space-y-8 rounded-2xl p-6 text-[0.9375rem] leading-relaxed text-zinc-400 sm:p-8 sm:text-base">
                 <p>
                   This policy describes how {site.name} ({siteOriginLabel()})
                   handles information when you use our website or contact us.
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
                 </p>
 
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-light-cream">
+                  <h2 className="font-display text-lg font-semibold tracking-tight text-light-cream">
                     Information we collect
                   </h2>
                   <p className="mt-3">
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
                 </div>
 
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-light-cream">
+                  <h2 className="font-display text-lg font-semibold tracking-tight text-light-cream">
                     How we use it
                   </h2>
                   <p className="mt-3">
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
                 </div>
 
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-light-cream">
+                  <h2 className="font-display text-lg font-semibold tracking-tight text-light-cream">
                     Retention and security
                   </h2>
                   <p className="mt-3">
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
                 </div>
 
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-light-cream">
+                  <h2 className="font-display text-lg font-semibold tracking-tight text-light-cream">
                     Your rights and contact
                   </h2>
                   <p className="mt-3">

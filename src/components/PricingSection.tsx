@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 
 export function PricingSection() {
   return (
-    <section id="discuss" className="section-feature scroll-mt-24 border-t border-border">
+    <section id="discuss" className="section-feature scroll-mt-24 border-t border-white/[0.08]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <SurfacePanel className="rounded-2xl p-8 sm:p-10 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:p-12">

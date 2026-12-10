@@ -10,9 +10,9 @@ export function CoreServiceCard({ service }: CoreServiceCardProps) {
   const href = `/services/${service.slug}`;
 
   return (
-    <article className="offer-card group flex h-full flex-col p-6 sm:p-7">
+    <article className="offer-card group flex h-full flex-col rounded-xl p-6 sm:p-7">
       <p className="eyebrow text-[0.625rem]">{service.number}</p>
-      <h2 className="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-light-cream sm:text-2xl">
+      <h2 className="mt-4 font-display text-xl font-semibold tracking-tight text-light-cream sm:text-2xl">
         <Link
           href={href}
           className="inline-flex items-start gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -24,7 +24,7 @@ export function CoreServiceCard({ service }: CoreServiceCardProps) {
           />
         </Link>
       </h2>
-      <p className="mt-3 flex-1 text-[0.875rem] leading-relaxed text-muted sm:text-[0.9375rem]">
+      <p className="mt-3 flex-1 text-[0.875rem] leading-relaxed text-zinc-400 sm:text-[0.9375rem]">
         {service.summary}
       </p>
       <Link

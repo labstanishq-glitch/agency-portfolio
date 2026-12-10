@@ -3,7 +3,7 @@ import { TextLink } from "@/components/ui/TextLink";
 
 export function AboutSection() {
   return (
-    <section id="about" className="section-quiet scroll-mt-24 border-t border-border">
+    <section id="about" className="section-quiet scroll-mt-24 border-t border-white/[0.08]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.55fr)] lg:items-end lg:gap-16">

@@ -38,7 +38,7 @@ export function ProcessList() {
     >
       {processSteps.map((step) => (
         <motion.li key={step.number} variants={reduced ? undefined : cardVariants}>
-          <article className="glass-card flex h-full flex-col rounded-xl p-6 sm:p-7">
+          <article className="glass-card flex h-full flex-col rounded-xl p-6 transition-all duration-300 hover:border-orange-500/40 sm:p-7">
             <span className="inline-flex w-fit items-center rounded-md border border-orange-500/20 bg-orange-500/10 px-2 py-1 text-[0.625rem] font-medium tracking-[0.12em] text-orange-400 uppercase">
               {step.number}
             </span>

@@ -8,6 +8,7 @@ import {
 } from "@/lib/bookingPrefill";
 import { contactMethods, needOptions, site } from "@/lib/data";
 import { buildWhatsAppEnquiryUrl } from "@/lib/enquiryWhatsApp";
+import { glassInputClass, glassLabelClass } from "@/lib/glassForm";
 
 type FormState = {
   name: string;
@@ -45,10 +46,8 @@ function validate(values: FormState): FieldErrors {
   return errors;
 }
 
-const inputClass =
-  "w-full rounded-sm border border-border bg-background px-4 py-3 text-sm text-light-cream placeholder:text-muted/55 outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent/70 focus:ring-2 focus:ring-accent/15";
-
-const labelClass = "mb-2 block text-[0.8125rem] font-medium text-light-cream/95";
+const inputClass = glassInputClass;
+const labelClass = glassLabelClass;
 
 type SubmitSuccess = {
   emailDelivered: boolean;
@@ -168,7 +167,7 @@ export function BookingForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="grid gap-5 border border-border bg-background/40 p-5 sm:grid-cols-2 sm:gap-6 sm:p-8"
+      className="surface-panel grid gap-5 rounded-2xl p-5 sm:grid-cols-2 sm:gap-6 sm:p-8"
       noValidate
     >
       <div>
@@ -299,7 +298,7 @@ export function BookingForm() {
           {contactMethods.map((method) => (
             <label
               key={method}
-              className="flex cursor-pointer items-center gap-2.5 text-[0.875rem] text-muted"
+              className="flex cursor-pointer items-center gap-2.5 text-[0.875rem] text-zinc-400"
             >
               <input
                 type="radio"
@@ -309,7 +308,7 @@ export function BookingForm() {
                 onChange={(e) =>
                   setValues({ ...values, contactMethod: e.target.value })
                 }
-                className="h-3.5 w-3.5 accent-[#FF6D1F]"
+                className="h-3.5 w-3.5 accent-[#f97316]"
               />
               {method}
             </label>
@@ -320,7 +319,7 @@ export function BookingForm() {
       {success ? (
         <div
           role="status"
-          className="space-y-4 rounded-sm border border-border bg-background/60 p-4 sm:col-span-2"
+          className="glass-card space-y-4 rounded-xl p-4 sm:col-span-2"
         >
           <p className="text-sm leading-relaxed text-light-cream/95">
             {success.emailDelivered
@@ -350,7 +349,7 @@ export function BookingForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center rounded-sm bg-accent px-8 py-3 text-sm font-medium text-[#0B0D0F] transition-colors duration-200 hover:bg-[#ff7d35] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="btn-primary-luxury inline-flex w-full min-h-11 items-center justify-center rounded-sm bg-accent px-8 py-3 text-sm font-medium text-zinc-950 transition-[color,box-shadow,transform] duration-300 hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {submitting ? "Sending…" : "Send enquiry"}
         </button>

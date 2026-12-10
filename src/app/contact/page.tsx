@@ -26,7 +26,7 @@ export default function ContactPage() {
         />
         <section
           id="enquire"
-          className="section-pad scroll-mt-24 border-b border-border pt-0"
+          className="section-pad scroll-mt-24 border-b border-white/[0.08] pt-0"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">

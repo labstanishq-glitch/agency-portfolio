@@ -23,7 +23,7 @@ export default function ProductsPage() {
           title="Valtrex Gym."
           description="Gym management software built by Valtrex Studios. The status label reflects what is publicly available today — not a future roadmap promise."
         />
-        <section className="section-pad border-b border-border pt-0">
+        <section className="section-pad border-b border-white/[0.08] pt-0">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ul className="mx-auto grid max-w-md gap-5 sm:gap-6">
               {products.map((product) => (
