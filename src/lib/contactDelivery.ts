@@ -14,7 +14,7 @@ export type ContactEnquiry = {
   need: string;
   details: string;
   contactMethod: string | null;
-  source: "contact_form" | "quote_form" | "ai_consultant";
+  source: "contact_form" | "quote_form" | "ai_consultant" | "project_qualifier";
 };
 
 export type DeliveryResult = {

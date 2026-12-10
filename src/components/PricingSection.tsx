@@ -1,26 +1,9 @@
-"use client";
-
-import { useState } from "react";
-import { websitePackages, websiteQuoteServiceLabel } from "@/lib/data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SurfacePanel } from "@/components/ui/SurfacePanel";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
-import { QuoteRequestModal } from "@/components/QuoteRequestModal";
 
 export function PricingSection() {
-  const [quoteOpen, setQuoteOpen] = useState(false);
-  const [quoteService, setQuoteService] = useState(
-    websiteQuoteServiceLabel(websitePackages[0]?.name ?? "Starter"),
-  );
-  const [quoteSession, setQuoteSession] = useState(0);
-
-  const openQuote = () => {
-    setQuoteService(websiteQuoteServiceLabel(websitePackages[0]?.name ?? "Starter"));
-    setQuoteSession((session) => session + 1);
-    setQuoteOpen(true);
-  };
-
   return (
     <section id="discuss" className="section-feature scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -36,24 +19,16 @@ export function PricingSection() {
                 Book a discovery call
               </Button>
               <Button
-                type="button"
                 variant="secondary"
                 className="w-full sm:w-auto"
-                onClick={openQuote}
+                projectQualifier
               >
-                Request a written quote
+                Get a Quote
               </Button>
             </div>
           </SurfacePanel>
         </Reveal>
       </div>
-
-      <QuoteRequestModal
-        key={quoteSession}
-        open={quoteOpen}
-        initialService={quoteService}
-        onClose={() => setQuoteOpen(false)}
-      />
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { site } from "@/lib/data";
+import { openProjectQualifier } from "@/lib/projectQualifier";
 
 const easeEditorial = [0.22, 1, 0.36, 1] as const;
 
@@ -111,10 +112,11 @@ export function Hero() {
               className="mt-10 flex flex-col gap-4 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
             >
               <Button
-                href="#book"
+                type="button"
+                onClick={openProjectQualifier}
                 className="w-full px-6 shadow-[0_0_0_1px_rgba(255,109,31,0.25)] hover:shadow-[0_8px_28px_rgba(255,109,31,0.22)] sm:w-auto"
               >
-                Start Your AI Project
+                Start a Project
               </Button>
               <Button
                 href="#services"

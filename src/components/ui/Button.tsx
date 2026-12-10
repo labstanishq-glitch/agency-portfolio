@@ -10,6 +10,8 @@ type ButtonProps = {
   external?: boolean;
   type?: "button" | "submit";
   onClick?: () => void;
+  /** Opens the site-wide Project Qualifier modal (delegated in ProjectQualifierHost). */
+  projectQualifier?: boolean;
 };
 
 const base =
@@ -31,10 +33,14 @@ export function Button({
   external,
   type = "button",
   onClick,
+  projectQualifier = false,
 }: ButtonProps) {
   const classes = `${base} ${variants[variant]} ${className}`;
+  const qualifierProps = projectQualifier
+    ? ({ "data-project-qualifier": "" } as const)
+    : {};
 
-  if (href) {
+  if (href && !projectQualifier) {
     if (external) {
       return (
         <a
@@ -56,7 +62,12 @@ export function Button({
   }
 
   return (
-    <button type={type} onClick={onClick} className={classes}>
+    <button
+      type={type}
+      onClick={onClick}
+      className={classes}
+      {...qualifierProps}
+    >
       {children}
     </button>
   );

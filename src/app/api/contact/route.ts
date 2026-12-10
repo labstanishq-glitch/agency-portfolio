@@ -14,6 +14,10 @@ type ContactPayload = {
   need?: string;
   details?: string;
   contactMethod?: string;
+  source?: string;
+  service?: string;
+  budget?: string;
+  timeline?: string;
 };
 
 function isValidEmail(email: string): boolean {
@@ -30,16 +34,51 @@ export async function POST(request: Request) {
   }
 
   const name = payload.name?.trim() ?? "";
-  const email = payload.email?.trim() ?? "";
-  const need = payload.need?.trim() ?? "";
+  const emailInput = payload.email?.trim() ?? "";
+  const phone = payload.phone?.trim() ?? "";
+  const need =
+    payload.need?.trim() ?? payload.service?.trim() ?? "";
   const details = payload.details?.trim() ?? "";
+  const source = payload.source?.trim() ?? "contact_form";
+  const isProjectQualifier = source === "project_qualifier";
 
-  if (!name || !email || !isValidEmail(email) || !need || !details) {
+  if (isProjectQualifier) {
+    const budget = payload.budget?.trim() ?? "";
+    const timeline = payload.timeline?.trim() ?? "";
+    if (!name || !phone || !need || !budget || !timeline) {
+      return NextResponse.json(
+        { ok: false, reason: "validation_failed" },
+        { status: 400 },
+      );
+    }
+  } else if (
+    !name ||
+    !emailInput ||
+    !isValidEmail(emailInput) ||
+    !need ||
+    !details
+  ) {
     return NextResponse.json(
       { ok: false, reason: "validation_failed" },
       { status: 400 },
     );
   }
+
+  const email =
+    emailInput ||
+    (isProjectQualifier
+      ? `qualifier+${phone.replace(/\D/g, "")}@reply.valtrexstudios.com`
+      : "");
+
+  const qualifierDetails =
+    isProjectQualifier
+      ? [
+          `Budget: ${payload.budget?.trim() ?? ""}`,
+          `Start: ${payload.timeline?.trim() ?? ""}`,
+          "",
+          "Submitted via Project Qualifier modal.",
+        ].join("\n")
+      : details;
 
   const enquiry: ContactEnquiry = {
     enquiryId: randomUUID(),
@@ -47,11 +86,11 @@ export async function POST(request: Request) {
     name,
     email,
     company: payload.company?.trim() || null,
-    phone: payload.phone?.trim() || null,
+    phone: phone || null,
     need,
-    details,
+    details: isProjectQualifier ? qualifierDetails : details,
     contactMethod: payload.contactMethod?.trim() || null,
-    source: "contact_form",
+    source: isProjectQualifier ? "project_qualifier" : "contact_form",
   };
 
   const { emailDelivered, deliveryChannel } =

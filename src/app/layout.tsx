@@ -3,6 +3,7 @@ import { Syne, DM_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteIntro } from "@/components/SiteIntro";
+import { ProjectQualifierHost } from "@/components/ProjectQualifierHost";
 import { site } from "@/lib/data";
 import { globalSiteGraph } from "@/lib/jsonLd";
 import { siteOrigin } from "@/lib/siteUrl";
@@ -77,6 +78,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <SiteIntro />
+        <ProjectQualifierHost />
         {children}
       </body>
     </html>
