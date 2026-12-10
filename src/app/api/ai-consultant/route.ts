@@ -1,9 +1,11 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
   fallbackRecommendation,
   type ConsultantAnswers,
   type ConsultantRecommendation,
 } from "@/lib/aiConsultant";
+import { deliverContactEnquiry } from "@/lib/contactDelivery";
 
 type RecommendBody = {
   action?: string;
@@ -124,33 +126,33 @@ export async function POST(request: Request) {
       return NextResponse.json({ reason: "validation_failed" }, { status: 400 });
     }
 
-    const webhookUrl = process.env.QUOTE_WEBHOOK_URL;
-    if (webhookUrl) {
-      try {
-        const response = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            type: "ai_consultant_lead",
-            submittedAt: new Date().toISOString(),
-            name,
-            email: email || null,
-            phone: phone || null,
-            service: body.recommendation?.title ?? null,
-            details,
-            answers: body.answers ?? null,
-          }),
-        });
-        if (!response.ok) {
-          return NextResponse.json({ reason: "delivery_failed" }, { status: 502 });
-        }
-        return NextResponse.json({ delivered: true });
-      } catch {
-        return NextResponse.json({ reason: "delivery_failed" }, { status: 502 });
-      }
-    }
+    const resolvedEmail =
+      email ||
+      `${name.replace(/\s+/g, ".").toLowerCase()}@phone-lead.valtrexstudios.local`;
 
-    return NextResponse.json({ delivered: false, reason: "not_configured" });
+    const enquiry = {
+      enquiryId: randomUUID(),
+      submittedAt: new Date().toISOString(),
+      name,
+      email: resolvedEmail,
+      company: null,
+      phone: phone || null,
+      need: body.recommendation?.need ?? body.recommendation?.title ?? "AI consultant",
+      details: [
+        details,
+        body.recommendation?.title
+          ? `\nRecommendation: ${body.recommendation.title}`
+          : null,
+        body.answers ? `\nAnswers: ${JSON.stringify(body.answers)}` : null,
+      ]
+        .filter(Boolean)
+        .join(""),
+      contactMethod: phone ? "WhatsApp / Phone" : "Email",
+      source: "ai_consultant" as const,
+    };
+
+    const { emailDelivered } = await deliverContactEnquiry(enquiry);
+    return NextResponse.json({ delivered: emailDelivered, ok: true });
   }
 
   return NextResponse.json({ reason: "unknown_action" }, { status: 400 });

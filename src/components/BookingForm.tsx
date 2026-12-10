@@ -6,7 +6,8 @@ import {
   clearBookingPrefill,
   readBookingPrefill,
 } from "@/lib/bookingPrefill";
-import { contactMethods, needOptions } from "@/lib/data";
+import { contactMethods, needOptions, site } from "@/lib/data";
+import { buildWhatsAppEnquiryUrl } from "@/lib/enquiryWhatsApp";
 
 type FormState = {
   name: string;
@@ -49,10 +50,18 @@ const inputClass =
 
 const labelClass = "mb-2 block text-[0.8125rem] font-medium text-light-cream/95";
 
+type SubmitSuccess = {
+  emailDelivered: boolean;
+  whatsappUrl: string;
+  enquiryId: string;
+};
+
 export function BookingForm() {
   const [values, setValues] = useState<FormState>(initial);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [unavailable, setUnavailable] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<SubmitSuccess | null>(null);
 
   useEffect(() => {
     const applyPrefill = () => {
@@ -78,16 +87,82 @@ export function BookingForm() {
     };
   }, []);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSuccess(null);
     const nextErrors = validate(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      setUnavailable(false);
+      setSubmitError(null);
       return;
     }
 
-    setUnavailable(true);
+    setSubmitting(true);
+    setSubmitError(null);
+
+    const whatsappFallback = () =>
+      buildWhatsAppEnquiryUrl({
+        enquiryId: "pending",
+        name: values.name.trim(),
+        email: values.email.trim(),
+        company: values.company.trim() || null,
+        phone: values.phone.trim() || null,
+        need: values.need,
+        details: values.details.trim(),
+        contactMethod: values.contactMethod,
+      });
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      let data: {
+        ok?: boolean;
+        emailDelivered?: boolean;
+        whatsappUrl?: string;
+        enquiryId?: string;
+        reason?: string;
+      } = {};
+
+      try {
+        data = (await response.json()) as typeof data;
+      } catch {
+        /* non-JSON error body */
+      }
+
+      if (!response.ok || !data.ok || !data.whatsappUrl || !data.enquiryId) {
+        setSubmitError(
+          "We could not reach the server. Tap WhatsApp below or email us directly.",
+        );
+        setSuccess({
+          emailDelivered: false,
+          whatsappUrl: whatsappFallback(),
+          enquiryId: "offline",
+        });
+        return;
+      }
+
+      setSuccess({
+        emailDelivered: Boolean(data.emailDelivered),
+        whatsappUrl: data.whatsappUrl,
+        enquiryId: data.enquiryId,
+      });
+      setValues(initial);
+    } catch {
+      setSubmitError(
+        "Connection failed. Your details are not lost — use WhatsApp to send the same enquiry.",
+      );
+      setSuccess({
+        emailDelivered: false,
+        whatsappUrl: whatsappFallback(),
+        enquiryId: "offline",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -242,21 +317,42 @@ export function BookingForm() {
         </div>
       </fieldset>
 
-      {unavailable ? (
-        <p
-          role="alert"
-          className="text-sm leading-relaxed text-accent sm:col-span-2"
+      {success ? (
+        <div
+          role="status"
+          className="space-y-4 rounded-sm border border-border bg-background/60 p-4 sm:col-span-2"
         >
-          This form can&apos;t be submitted right now. Your message was not sent.
+          <p className="text-sm leading-relaxed text-light-cream/95">
+            {success.emailDelivered
+              ? "Thanks — your enquiry was sent. We will reply shortly."
+              : "Thanks — your enquiry was recorded. Email delivery is not configured yet, so please confirm on WhatsApp (one tap) so we see it immediately."}
+          </p>
+          {!success.emailDelivered || success.enquiryId === "offline" ? (
+            <a
+              href={success.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-sm bg-[#25D366] px-6 py-3 text-sm font-medium text-[#0B0D0F] transition-opacity hover:opacity-95 sm:w-auto"
+            >
+              Send directly on WhatsApp ({site.phone})
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+
+      {submitError ? (
+        <p role="alert" className="text-sm leading-relaxed text-accent sm:col-span-2">
+          {submitError}
         </p>
       ) : null}
 
       <div className="flex sm:col-span-2 sm:justify-start">
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center rounded-sm bg-accent px-8 py-3 text-sm font-medium text-[#0B0D0F] transition-colors duration-200 hover:bg-[#ff7d35] sm:w-auto"
+          disabled={submitting}
+          className="inline-flex w-full items-center justify-center rounded-sm bg-accent px-8 py-3 text-sm font-medium text-[#0B0D0F] transition-colors duration-200 hover:bg-[#ff7d35] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
-          Send enquiry
+          {submitting ? "Sending…" : "Send enquiry"}
         </button>
       </div>
     </form>

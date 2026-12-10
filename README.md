@@ -34,3 +34,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Contact form email (optional)
+
+`POST /api/contact` always accepts enquiries, logs them to Vercel runtime logs, and returns a pre-filled WhatsApp link when email is not configured.
+
+Configure **one** delivery channel in the Vercel project **Environment Variables** (Production):
+
+| Variable | Purpose |
+|----------|---------|
+| `WEB3FORMS_ACCESS_KEY` | Free tier at [web3forms.com](https://web3forms.com) — simplest option |
+| `RESEND_API_KEY` | [Resend](https://resend.com) API key |
+| `RESEND_FROM_EMAIL` | Verified sender domain in Resend (required with `RESEND_API_KEY`) |
+| `CONTACT_TO_EMAIL` | Inbox for enquiries (defaults to `hello@valtrexstudios.com`) |
+| `CONTACT_WEBHOOK_URL` or `QUOTE_WEBHOOK_URL` | JSON webhook (Zapier, Make, custom) |
+
+Delivery order: Resend → Web3Forms → webhook → log-only + WhatsApp CTA on the thank-you screen.

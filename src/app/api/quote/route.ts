@@ -1,4 +1,9 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import {
+  buildWhatsAppUrl,
+  deliverContactEnquiry,
+} from "@/lib/contactDelivery";
 
 type QuotePayload = {
   name?: string;
@@ -31,33 +36,32 @@ export async function POST(request: Request) {
     return NextResponse.json({ reason: "validation_failed" }, { status: 400 });
   }
 
-  const webhookUrl = process.env.QUOTE_WEBHOOK_URL;
-  if (!webhookUrl) {
-    return NextResponse.json({ reason: "not_configured" }, { status: 503 });
-  }
+  const budgetLine = payload.budget?.trim()
+    ? `\n\nBudget: ${payload.budget.trim()}`
+    : "";
 
-  try {
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "quote_request",
-        submittedAt: new Date().toISOString(),
-        name,
-        email,
-        company: payload.company?.trim() || null,
-        service,
-        budget: payload.budget?.trim() || null,
-        details,
-      }),
-    });
+  const enquiry = {
+    enquiryId: randomUUID(),
+    submittedAt: new Date().toISOString(),
+    name,
+    email,
+    company: payload.company?.trim() || null,
+    phone: null,
+    need: service,
+    details: details + budgetLine,
+    contactMethod: null,
+    source: "quote_form" as const,
+  };
 
-    if (!response.ok) {
-      return NextResponse.json({ reason: "delivery_failed" }, { status: 502 });
-    }
+  const { emailDelivered, deliveryChannel } =
+    await deliverContactEnquiry(enquiry);
 
-    return NextResponse.json({ delivered: true });
-  } catch {
-    return NextResponse.json({ reason: "delivery_failed" }, { status: 502 });
-  }
+  return NextResponse.json({
+    delivered: emailDelivered,
+    ok: true,
+    enquiryId: enquiry.enquiryId,
+    emailDelivered,
+    deliveryChannel,
+    whatsappUrl: buildWhatsAppUrl(enquiry),
+  });
 }
