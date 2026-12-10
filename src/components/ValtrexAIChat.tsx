@@ -19,6 +19,13 @@ import {
   scrollToBookingSection,
 } from "@/lib/bookingPrefill";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { glassInputClass, glassLabelClass } from "@/lib/glassForm";
+
+const choiceClass =
+  "w-full rounded-lg border px-3 py-2.5 text-left text-[0.8125rem] leading-snug transition-all duration-300 border-white/10 bg-zinc-950/50 text-zinc-400 hover:border-orange-500/40 hover:bg-zinc-900/50 hover:text-light-cream";
+
+const primaryBtnClass =
+  "btn-primary-luxury inline-flex w-full items-center justify-center rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-zinc-950 transition-[color,box-shadow,transform] duration-300 hover:bg-accent-hover active:scale-[0.98] disabled:opacity-60";
 
 type Step = "project" | "goal" | "timeline" | "result" | "contact";
 
@@ -171,19 +178,19 @@ export function ValtrexAIChat() {
                 role="dialog"
                 aria-labelledby={`${baseId}-title`}
                 aria-modal="true"
-                className="flex w-[min(100vw-2rem,22rem)] flex-col overflow-hidden rounded-xl border border-border/90 bg-[#0B0D0F]/95 shadow-[0_24px_64px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,109,31,0.12)] backdrop-blur-md sm:w-[24rem]"
+                className="glass-card flex w-[min(100vw-2rem,22rem)] flex-col overflow-hidden rounded-2xl border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.5),0_0_0_1px_rgba(249,115,22,0.12)] sm:w-[24rem]"
                 variants={reduced ? undefined : panelMotion}
                 initial={reduced ? false : "hidden"}
                 animate="visible"
                 exit="exit"
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               >
-                <header className="flex items-start justify-between gap-3 border-b border-border/80 px-4 py-3.5">
+                <header className="flex items-start justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5">
                   <div>
-                    <p className="eyebrow text-accent/90">Valtrex AI</p>
+                    <p className="eyebrow text-orange-400">Valtrex AI</p>
                     <h2
                       id={`${baseId}-title`}
-                      className="mt-1 font-display text-base font-semibold tracking-[-0.02em] text-light-cream"
+                      className="mt-1 font-display text-base font-semibold tracking-tight text-light-cream"
                     >
                       Project Consultant
                     </h2>
@@ -191,7 +198,7 @@ export function ValtrexAIChat() {
                   <button
                     type="button"
                     onClick={close}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border/80 text-muted transition-colors hover:border-light-cream/30 hover:text-light-cream"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-zinc-400 transition-colors hover:border-orange-500/35 hover:text-light-cream"
                     aria-label="Close consultant"
                   >
                     <X className="h-4 w-4" aria-hidden />
@@ -210,7 +217,7 @@ export function ValtrexAIChat() {
                           <button
                             type="button"
                             onClick={() => onSelectProject(choice.id)}
-                            className="w-full rounded-sm border border-border/80 bg-background/50 px-3 py-2.5 text-left text-[0.8125rem] leading-snug text-muted transition-colors hover:border-accent/45 hover:text-light-cream"
+                            className={choiceClass}
                           >
                             {choice.label}
                           </button>
@@ -226,7 +233,7 @@ export function ValtrexAIChat() {
                           <button
                             type="button"
                             onClick={() => onSelectGoal(choice.id)}
-                            className="w-full rounded-sm border border-border/80 bg-background/50 px-3 py-2.5 text-left text-[0.8125rem] leading-snug text-muted transition-colors hover:border-accent/45 hover:text-light-cream"
+                            className={choiceClass}
                           >
                             {choice.label}
                           </button>
@@ -238,7 +245,7 @@ export function ValtrexAIChat() {
                   {step === "timeline" ? (
                     <>
                       {loadingRec ? (
-                        <p className="mt-4 text-[0.8125rem] text-muted">
+                        <p className="mt-4 text-[0.8125rem] text-zinc-400">
                           Tailoring your AI-native solution…
                         </p>
                       ) : (
@@ -248,7 +255,7 @@ export function ValtrexAIChat() {
                               <button
                                 type="button"
                                 onClick={() => onSelectTimeline(choice.id)}
-                                className="w-full rounded-sm border border-border/80 bg-background/50 px-3 py-2.5 text-left text-[0.8125rem] leading-snug text-muted transition-colors hover:border-accent/45 hover:text-light-cream"
+                                className={choiceClass}
                               >
                                 {choice.label}
                               </button>
@@ -270,7 +277,7 @@ export function ValtrexAIChat() {
                               );
                             }
                           }}
-                          className="mt-3 text-xs text-accent underline-offset-2 hover:underline"
+                          className="mt-3 text-xs text-orange-400 underline-offset-2 hover:underline"
                         >
                           Retry recommendation
                         </button>
@@ -279,17 +286,17 @@ export function ValtrexAIChat() {
                   ) : null}
 
                   {step === "result" && recommendation ? (
-                    <div className="mt-3 rounded-sm border border-accent/25 bg-accent/[0.07] p-3.5">
-                      <p className="font-display text-sm font-semibold text-light-cream">
+                    <div className="mt-3 rounded-xl border border-orange-500/30 bg-orange-500/[0.08] p-3.5 shadow-[0_0_24px_rgba(249,115,22,0.08)]">
+                      <p className="font-display text-sm font-semibold tracking-tight text-light-cream">
                         {recommendation.title}
                       </p>
-                      <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted">
+                      <p className="mt-2 text-[0.8125rem] leading-relaxed text-zinc-400">
                         {recommendation.summary}
                       </p>
                       <button
                         type="button"
                         onClick={() => setStep("contact")}
-                        className="mt-4 inline-flex w-full items-center justify-center rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-[#0B0D0F] transition-colors hover:bg-[#ff7d35]"
+                        className={`mt-4 ${primaryBtnClass}`}
                       >
                         Get this scoped — share details
                       </button>
@@ -301,9 +308,9 @@ export function ValtrexAIChat() {
                       <div>
                         <label
                           htmlFor={`${baseId}-name`}
-                          className="mb-1.5 block text-xs font-medium text-light-cream/90"
+                          className={`${glassLabelClass} text-xs`}
                         >
-                          Name <span className="text-accent">*</span>
+                          Name <span className="text-orange-400">*</span>
                         </label>
                         <input
                           id={`${baseId}-name`}
@@ -312,13 +319,13 @@ export function ValtrexAIChat() {
                           autoComplete="name"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="w-full rounded-sm border border-border bg-background px-3 py-2.5 text-sm text-light-cream outline-none focus:border-accent/70 focus:ring-2 focus:ring-accent/15"
+                          className={glassInputClass}
                         />
                       </div>
                       <div>
                         <label
                           htmlFor={`${baseId}-email`}
-                          className="mb-1.5 block text-xs font-medium text-light-cream/90"
+                          className={`${glassLabelClass} text-xs`}
                         >
                           Email
                         </label>
@@ -328,13 +335,13 @@ export function ValtrexAIChat() {
                           autoComplete="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="w-full rounded-sm border border-border bg-background px-3 py-2.5 text-sm text-light-cream outline-none focus:border-accent/70 focus:ring-2 focus:ring-accent/15"
+                          className={glassInputClass}
                         />
                       </div>
                       <div>
                         <label
                           htmlFor={`${baseId}-phone`}
-                          className="mb-1.5 block text-xs font-medium text-light-cream/90"
+                          className={`${glassLabelClass} text-xs`}
                         >
                           WhatsApp / Phone
                         </label>
@@ -344,17 +351,17 @@ export function ValtrexAIChat() {
                           autoComplete="tel"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          className="w-full rounded-sm border border-border bg-background px-3 py-2.5 text-sm text-light-cream outline-none focus:border-accent/70 focus:ring-2 focus:ring-accent/15"
+                          className={glassInputClass}
                         />
                       </div>
-                      <p className="text-[0.6875rem] leading-relaxed text-muted">
+                      <p className="text-[0.6875rem] leading-relaxed text-zinc-500">
                         Provide email or WhatsApp so we can follow up. You&apos;ll
                         land on the booking form with everything pre-filled.
                       </p>
                       <button
                         type="submit"
                         disabled={submitting || submitted}
-                        className="inline-flex w-full items-center justify-center rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-[#0B0D0F] transition-colors hover:bg-[#ff7d35] disabled:opacity-60"
+                        className={primaryBtnClass}
                       >
                         {submitting ? "Sending…" : "Send & open booking form"}
                       </button>
@@ -368,7 +375,7 @@ export function ValtrexAIChat() {
           <button
             type="button"
             onClick={() => (open ? close() : setOpen(true))}
-            className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-accent/35 bg-accent text-[#0B0D0F] shadow-[0_8px_32px_rgba(255,109,31,0.35)] transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="btn-primary-luxury inline-flex h-14 w-14 items-center justify-center rounded-full border border-orange-500/40 bg-accent text-zinc-950 shadow-[0_8px_32px_rgba(249,115,22,0.35)] transition-[transform,box-shadow] duration-300 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
             aria-expanded={open}
             aria-controls={`${baseId}-panel`}
             aria-label={
@@ -383,7 +390,7 @@ export function ValtrexAIChat() {
               <span className="relative">
                 <MessageCircle className="h-6 w-6" aria-hidden />
                 <Bot
-                  className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-[#0B0D0F] text-accent"
+                  className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-zinc-950 text-orange-400"
                   aria-hidden
                 />
               </span>

@@ -9,6 +9,7 @@ import {
   quoteServiceOptions,
   site,
 } from "@/lib/data";
+import { glassInputClass, glassLabelClass } from "@/lib/glassForm";
 
 const serviceOptions = [...quoteServiceOptions];
 
@@ -66,10 +67,11 @@ function buildWhatsAppUrl(values: FormState): string {
   return `${base}?text=${text}`;
 }
 
-const inputClass =
-  "w-full rounded-sm border border-border bg-background px-4 py-3 text-sm text-light-cream placeholder:text-muted/55 outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent/70 focus:ring-2 focus:ring-accent/15";
+const inputClass = glassInputClass;
+const labelClass = glassLabelClass;
 
-const labelClass = "mb-2 block text-[0.8125rem] font-medium text-light-cream/95";
+const primaryBtnClass =
+  "btn-primary-luxury inline-flex w-full min-h-11 items-center justify-center rounded-sm bg-accent px-8 py-3 text-sm font-medium text-zinc-950 transition-[color,box-shadow,transform] duration-300 hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto";
 
 type SubmitState =
   | { kind: "idle" }
@@ -192,7 +194,7 @@ export function QuoteRequestModal({
           <motion.button
             type="button"
             aria-label="Close quote form"
-            className="absolute inset-0 bg-[#0B0D0F]/75 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-zinc-950/80 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -204,18 +206,18 @@ export function QuoteRequestModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative z-10 flex max-h-[min(92vh,820px)] w-full max-w-lg flex-col border border-border bg-background shadow-[0_24px_80px_rgba(0,0,0,0.45)]"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
+            className="glass-card relative z-10 flex max-h-[min(92vh,820px)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border-white/10 shadow-[0_28px_90px_rgba(0,0,0,0.55),0_0_0_1px_rgba(249,115,22,0.12)]"
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.98 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
+            <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-5 py-4 sm:px-6">
               <div>
-                <p className="eyebrow text-[0.625rem] text-accent">Quote request</p>
+                <p className="eyebrow text-[0.625rem] text-orange-400">Quote request</p>
                 <h2
                   id={titleId}
-                  className="mt-1 font-display text-xl font-semibold tracking-[-0.02em] text-light-cream sm:text-2xl"
+                  className="mt-1 font-display text-xl font-semibold tracking-tight text-light-cream sm:text-2xl"
                 >
                   Request a scope and quote
                 </h2>
@@ -224,7 +226,7 @@ export function QuoteRequestModal({
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
-                className="shrink-0 rounded-sm border border-border p-2 text-muted transition-colors hover:border-light-cream/30 hover:text-light-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="shrink-0 rounded-md border border-white/10 p-2 text-zinc-400 transition-colors hover:border-orange-500/35 hover:text-light-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" aria-hidden />
@@ -233,42 +235,42 @@ export function QuoteRequestModal({
 
             <div className="overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">
               {submitState.kind === "delivered" ? (
-                <div className="border border-border bg-surface/30 p-6 text-center sm:p-8" role="status">
-                  <p className="font-display text-lg font-semibold text-light-cream sm:text-xl">
+                <div className="glass-card rounded-xl p-6 text-center sm:p-8" role="status">
+                  <p className="font-display text-lg font-semibold tracking-tight text-light-cream sm:text-xl">
                     Quote request received
                   </p>
-                  <p className="mx-auto mt-3 max-w-sm text-[0.875rem] leading-relaxed text-muted">
+                  <p className="mx-auto mt-3 max-w-sm text-[0.875rem] leading-relaxed text-zinc-400">
                     We&apos;ll review your details and follow up at{" "}
                     <span className="text-light-cream/90">{values.email}</span>.
                   </p>
                   <button
                     type="button"
-                    className="mt-6 text-[0.8125rem] font-medium text-accent transition-colors hover:text-[#ff7d35]"
+                    className="mt-6 text-[0.8125rem] font-medium text-orange-400 transition-colors hover:text-orange-300"
                     onClick={onClose}
                   >
                     Close
                   </button>
                 </div>
               ) : submitState.kind === "whatsapp" ? (
-                <div className="border border-border bg-surface/30 p-6 text-center sm:p-8" role="status">
-                  <p className="font-display text-lg font-semibold text-light-cream sm:text-xl">
+                <div className="glass-card rounded-xl border-orange-500/25 p-6 text-center sm:p-8" role="status">
+                  <p className="font-display text-lg font-semibold tracking-tight text-light-cream sm:text-xl">
                     Complete your request on WhatsApp
                   </p>
-                  <p className="mx-auto mt-3 max-w-sm text-[0.875rem] leading-relaxed text-muted">
+                  <p className="mx-auto mt-3 max-w-sm text-[0.875rem] leading-relaxed text-zinc-400">
                     WhatsApp should open with your quote details pre-filled. Send
                     the message to submit your request.
                   </p>
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                     <button
                       type="button"
-                      className="inline-flex items-center justify-center rounded-sm bg-accent px-6 py-2.5 text-sm font-medium text-[#0B0D0F] transition-colors hover:bg-[#ff7d35]"
+                      className={primaryBtnClass}
                       onClick={() => openWhatsAppDraft(values)}
                     >
                       Open WhatsApp again
                     </button>
                     <button
                       type="button"
-                      className="text-[0.8125rem] font-medium text-muted transition-colors hover:text-light-cream"
+                      className="text-[0.8125rem] font-medium text-zinc-500 transition-colors hover:text-light-cream"
                       onClick={onClose}
                     >
                       Close
@@ -279,7 +281,7 @@ export function QuoteRequestModal({
                 <form onSubmit={onSubmit} className="grid gap-5" noValidate>
                   {submitState.kind === "error" ? (
                     <p
-                      className="rounded-sm border border-accent/40 bg-accent/10 px-4 py-3 text-[0.8125rem] leading-relaxed text-light-cream"
+                      className="rounded-xl border border-orange-500/35 bg-orange-500/10 px-4 py-3 text-[0.8125rem] leading-relaxed text-light-cream"
                       role="alert"
                     >
                       {submitState.message}
@@ -288,7 +290,7 @@ export function QuoteRequestModal({
                           {" "}
                           <button
                             type="button"
-                            className="font-medium text-accent underline-offset-2 hover:underline"
+                            className="font-medium text-orange-400 underline-offset-2 hover:underline"
                             onClick={() => openWhatsAppDraft(values)}
                           >
                             Send via WhatsApp
@@ -300,7 +302,7 @@ export function QuoteRequestModal({
 
                   <div>
                     <label htmlFor="quote-name" className={labelClass}>
-                      Full name <span className="text-accent">*</span>
+                      Full name <span className="text-orange-400">*</span>
                     </label>
                     <input
                       id="quote-name"
@@ -314,7 +316,7 @@ export function QuoteRequestModal({
                       aria-describedby={errors.name ? "quote-name-error" : undefined}
                     />
                     {errors.name ? (
-                      <p id="quote-name-error" className="mt-1.5 text-xs text-accent">
+                      <p id="quote-name-error" className="mt-1.5 text-xs text-orange-400">
                         {errors.name}
                       </p>
                     ) : null}
@@ -322,7 +324,7 @@ export function QuoteRequestModal({
 
                   <div>
                     <label htmlFor="quote-email" className={labelClass}>
-                      Business email <span className="text-accent">*</span>
+                      Business email <span className="text-orange-400">*</span>
                     </label>
                     <input
                       id="quote-email"
@@ -336,7 +338,7 @@ export function QuoteRequestModal({
                       aria-describedby={errors.email ? "quote-email-error" : undefined}
                     />
                     {errors.email ? (
-                      <p id="quote-email-error" className="mt-1.5 text-xs text-accent">
+                      <p id="quote-email-error" className="mt-1.5 text-xs text-orange-400">
                         {errors.email}
                       </p>
                     ) : null}
@@ -359,7 +361,7 @@ export function QuoteRequestModal({
 
                   <div>
                     <label htmlFor="quote-service" className={labelClass}>
-                      Service needed <span className="text-accent">*</span>
+                      Service needed <span className="text-orange-400">*</span>
                     </label>
                     <select
                       id="quote-service"
@@ -378,7 +380,7 @@ export function QuoteRequestModal({
                       ))}
                     </select>
                     {errors.service ? (
-                      <p id="quote-service-error" className="mt-1.5 text-xs text-accent">
+                      <p id="quote-service-error" className="mt-1.5 text-xs text-orange-400">
                         {errors.service}
                       </p>
                     ) : null}
@@ -406,7 +408,7 @@ export function QuoteRequestModal({
 
                   <div>
                     <label htmlFor="quote-details" className={labelClass}>
-                      Project details <span className="text-accent">*</span>
+                      Project details <span className="text-orange-400">*</span>
                     </label>
                     <textarea
                       id="quote-details"
@@ -419,7 +421,7 @@ export function QuoteRequestModal({
                       aria-describedby={errors.details ? "quote-details-error" : undefined}
                     />
                     {errors.details ? (
-                      <p id="quote-details-error" className="mt-1.5 text-xs text-accent">
+                      <p id="quote-details-error" className="mt-1.5 text-xs text-orange-400">
                         {errors.details}
                       </p>
                     ) : null}
@@ -429,7 +431,7 @@ export function QuoteRequestModal({
                     <button
                       type="submit"
                       disabled={submitState.kind === "submitting"}
-                      className="inline-flex w-full items-center justify-center rounded-sm bg-accent px-8 py-3 text-sm font-medium text-[#0B0D0F] transition-colors duration-200 hover:bg-[#ff7d35] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      className={primaryBtnClass}
                     >
                       {submitState.kind === "submitting"
                         ? "Sending…"
@@ -437,7 +439,7 @@ export function QuoteRequestModal({
                     </button>
                     <button
                       type="button"
-                      className="text-[0.8125rem] font-medium text-muted transition-colors hover:text-light-cream"
+                      className="text-[0.8125rem] font-medium text-zinc-500 transition-colors hover:text-light-cream"
                       onClick={onClose}
                     >
                       Cancel
