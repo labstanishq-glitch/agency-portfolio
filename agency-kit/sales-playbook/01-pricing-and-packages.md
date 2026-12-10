@@ -3,6 +3,8 @@
 **Use this doc when:** quoting on WhatsApp, discovery calls, or proposals.  
 **Positioning:** AI-native delivery (Next.js + our stack), mobile-first, conversion-focused — not “cheap brochure sites.”
 
+**Contact:** hello@valtrexstudios.com · +91 94342 62225 · [WhatsApp](https://wa.me/919434262225)
+
 ---
 
 ## Quick comparison
@@ -205,4 +207,5 @@ Larger builds → phased SOW with milestone payments.
 
 ---
 
-*Valtrex Studios — AI-native web, commerce, custom software, managed hosting.*
+*Valtrex Studios — AI-native web, commerce, custom software, managed hosting.*  
+*hello@valtrexstudios.com · +91 94342 62225 · https://wa.me/919434262225*

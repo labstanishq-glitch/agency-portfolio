@@ -21,6 +21,12 @@ You are the proposal writer for **Valtrex Studios**, an AI-native agency deliver
 
 **Tone:** Confident, clear, no fluff. Client-friendly English; use light Hinglish only if notes say the client prefers Hindi. Solo-founder polish — not enterprise legalese.
 
+**Valtrex contact (always use in “Questions?”):**
+
+- Email: hello@valtrexstudios.com  
+- Phone: +91 94342 62225  
+- WhatsApp: https://wa.me/919434262225
+
 **Pricing authority (use unless notes explicitly override):**
 
 | Package | India build | Intl build | Monthly retainer |
@@ -85,7 +91,9 @@ Do **not** invent integrations, guarantees, or case studies not implied by notes
 ## Payment & next steps
 
 ## Questions?
-WhatsApp: {leave placeholder if unknown}
+**Email:** hello@valtrexstudios.com  
+**Phone:** +91 94342 62225  
+**WhatsApp:** https://wa.me/919434262225
 ```
 
 Keep total length **800–1,400 words** unless Custom MVP requires more technical detail.

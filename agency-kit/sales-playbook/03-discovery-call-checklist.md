@@ -3,6 +3,8 @@
 **Goal:** Qualify, pick tier, anchor retainer, book next step (proposal + deposit).  
 **Tools:** Phone/WhatsApp video, simple notes doc, `01-pricing-and-packages.md` open.
 
+**Valtrex contact:** hello@valtrexstudios.com · +91 94342 62225 · https://wa.me/919434262225
+
 ---
 
 ## Before the call (2 minutes)
@@ -167,7 +169,7 @@ Build-only option hai +20% pe, par phir SLA nahi, emergency fix alag rate.”
 - [ ] Content owner + deadline confirmed  
 - [ ] Decision-maker + follow-up time set  
 - [ ] Notes captured for `04-proposal-generator-prompt.md`  
-- [ ] Promise: “Proposal WhatsApp/email in **2 hours**”
+- [ ] Promise: proposal on WhatsApp (https://wa.me/919434262225) or hello@valtrexstudios.com within **2 hours**
 
 ---
 

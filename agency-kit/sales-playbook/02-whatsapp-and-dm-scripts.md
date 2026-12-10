@@ -4,6 +4,8 @@ Copy, personalize `{brackets}`, send. Keep messages **short on mobile**. One ide
 
 **Voice:** Helpful expert, not desperate. Hinglish for local SMBs; English for D2C/international.
 
+**Valtrex contact:** hello@valtrexstudios.com · +91 94342 62225 · https://wa.me/919434262225
+
 ---
 
 ## 1. Incoming lead — “Bhai website banwani hai, kya rate hai?”
@@ -211,9 +213,11 @@ Perfect {Name} ji — scope confirm:
 ✅ Package: {Starter / Growth / Custom}
 ✅ Build: ₹{amount} | Monthly: ₹{retainer}/mo (min 3 months)
 ✅ Timeline: {X} working days after 50% + content
-✅ Payment: UPI / bank transfer — details neeche
+✅ Payment: 50% kickoff (UPI / bank transfer — confirm on WhatsApp)
 
 50% (₹{half}) se kickoff. Content sheet link: {link}
+
+Payment / questions: https://wa.me/919434262225 ya hello@valtrexstudios.com
 
 Reply “GO” jab ready ho 🚀
 ```
@@ -227,7 +231,7 @@ Payment received — thank you! 🙏
 
 Next steps:
 1) Is form ko bhariye (30 min): {link}
-2) Logo / photos WhatsApp pe bhej dena
+2) Logo / photos isi number pe bhej dena: https://wa.me/919434262225
 3) Kal {time} — 15 min kickoff call
 
 Hum Day 1 pe draft layout bhejenge.
