@@ -24,7 +24,6 @@ export function Navbar() {
   const isCurrent = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   const solutionsCurrent = pathname.startsWith("/services");
-  const productsCurrent = pathname.startsWith("/products");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -86,9 +85,7 @@ export function Navbar() {
     }
   };
 
-  const desktopLinks = mainNavLinks.filter(
-    (link) => link.label !== "Work" && link.label !== "Products",
-  );
+  const desktopLinks = mainNavLinks.filter((link) => link.label !== "Work");
 
   return (
     <header
@@ -110,16 +107,6 @@ export function Navbar() {
                 aria-current={isCurrent("/work") ? "page" : undefined}
               >
                 Work
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/products"
-                className={`nav-editorial-link ${productsCurrent ? "nav-editorial-link--active" : ""}`}
-                aria-current={productsCurrent ? "page" : undefined}
-              >
-                Products
               </Link>
             </li>
 
@@ -215,21 +202,6 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                   >
                     Work
-                  </Link>
-                </motion.li>
-
-                <motion.li
-                  initial={reduced ? false : { opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04, duration: 0.25 }}
-                >
-                  <Link
-                    href="/products"
-                    className="font-display text-[1.65rem] font-semibold tracking-tight text-light-cream"
-                    aria-current={productsCurrent ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                  >
-                    Products
                   </Link>
                 </motion.li>
 

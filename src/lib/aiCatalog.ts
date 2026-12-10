@@ -6,7 +6,6 @@ import {
   projects,
   site,
 } from "@/lib/data";
-import { products } from "@/lib/products";
 import { absoluteUrl } from "@/lib/siteUrl";
 
 export type AiCatalogPage = {
@@ -23,8 +22,7 @@ export type AiCatalogPage = {
     | "case-study"
     | "blog"
     | "article"
-    | "legal"
-    | "product";
+    | "legal";
   summary?: string;
 };
 
@@ -68,22 +66,6 @@ export function buildAiCatalog() {
       title: "Work",
       kind: "work",
     },
-    {
-      path: "/products",
-      url: absoluteUrl("/products"),
-      title: "Products",
-      kind: "product",
-      summary: "Valtrex Gym — gym management software from Valtrex Studios.",
-    },
-    ...products
-      .filter((product) => product.detailPath)
-      .map((product) => ({
-        path: product.detailPath!,
-        url: absoluteUrl(product.detailPath!),
-        title: product.name,
-        kind: "product" as const,
-        summary: product.shortDescription,
-      })),
     {
       path: "/blog",
       url: absoluteUrl("/blog"),
