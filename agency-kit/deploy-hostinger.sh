@@ -60,6 +60,7 @@ fi
 
 echo "→ Building client in $CLIENT_DIR"
 cd "$CLIENT_DIR"
+CLIENT_DIR="$(pwd)"
 
 if [[ ! -d node_modules ]]; then
   npm ci 2>/dev/null || npm install
@@ -72,13 +73,13 @@ if [[ ! -d out ]]; then
   exit 1
 fi
 
-STAMP="$(date +%Y%m%d-%H%M%S)"
 ARTIFACT_DIR="$CLIENT_DIR/.deploy"
 mkdir -p "$ARTIFACT_DIR"
 ZIP_PATH="$ARTIFACT_DIR/$ZIP_NAME"
 
 echo "→ Creating $ZIP_PATH"
 rm -f "$ZIP_PATH"
+# Zip runs with cwd=out/; ZIP_PATH must be absolute or zip writes under out/
 (cd out && zip -r -q "$ZIP_PATH" .)
 
 echo "✓ Static site ready: $CLIENT_DIR/out/"
