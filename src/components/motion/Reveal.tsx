@@ -32,7 +32,7 @@ export function Reveal({
   return (
     <Component
       className={className}
-      initial={false}
+      initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-40px" }}
       variants={variants}

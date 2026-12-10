@@ -20,7 +20,7 @@ import {
 } from "@/lib/projectQualifier";
 
 const inputClass =
-  "w-full rounded-sm border border-border bg-background px-4 py-3 text-sm text-light-cream placeholder:text-muted/55 outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent/70 focus:ring-2 focus:ring-accent/15";
+  "w-full rounded-md border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-light-cream placeholder:text-zinc-500 outline-none backdrop-blur-sm transition-[border-color,box-shadow] duration-300 focus:border-orange-500/50 focus:ring-2 focus:ring-orange-500/15";
 
 const labelClass = "mb-2 block text-[0.8125rem] font-medium text-light-cream/95";
 
@@ -185,7 +185,7 @@ export function ProjectQualifierModal({
           <motion.button
             type="button"
             aria-label="Close project qualifier"
-            className="absolute inset-0 bg-[#0B0D0F]/80 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-zinc-950/80 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -196,7 +196,7 @@ export function ProjectQualifierModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative z-10 flex max-h-[min(88vh,720px)] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-border/90 bg-[#0B0D0F] shadow-[0_28px_90px_rgba(0,0,0,0.55),0_0_0_1px_rgba(249,115,22,0.1)]"
+            className="glass-card relative z-10 flex max-h-[min(88vh,720px)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border-white/10 shadow-[0_28px_90px_rgba(0,0,0,0.55),0_0_0_1px_rgba(249,115,22,0.12)]"
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.98 }}
@@ -369,10 +369,10 @@ export function ProjectQualifierModal({
                                 setService(option.title);
                                 setStep(2);
                               }}
-                              className={`flex w-full items-start gap-3 rounded-lg border px-4 py-3.5 text-left transition-colors ${
+                              className={`flex w-full items-start gap-3 rounded-lg border px-4 py-3.5 text-left transition-all duration-300 ${
                                 selected
-                                  ? "border-[#f97316]/55 bg-[#f97316]/[0.08]"
-                                  : "border-border/85 bg-background/40 hover:border-[#f97316]/40 hover:bg-surface/30"
+                                  ? "border-orange-500/50 bg-orange-500/[0.08] shadow-[0_0_24px_rgba(249,115,22,0.08)]"
+                                  : "border-white/10 bg-zinc-950/40 hover:border-orange-500/40 hover:bg-zinc-900/50"
                               }`}
                             >
                               <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#f97316]/25 bg-[#f97316]/10 text-[#f97316]">
@@ -402,10 +402,10 @@ export function ProjectQualifierModal({
                                 setBudget(option.title);
                                 setStep(3);
                               }}
-                              className={`w-full rounded-lg border px-4 py-3.5 text-left transition-colors ${
+                              className={`w-full rounded-lg border px-4 py-3.5 text-left transition-all duration-300 ${
                                 selected
-                                  ? "border-[#f97316]/55 bg-[#f97316]/[0.08]"
-                                  : "border-border/85 bg-background/40 hover:border-[#f97316]/40 hover:bg-surface/30"
+                                  ? "border-orange-500/50 bg-orange-500/[0.08]"
+                                  : "border-white/10 bg-zinc-950/40 hover:border-orange-500/40 hover:bg-zinc-900/50"
                               }`}
                             >
                               <span className="block text-sm font-medium text-light-cream">
@@ -430,10 +430,10 @@ export function ProjectQualifierModal({
                                 setTimeline(option.title);
                                 setStep(4);
                               }}
-                              className={`w-full rounded-lg border px-4 py-3.5 text-left text-sm font-medium transition-colors ${
+                              className={`w-full rounded-lg border px-4 py-3.5 text-left text-sm font-medium transition-all duration-300 ${
                                 selected
-                                  ? "border-[#f97316]/55 bg-[#f97316]/[0.08] text-light-cream"
-                                  : "border-border/85 bg-background/40 text-light-cream hover:border-[#f97316]/40 hover:bg-surface/30"
+                                  ? "border-orange-500/50 bg-orange-500/[0.08] text-light-cream"
+                                  : "border-white/10 bg-zinc-950/40 text-light-cream hover:border-orange-500/40 hover:bg-zinc-900/50"
                               }`}
                             >
                               {option.title}

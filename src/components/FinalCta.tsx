@@ -8,7 +8,7 @@ export function FinalCta() {
     <section className="section-quiet border-t border-border">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <div className="overflow-hidden rounded-2xl bg-accent px-6 py-14 text-center shadow-[0_24px_64px_rgba(255,109,31,0.22)] sm:px-12 sm:py-16 lg:py-20">
+          <div className="overflow-hidden rounded-2xl bg-accent px-6 py-14 text-center shadow-[0_24px_64px_rgba(249,115,22,0.28)] sm:px-12 sm:py-16 lg:py-20">
             <h2 className="font-[family-name:var(--font-syne)] text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-background">
               Planning a site or app?
             </h2>

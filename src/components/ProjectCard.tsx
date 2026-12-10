@@ -121,7 +121,7 @@ export function ProjectCard({
 
   const article = (
     <article
-      className={`offer-card group relative h-full overflow-hidden ${
+      className={`offer-card group relative h-full overflow-hidden rounded-xl ${
         isSplit ? "grid lg:grid-cols-2" : ""
       } ${className}`}
     >

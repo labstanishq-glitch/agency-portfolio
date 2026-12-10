@@ -8,7 +8,7 @@ export function PricingSection() {
     <section id="discuss" className="section-feature scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <SurfacePanel className="p-8 sm:p-10 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:p-12">
+          <SurfacePanel className="rounded-2xl p-8 sm:p-10 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:p-12">
             <SectionHeading
               title="Tell us the scope"
               subtitle="We quote after a short conversation. You get deliverables, timeline and investment — not a one-size package grid."
