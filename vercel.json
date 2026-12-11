@@ -6,5 +6,11 @@
       "destination": "https://www.valtrexstudios.com/:path*",
       "permanent": true
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/monthly-retainers",
+      "schedule": "30 4 1 * *"
+    }
   ]
 }

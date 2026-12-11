@@ -10,4 +10,6 @@ export const site = {
   phoneTel: "tel:+9100000000000",
   whatsapp: "https://wa.me/9100000000000",
   aiAssistantName: "Project Assistant",
+  /** Valtrex billing id. Leave blank until this retainer is enrolled. */
+  clientId: "" as string,
 } as const;

@@ -118,6 +118,7 @@ export async function fetchRecommendation(
     process.env.NEXT_PUBLIC_AI_PROXY_URL?.trim() || DEFAULT_AI_PROXY_URL;
 
   try {
+    const clientId = site.clientId.trim();
     const response = await fetch(proxy, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -125,8 +126,22 @@ export async function fetchRecommendation(
         messages: answersToMessages(answers),
         clientConfig: buildClientConfig(),
         answers,
+        ...(clientId ? { clientId } : {}),
       }),
     });
+    if (response.status === 402) {
+      const paused = (await response.json().catch(() => null)) as {
+        reason?: string;
+      } | null;
+      if (paused?.reason === "service_paused") {
+        return {
+          title: "Service paused",
+          summary:
+            "This assistant is paused until the monthly retainer is settled. Message the studio and we will restore it once the payment clears.",
+        };
+      }
+      return fallbackRecommendation(answers);
+    }
     if (!response.ok) return fallbackRecommendation(answers);
     const data = (await response.json()) as {
       recommendation?: ConsultantRecommendation;

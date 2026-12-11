@@ -22,6 +22,7 @@ export type ClientChatRecommendation = {
 };
 
 export type ClientChatRequest = {
+  clientId?: string;
   messages?: ClientChatMessage[];
   clientConfig?: ClientChatConfig;
   answers?: {

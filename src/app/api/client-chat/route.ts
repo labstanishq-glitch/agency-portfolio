@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientChatBillingGate } from "@/lib/clientsConfig";
 import {
   corsHeaders,
   getClientIp,
@@ -45,7 +46,8 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!body.clientConfig?.businessName) {
+  const businessName = body.clientConfig?.businessName;
+  if (!businessName) {
     return NextResponse.json(
       { reason: "validation_failed" },
       { status: 400, headers: corsHeaders(origin) },
@@ -60,6 +62,17 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { reason: "validation_failed" },
       { status: 400, headers: corsHeaders(origin) },
+    );
+  }
+
+  const gate = clientChatBillingGate({
+    clientId: typeof body.clientId === "string" ? body.clientId : undefined,
+    businessName,
+  });
+  if (gate.paused) {
+    return NextResponse.json(
+      { reason: "service_paused", status: gate.status },
+      { status: 402, headers: corsHeaders(origin) },
     );
   }
 
