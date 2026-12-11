@@ -7,6 +7,7 @@ type LogoProps = {
   priority?: boolean;
   linked?: boolean;
   showWordmark?: boolean;
+  markVariant?: "default" | "badge";
   className?: string;
   wordmarkClassName?: string;
   imageAlt?: string;
@@ -17,27 +18,56 @@ const markClass = {
   md: "h-7 w-7 sm:h-8 sm:w-8",
 } as const;
 
+const badgeShellClass = {
+  sm: "h-7 w-7 sm:h-8 sm:w-8",
+  md: "h-8 w-8 sm:h-9 sm:w-9",
+} as const;
+
+const badgeMarkClass = {
+  sm: "h-[0.95rem] w-[0.95rem] sm:h-[1.15rem] sm:w-[1.15rem]",
+  md: "h-[1.15rem] w-[1.15rem] sm:h-[1.3rem] sm:w-[1.3rem]",
+} as const;
+
 export function Logo({
   size = "sm",
   priority = false,
   linked = true,
   showWordmark = true,
+  markVariant = "default",
   className = "",
   wordmarkClassName = "",
   imageAlt,
 }: LogoProps) {
   const resolvedAlt =
     imageAlt ?? (showWordmark ? "" : "Valtrex Studios logo");
+
+  const markImage = (
+    <Image
+      src="/branding/valtrex-logo.jpg"
+      alt={resolvedAlt}
+      width={64}
+      height={64}
+      priority={priority}
+      className={`${
+        markVariant === "badge" ? badgeMarkClass[size] : markClass[size]
+      } shrink-0 rounded-[0.2rem] object-cover`}
+    />
+  );
+
+  const mark =
+    markVariant === "badge" ? (
+      <span
+        className={`flex shrink-0 items-center justify-center rounded-lg border border-orange-500/30 bg-orange-500/10 shadow-[0_0_20px_rgba(249,115,22,0.18)] ${badgeShellClass[size]}`}
+      >
+        {markImage}
+      </span>
+    ) : (
+      markImage
+    );
+
   const content = (
     <>
-      <Image
-        src="/branding/valtrex-logo.jpg"
-        alt={resolvedAlt}
-        width={64}
-        height={64}
-        priority={priority}
-        className={`${markClass[size]} shrink-0`}
-      />
+      {mark}
       {showWordmark ? (
         <span
           className={`wordmark text-[0.68rem] tracking-[0.1em] text-inherit min-[360px]:text-[0.7rem] min-[360px]:tracking-[0.12em] sm:text-xs ${wordmarkClassName}`}

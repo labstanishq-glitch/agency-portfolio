@@ -10,6 +10,13 @@ import {
   solutionsCategories,
   type SolutionsCategoryId,
 } from "@/lib/navigation";
+import {
+  megaMenuCategoryClass,
+  megaMenuSublinkClass,
+  navCtaClass,
+  navGlassPanelClass,
+  navLinkClass,
+} from "@/lib/navUi";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type SolutionsMegaMenuProps = {
@@ -63,22 +70,24 @@ export function SolutionsMegaMenu({
           id={menuId}
           role="region"
           aria-label="Solutions"
-          className="absolute left-0 right-0 top-full z-50 hidden pt-4 md:block"
+          className="absolute left-0 right-0 top-full z-50 hidden pt-3 md:block"
           initial={reduced ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduced ? undefined : { opacity: 0, y: -6 }}
           transition={{ duration: 0.32, ease: easeEditorial }}
         >
-          <div className="nav-editorial-surface overflow-hidden">
+          <div className={navGlassPanelClass}>
             <div className="flex flex-col lg:min-h-[min(26rem,50vh)] lg:flex-row">
               <div
-                className="px-7 py-9 sm:px-9 lg:w-[min(100%,18.5rem)] lg:shrink-0 lg:py-11"
+                className="px-5 py-8 sm:px-7 lg:w-[min(100%,19rem)] lg:shrink-0 lg:py-9"
                 role="tablist"
                 aria-orientation="vertical"
                 aria-label="Solution categories"
               >
-                <p className="eyebrow text-[0.625rem]">Explore</p>
-                <ul className="mt-8 space-y-7">
+                <p className="px-1 text-[0.625rem] font-medium tracking-[0.16em] text-zinc-500 uppercase">
+                  Explore
+                </p>
+                <ul className="mt-5 space-y-2">
                   {solutionsCategories.map((category, index) => {
                     const isActive = category.id === activeCategory;
                     return (
@@ -92,45 +101,29 @@ export function SolutionsMegaMenu({
                           tabIndex={isActive ? 0 : -1}
                           onClick={() => onCategoryChange(category.id)}
                           onKeyDown={(event) => onTabKeyDown(event, index)}
-                          className={`group flex w-full gap-4 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                            isActive ? "text-light-cream" : "text-muted"
-                          }`}
+                          className={megaMenuCategoryClass(isActive)}
                         >
                           <span
-                            className={`eyebrow pt-1.5 text-[0.625rem] transition-colors ${
-                              isActive ? "text-accent" : ""
+                            className={`pt-0.5 text-[0.625rem] font-medium tracking-[0.14em] uppercase transition-colors ${
+                              isActive ? "text-orange-400" : "text-zinc-500"
                             }`}
                           >
                             {category.number}
                           </span>
                           <span className="block min-w-0">
-                            <span
-                              className={`nav-editorial-category-label transition-colors ${
-                                isActive
-                                  ? "text-light-cream"
-                                  : "group-hover:text-light-cream/88"
-                              }`}
-                            >
+                            <span className="nav-editorial-category-label text-[clamp(1.15rem,2vw,1.45rem)]">
                               {category.label}
                             </span>
-                            <span
-                              className={`mt-2.5 block h-px transition-all duration-300 ${
-                                isActive
-                                  ? "w-12 bg-accent"
-                                  : "w-6 bg-editorial-separator group-hover:w-9 group-hover:bg-light-cream/20"
-                              }`}
-                              aria-hidden
-                            />
                           </span>
                         </button>
                       </li>
                     );
                   })}
                 </ul>
-                <p className="mt-12 hidden lg:block">
+                <p className="mt-8 hidden px-1 lg:block">
                   <Link
                     href={servicesIndexHref}
-                    className="nav-editorial-link inline-block"
+                    className={navLinkClass(false)}
                   >
                     View all services
                   </Link>
@@ -138,7 +131,7 @@ export function SolutionsMegaMenu({
               </div>
 
               <div
-                className="nav-editorial-divider hidden lg:block"
+                className="hidden w-px shrink-0 self-stretch bg-white/[0.06] lg:block"
                 aria-hidden
               />
 
@@ -146,7 +139,7 @@ export function SolutionsMegaMenu({
                 id={`${baseId}-panel`}
                 role="tabpanel"
                 aria-labelledby={`${baseId}-tab-${activeCategory}`}
-                className="flex flex-1 flex-col justify-center border-t border-editorial-separator px-7 py-11 sm:px-11 lg:border-t-0 lg:px-14 lg:py-14"
+                className="flex flex-1 flex-col justify-center border-t border-white/[0.06] px-5 py-10 sm:px-8 lg:border-t-0 lg:px-10 lg:py-12"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
@@ -157,23 +150,26 @@ export function SolutionsMegaMenu({
                     transition={{ duration: 0.3, ease: easeEditorial }}
                     className="max-w-[28rem]"
                   >
-                    <p className="eyebrow text-[0.625rem] text-accent">
+                    <p className="text-[0.625rem] font-medium tracking-[0.16em] text-orange-400 uppercase">
                       {active.number}
                     </p>
-                    <h3 className="mt-4 font-display text-[clamp(1.875rem,3.4vw,3rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-light-cream">
-                      <Link href={active.href} className="transition-colors hover:text-accent">
+                    <h3 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-light-cream">
+                      <Link
+                        href={active.href}
+                        className="rounded-lg transition-colors hover:text-orange-400"
+                      >
                         {active.label}
                       </Link>
                     </h3>
-                    <ul className="mt-8 space-y-3">
+                    <ul className="mt-6 space-y-1">
                       {active.links.map((link) => (
                         <li key={link.label}>
-                          <Link
-                            href={link.href}
-                            className="inline-flex items-center gap-2 text-[0.9375rem] text-light-cream/88 transition-colors duration-200 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                          >
+                          <Link href={link.href} className={megaMenuSublinkClass}>
                             {link.label}
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-orange-400"
+                              aria-hidden
+                            />
                           </Link>
                         </li>
                       ))}
@@ -183,33 +179,32 @@ export function SolutionsMegaMenu({
               </div>
 
               <div
-                className="nav-editorial-divider hidden lg:block"
+                className="hidden w-px shrink-0 self-stretch bg-white/[0.06] lg:block"
                 aria-hidden
               />
 
-              <aside className="flex flex-col justify-between border-t border-editorial-separator px-7 py-9 sm:px-9 lg:w-[min(100%,15.5rem)] lg:shrink-0 lg:border-t-0 lg:py-11">
+              <aside className="flex flex-col justify-between border-t border-white/[0.06] px-5 py-8 sm:px-7 lg:w-[min(100%,15.5rem)] lg:shrink-0 lg:border-t-0 lg:py-9">
                 <div>
-                  <p className="eyebrow text-[0.625rem]">Featured</p>
-                  <p className="mt-6 font-display text-[1.35rem] font-semibold leading-snug tracking-[-0.02em] text-light-cream">
+                  <p className="text-[0.625rem] font-medium tracking-[0.16em] text-zinc-500 uppercase">
+                    Featured
+                  </p>
+                  <p className="mt-5 font-display text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-light-cream">
                     Start a conversation
                   </p>
-                  <p className="mt-4 text-[0.8125rem] leading-[1.65] text-muted">
+                  <p className="mt-3 text-[0.8125rem] leading-[1.65] text-zinc-400">
                     Share what you are building and we will follow up with clear
                     next steps.
                   </p>
                 </div>
-                <div className="mt-10 space-y-5">
-                  <Link
-                    href={bookCallHref}
-                    className="nav-cta-editorial inline-flex items-center gap-1.5"
-                  >
+                <div className="mt-8 space-y-4">
+                  <Link href={bookCallHref} className={navCtaClass}>
                     Contact us
-                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    <span aria-hidden>→</span>
                   </Link>
                   <p className="lg:hidden">
                     <Link
                       href={servicesIndexHref}
-                      className="nav-editorial-link inline-block text-[0.8125rem]"
+                      className={navLinkClass(false)}
                     >
                       View all services
                     </Link>

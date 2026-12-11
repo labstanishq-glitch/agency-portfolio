@@ -316,17 +316,14 @@ a:hover .offer-card,
 
 /* Phase 1 — dark editorial navigation foundation */
 .nav-editorial-shell {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(9, 9, 11, 0.65);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  position: relative;
 }
 
 .nav-editorial-shell--scrolled {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(9, 9, 11, 0.78);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  background: rgba(15, 14, 13, 0.92);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(249, 115, 22, 0.22);
 }
 
 .nav-editorial-link {
@@ -365,9 +362,11 @@ a:hover .offer-card,
 }
 
 .nav-editorial-surface {
-  background: rgba(9, 9, 11, 0.88);
-  border: 1px solid var(--editorial-separator);
-  box-shadow: 0 32px 88px rgba(0, 0, 0, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 14, 13, 0.88);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(249, 115, 22, 0.14);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }

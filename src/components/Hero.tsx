@@ -2,13 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { Logo } from "@/components/ui/Logo";
 import {
   DeliveryMetricsCard,
   DeliveryMetricsStrip,
 } from "@/components/DeliveryMetricsCard";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { site } from "@/lib/data";
 import { openProjectQualifier } from "@/lib/projectQualifier";
 
 const easeEditorial = [0.22, 1, 0.36, 1] as const;
@@ -71,21 +69,6 @@ export function Hero() {
             animate="visible"
             className="max-w-2xl"
           >
-            <motion.div
-              variants={item}
-              className="mb-4 flex items-center gap-2.5 sm:mb-5 sm:gap-3"
-            >
-              <Logo
-                size="md"
-                linked={false}
-                showWordmark={false}
-                imageAlt="Valtrex Studios logo"
-              />
-              <p className="wordmark text-[clamp(0.78rem,2vw,0.875rem)] tracking-[0.14em] text-light-cream min-[360px]:tracking-[0.16em] sm:tracking-[0.18em]">
-                {site.name}
-              </p>
-            </motion.div>
-
             <motion.p variants={item} className="mb-7 sm:mb-8">
               <span className="inline-flex items-center rounded-full border border-orange-500/25 bg-zinc-900/50 px-3.5 py-1.5 text-[0.6875rem] font-medium tracking-[0.14em] text-zinc-300 uppercase shadow-[0_0_28px_rgba(249,115,22,0.1)] backdrop-blur-md sm:text-xs sm:tracking-[0.16em]">
                 AI-Native Web &amp; Software Engineering
@@ -114,7 +97,7 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="mt-10 flex flex-col gap-4 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
+              className="mt-10 flex flex-col gap-4 pr-[4.5rem] sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 sm:pr-0 lg:pr-28"
             >
               <Button
                 type="button"
@@ -138,7 +121,7 @@ export function Hero() {
 
             <motion.ul
               variants={item}
-              className="mt-10 flex flex-col gap-3 border-t border-white/[0.08] pt-8 sm:mt-11 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3"
+              className="mt-10 flex flex-col gap-3 border-t border-white/[0.08] pt-8 pr-[4.5rem] sm:mt-11 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3 sm:pr-0 lg:gap-x-8 lg:pr-32"
               aria-label="Key capabilities"
             >
               {trustPoints.map((point) => (
