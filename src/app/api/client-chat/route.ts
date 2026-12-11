@@ -81,6 +81,8 @@ export async function POST(request: Request) {
   return NextResponse.json(
     {
       recommendation: result.recommendation,
+      reply: result.reply,
+      summary: result.reply ?? result.recommendation.summary,
       source: result.source,
     },
     { headers: corsHeaders(origin) },

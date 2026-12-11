@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "agency-kit"]
+  "exclude": ["node_modules", "agency-kit", "clients"]
 }

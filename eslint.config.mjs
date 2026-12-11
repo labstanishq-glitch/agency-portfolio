@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   // Agency kit — separate Next apps; lint inside each starter project.
     "agency-kit/**",
+    "clients/**",
   ]),
 ]);
 

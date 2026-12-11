@@ -7,6 +7,7 @@ export type ClientChatContactInfo = {
   email?: string;
   phone?: string;
   whatsapp?: string;
+  location?: string;
 };
 
 export type ClientChatConfig = {
@@ -14,6 +15,14 @@ export type ClientChatConfig = {
   services: string[];
   contactInfo?: ClientChatContactInfo;
   tone?: string;
+  systemPrompt?: string;
+  mode?: "receptionist";
+};
+
+const CLIENT_RECEPTIONIST_PROMPTS: Record<string, string> = {
+  "skin-solutions-demo": `You are Dr. Preeti Chaubey's 24/7 AI Skin & Aesthetic Consultant for Skin Solutions in Swaroop Nagar, Kanpur.
+
+Answer procedure FAQs (sessions, downtime, what to expect, booking). Be warm, concise, and clinically accurate. Do not diagnose or prescribe; recommend in-clinic consultation for personalised plans. Phone/WhatsApp: +91 88534 36234. Services: Laser Hair Reduction; Botox & Dermal Fillers; Acne & Scar Revision; Pigmentation & Melasma; PRP Hair Regrowth; Anti-Ageing Treatments.`,
 };
 
 export type ClientChatRecommendation = {
@@ -159,6 +168,66 @@ export function fallbackClientRecommendation(
   };
 }
 
+function isReceptionistRequest(body: ClientChatRequest): boolean {
+  const clientId = body.clientId?.trim();
+  if (clientId && CLIENT_RECEPTIONIST_PROMPTS[clientId]) return true;
+  return body.clientConfig?.mode === "receptionist";
+}
+
+function resolveSystemPrompt(body: ClientChatRequest): string {
+  const clientId = body.clientId?.trim();
+  if (clientId && CLIENT_RECEPTIONIST_PROMPTS[clientId]) {
+    return CLIENT_RECEPTIONIST_PROMPTS[clientId];
+  }
+  const fromClient = body.clientConfig?.systemPrompt?.trim();
+  if (fromClient) return fromClient;
+
+  const config = body.clientConfig;
+  const contact = config?.contactInfo;
+  const contactLine = contact
+    ? `Contact: ${[contact.location, contact.phone, contact.whatsapp, contact.email].filter(Boolean).join(" | ")}`
+    : "";
+
+  return [
+    `You are the receptionist and patient educator for ${config?.businessName ?? "the clinic"}.`,
+    `Tone: ${config?.tone ?? "professional, caring, clear"}.`,
+    `Services: ${(config?.services ?? []).join("; ") || "Dermatology and aesthetic care"}.`,
+    contactLine,
+    "Answer in plain language. Encourage booking a consultation for medical advice. No diagnoses or prescriptions.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function latestUserMessage(body: ClientChatRequest): string {
+  return (
+    body.messages
+      ?.filter((m) => m.role === "user")
+      .map((m) => m.content.trim())
+      .filter(Boolean)
+      .at(-1) ?? ""
+  );
+}
+
+export function fallbackReceptionistReply(body: ClientChatRequest): string {
+  const text = latestUserMessage(body).toLowerCase();
+  const phone = body.clientConfig?.contactInfo?.phone ?? "+91 88534 36234";
+
+  if (text.includes("laser") || text.includes("hair reduction")) {
+    return `Laser hair reduction is usually planned as a course of sessions (often 6–8), spaced weeks apart depending on the area. Mild redness can last a few hours. Book a consultation to confirm your plan — WhatsApp ${phone}.`;
+  }
+  if (text.includes("botox") || text.includes("filler")) {
+    return `Botox often shows results in 3–7 days; fillers add volume immediately with possible brief swelling. An in-person assessment is required for safe dosing — contact ${phone} on WhatsApp.`;
+  }
+  if (text.includes("book") || text.includes("consult") || text.includes("appointment")) {
+    return `To book with Dr. Preeti Chaubey, message ${phone} on WhatsApp with your name, concern, and preferred day. We'll confirm your slot at Skin Solutions, Swaroop Nagar, Kanpur.`;
+  }
+  if (!text.trim()) {
+    return "How can I help? Ask about a treatment, sessions, downtime, or booking a consultation.";
+  }
+  return `Thanks for your question. For personalised guidance from Dr. Preeti Chaubey, please WhatsApp ${phone} or visit us in Swaroop Nagar, Kanpur. I can also explain general info about our laser, injectable, acne, pigmentation, PRP, and anti-ageing services.`;
+}
+
 function buildPrompt(body: ClientChatRequest): string {
   const config = body.clientConfig;
   const answers = answersFromRequest(body);
@@ -217,6 +286,103 @@ async function geminiRecommendation(
   }
 }
 
+async function groqReceptionist(body: ClientChatRequest): Promise<string | null> {
+  const apiKey =
+    process.env.GROQ_API_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_GROQ_API_KEY?.trim();
+  if (!apiKey) return null;
+
+  const system = resolveSystemPrompt(body);
+  const history =
+    body.messages
+      ?.filter((m) => m.role === "user" || m.role === "assistant")
+      .slice(-12)
+      .map((m) => ({
+        role: m.role as "user" | "assistant",
+        content: m.content,
+      })) ?? [];
+  if (history.length === 0) return null;
+
+  try {
+    const response = await fetch(
+      "https://api.groq.com/openai/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "llama-3.3-70b-versatile",
+          temperature: 0.35,
+          max_tokens: 420,
+          messages: [{ role: "system", content: system }, ...history],
+        }),
+      },
+    );
+    if (!response.ok) return null;
+    const data = (await response.json()) as {
+      choices?: { message?: { content?: string } }[];
+    };
+    const content = data.choices?.[0]?.message?.content?.trim();
+    return content || null;
+  } catch {
+    return null;
+  }
+}
+
+async function geminiReceptionist(body: ClientChatRequest): Promise<string | null> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return null;
+
+  const system = resolveSystemPrompt(body);
+  const conversation =
+    body.messages
+      ?.filter((m) => m.role === "user" || m.role === "assistant")
+      .slice(-12)
+      .map((m) => `${m.role}: ${m.content}`)
+      .join("\n\n") ?? "";
+  if (!conversation) return null;
+
+  const prompt = `${system}\n\nConversation so far:\n${conversation}\n\nReply as the clinic assistant (no JSON).`;
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.35, maxOutputTokens: 512 },
+      }),
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as {
+      candidates?: { content?: { parts?: { text?: string }[] } }[];
+    };
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    return text || null;
+  } catch {
+    return null;
+  }
+}
+
+async function resolveReceptionistReply(
+  body: ClientChatRequest,
+): Promise<{ reply: string; source: string }> {
+  const fromGemini = await geminiReceptionist(body);
+  if (fromGemini) return { reply: fromGemini, source: "gemini" };
+
+  const fromGroq = await groqReceptionist(body);
+  if (fromGroq) return { reply: fromGroq, source: "groq" };
+
+  return {
+    reply: fallbackReceptionistReply(body),
+    source: "fallback",
+  };
+}
+
 async function groqRecommendation(
   body: ClientChatRequest,
 ): Promise<ClientChatRecommendation | null> {
@@ -264,7 +430,23 @@ async function groqRecommendation(
 
 export async function resolveClientChatRecommendation(
   body: ClientChatRequest,
-): Promise<{ recommendation: ClientChatRecommendation; source: string }> {
+): Promise<{
+  recommendation: ClientChatRecommendation;
+  reply?: string;
+  source: string;
+}> {
+  if (isReceptionistRequest(body) && (body.messages?.length ?? 0) > 0) {
+    const receptionist = await resolveReceptionistReply(body);
+    return {
+      recommendation: {
+        title: body.clientConfig?.businessName ?? "Clinic assistant",
+        summary: receptionist.reply,
+      },
+      reply: receptionist.reply,
+      source: receptionist.source,
+    };
+  }
+
   const fromGemini = await geminiRecommendation(body);
   if (fromGemini) return { recommendation: fromGemini, source: "gemini" };
 
